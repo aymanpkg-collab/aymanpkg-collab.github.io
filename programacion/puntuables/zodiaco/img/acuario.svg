@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Acuario">
+  <rect width="300" height="300" rx="28" fill="#fbf3dc"/>
+  <circle cx="150" cy="120" r="88" fill="#d9a520"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 42 L24 29 L40 42 L56 29 L72 42 L88 29"/>
+    <path d="M8 68 L24 55 L40 68 L56 55 L72 68 L88 55"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#d9a520">Acuario</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">20 ene – 18 feb · Aire</text>
+</svg>

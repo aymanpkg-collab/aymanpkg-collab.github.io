@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Leo">
+  <rect width="300" height="300" rx="28" fill="#fde8e1"/>
+  <circle cx="150" cy="120" r="88" fill="#e4572e"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 62 A15 15 0 1 1 15 62 A15 15 0 1 1 45 62"/>
+    <path d="M45 62 C42 22 85 12 82 45 C80 65 66 78 76 90 C82 96 92 92 93 84"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e4572e">Leo</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">23 jul – 22 ago · Fuego</text>
+</svg>

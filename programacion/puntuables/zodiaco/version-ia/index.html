@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zodiaco · Guía interactiva</title>
+  <meta name="description" content="Página interactiva sobre los doce signos del zodiaco: búsqueda por nombre, cálculo por fecha de nacimiento, compatibilidades y los cuatro elementos.">
+
+  <!-- Icono de la pestaña: una estrella dibujada en SVG (sin archivos externos) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 L59 41 L94 50 L59 59 L50 94 L41 59 L6 50 L41 41 Z' fill='%23ffd76b'/%3E%3C/svg%3E">
+
+  <!-- Tipografías de Google Fonts: Cinzel (títulos) y Raleway (texto).
+       Si no hay internet, el navegador usa las fuentes de respaldo del CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. VARIABLES DE DISEÑO
+       Guardamos colores, radios y fuentes en variables (--nombre) para
+       cambiarlos en un solo sitio.
+       ===================================================================== */
+    :root {
+      color-scheme: dark;              /* controles del navegador en modo oscuro */
+      --fondo: #05040f;
+      --texto: #ece9ff;
+      --texto-suave: #b4afd6;
+      --foco: #ffe08a;                 /* color del contorno de foco (accesibilidad) */
+
+      /* Un color por elemento */
+      --fuego: #ff7b54;
+      --tierra: #8fe08a;
+      --aire: #ffd76b;
+      --agua: #5cc8ff;
+      --error: #ff5c8a;
+
+      --acento: #b18cff;               /* acento por defecto (violeta) */
+      --radio: 22px;
+      --fuente-titulo: "Cinzel", Georgia, "Times New Roman", serif;
+      --fuente-texto: "Raleway", "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* El acento cambia según el atributo data-elemento del contenedor.
+       Todo lo que esté dentro y use var(--acento) cambia de color solo. */
+    [data-elemento="fuego"]  { --acento: var(--fuego); }
+    [data-elemento="tierra"] { --acento: var(--tierra); }
+    [data-elemento="aire"]   { --acento: var(--aire); }
+    [data-elemento="agua"]   { --acento: var(--agua); }
+    [data-elemento="error"]  { --acento: var(--error); }
+
+    /* =====================================================================
+       2. ESTILOS BASE
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Garantiza que el atributo hidden oculte siempre, aunque otra regla
+       ponga display: flex o inline-flex */
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--fuente-texto);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--texto);
+      background: var(--fondo);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.2; }
+
+    /* Contorno de foco visible para quien navega con teclado */
+    :focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 3px;
+    }
+
+    /* Texto solo para lectores de pantalla (no se ve, pero se lee) */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Enlace "Saltar al contenido": aparece solo al recibir el foco */
+    .saltar {
+      position: absolute;
+      left: 16px; top: -60px;
+      z-index: 10;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--foco);
+      color: #1a1030;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .2s;
+    }
+    .saltar:focus { top: 16px; }
+
+    /* =====================================================================
+       3. CIELO ESTRELLADO (solo CSS)
+       Cada capa de estrellas es un fondo con muchos puntos hechos con
+       radial-gradient. El fondo se repite como un mosaico y se desplaza
+       despacio hacia arriba, mientras la opacidad sube y baja (parpadeo).
+       ===================================================================== */
+    .cielo {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 8%, rgba(110, 70, 220, .38), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 88% 28%, rgba(30, 120, 210, .26), transparent 70%),
+        radial-gradient(ellipse 70% 50% at 50% 105%, rgba(170, 50, 150, .28), transparent 70%),
+        linear-gradient(180deg, #070516 0%, #0b0822 50%, #05040f 100%);
+    }
+
+    .estrellas {
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat;
+    }
+
+    .estrellas--pequenas {
+      background-image:
+        radial-gradient(1px 1px at 25px 35px, #fff, transparent),
+        radial-gradient(1px 1px at 70px 160px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 60px, #fff, transparent),
+        radial-gradient(1px 1px at 190px 210px, #fff, transparent),
+        radial-gradient(1px 1px at 220px 20px, #fff, transparent),
+        radial-gradient(1px 1px at 160px 130px, #fff, transparent),
+        radial-gradient(1px 1px at 40px 230px, #fff, transparent),
+        radial-gradient(1px 1px at 240px 110px, #fff, transparent);
+      background-size: 260px 260px;
+      animation: deriva-pequenas 90s linear infinite,
+                 parpadeo 3.5s ease-in-out infinite alternate;
+    }
+
+    .estrellas--medianas {
+      background-image:
+        radial-gradient(1.5px 1.5px at 60px 300px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 40px, #cfe3ff, transparent),
+        radial-gradient(1.5px 1.5px at 260px 190px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 380px 330px, #ffe8c2, transparent),
+        radial-gradient(1.5px 1.5px at 330px 80px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 100px 150px, #e0d0ff, transparent);
+      background-size: 420px 420px;
+      animation: deriva-medianas 140s linear infinite,
+                 parpadeo 5s ease-in-out 1s infinite alternate;
+    }
+
+    .estrellas--grandes {
+      background-image:
+        radial-gradient(2px 2px at 120px 520px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 140px, #cfe3ff, transparent),
+        radial-gradient(2px 2px at 520px 400px, #ffe8c2, transparent),
+        radial-gradient(2px 2px at 640px 60px, #fff, transparent),
+        radial-gradient(2px 2px at 430px 650px, #e0d0ff, transparent);
+      background-size: 700px 700px;
+      animation: deriva-grandes 200s linear infinite,
+                 parpadeo 7s ease-in-out 2s infinite alternate;
+    }
+
+    /* Estrellas fugaces: una línea con degradado que cruza el cielo */
+    .fugaz {
+      position: absolute;
+      top: 12%;
+      left: 72%;
+      width: 150px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0));
+      opacity: 0;
+      animation: fugaz 9s ease-in 2s infinite;
+    }
+    .fugaz--2 {
+      top: 34%;
+      left: 95%;
+      animation-duration: 13s;
+      animation-delay: 6s;
+    }
+
+    /* =====================================================================
+       4. ANIMACIONES (keyframes)
+       ===================================================================== */
+    @keyframes deriva-pequenas { to { background-position: 0 -260px; } }
+    @keyframes deriva-medianas { to { background-position: 0 -420px; } }
+    @keyframes deriva-grandes  { to { background-position: 0 -700px; } }
+
+    @keyframes parpadeo {
+      from { opacity: .55; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes fugaz {
+      0%   { opacity: 0; transform: rotate(-35deg) translateX(0); }
+      2%   { opacity: 1; }
+      9%   { opacity: 0; transform: rotate(-35deg) translateX(-460px); }
+      100% { opacity: 0; transform: rotate(-35deg) translateX(-460px); }
+    }
+
+    @keyframes rotar { to { transform: rotate(360deg); } }
+
+    @keyframes brillo-titulo { to { background-position: 200% center; } }
+
+    /* Aparición con fundido y desenfoque */
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+      to   { opacity: 1; transform: none; filter: none; }
+    }
+
+    /* Giro en 3D al mostrar la imagen del signo */
+    @keyframes girar-entrada {
+      from { opacity: 0; transform: perspective(800px) rotateY(90deg) scale(.7); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Volteo de las tarjetas de compatibilidad */
+    @keyframes girar-tarjeta {
+      from { opacity: 0; transform: perspective(600px) rotateX(-60deg) translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* "Dibuja" el trazo del símbolo (ver pathLength en el JavaScript) */
+    @keyframes trazar { to { stroke-dashoffset: 0; } }
+
+    @keyframes latido {
+      0%, 100% { opacity: .85; }
+      50%      { opacity: 1; }
+    }
+
+    /* =====================================================================
+       5. CABECERA
+       ===================================================================== */
+    .cabecera {
+      text-align: center;
+      padding: clamp(48px, 9vw, 96px) 16px 16px;
+    }
+
+    /* Pequeño sistema solar decorativo: un sol con un planeta en órbita */
+    .orbita {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .22);
+      box-shadow: inset 0 0 20px rgba(177, 140, 255, .35), 0 0 30px rgba(177, 140, 255, .25);
+      animation: rotar 12s linear infinite;
+    }
+    .orbita::before {          /* el sol */
+      content: "";
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6d0, #ffd76b 45%, #ff9a3c);
+      box-shadow: 0 0 24px #ffb84d;
+    }
+    .orbita::after {           /* el planeta */
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: calc(50% - 5px);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8fd3ff;
+      box-shadow: 0 0 10px #8fd3ff;
+    }
+
+    .cabecera__antetitulo {
+      margin: 0;
+      font-size: .8rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    h1 {
+      margin: .15em 0 .2em;
+      font-family: var(--fuente-titulo);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 9vw, 5.2rem);
+      letter-spacing: .14em;
+      /* Texto relleno con un degradado que se desplaza (efecto brillo) */
+      background: linear-gradient(120deg, #fff 0%, #d9c8ff 30%, #ffd76b 50%, #d9c8ff 70%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(177, 140, 255, .45));
+      animation: brillo-titulo 8s linear infinite;
+    }
+
+    .subtitulo {
+      max-width: 58ch;
+      margin: 0 auto;
+      color: var(--texto-suave);
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+    }
+
+    /* Menú de navegación en forma de "píldoras" */
+    .menu {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 28px 0 0;
+      padding: 0;
+    }
+    .menu a {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: var(--texto);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .05em;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .14);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .menu a:hover {
+      background: rgba(177, 140, 255, .18);
+      border-color: rgba(177, 140, 255, .6);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       6. ESTRUCTURA Y TARJETAS DE CRISTAL (glassmorphism)
+       ===================================================================== */
+    .contenedor {
+      width: min(1100px, 100% - 32px);   /* 16px de margen a cada lado */
+      margin-inline: auto;
+    }
+
+    main > section { margin-block: clamp(36px, 6vw, 72px); }
+
+    /* Al saltar a una sección desde el menú, deja un pequeño margen arriba */
+    [id] { scroll-margin-top: 16px; }
+
+    .titulo-seccion {
+      margin: 0 0 .3em;
+      text-align: center;
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+      letter-spacing: .08em;
+    }
+    .intro-seccion {
+      max-width: 60ch;
+      margin: 0 auto 30px;
+      text-align: center;
+      color: var(--texto-suave);
+    }
+
+    .tarjeta {
+      position: relative;
+      padding: clamp(20px, 3.5vw, 34px);
+      border-radius: var(--radio);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025));
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    /* Borde brillante en degradado. Truco: un pseudo-elemento con el
+       degradado de fondo y una máscara que deja ver solo 1px del borde. */
+    .tarjeta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, .04) 40%, var(--acento));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: background .6s;
+    }
+
+    /* =====================================================================
+       7. FORMULARIOS (búsqueda por nombre y por fecha)
+       ===================================================================== */
+    .paneles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+      gap: 24px;
+    }
+
+    .panel__titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 6px;
+      font-family: var(--fuente-titulo);
+      font-size: 1.35rem;
+      letter-spacing: .04em;
+    }
+    .panel__numero {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      font-family: var(--fuente-texto);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      color: var(--foco);
+    }
+    .panel__texto {
+      margin: 0 0 20px;
+      color: var(--texto-suave);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      font: inherit;
+      color: var(--texto);
+      background: rgba(5, 4, 20, .55);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input::placeholder { color: rgba(236, 233, 255, .4); }
+    input:hover { border-color: rgba(177, 140, 255, .55); }
+    input:focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 2px;
+      background: rgba(5, 4, 20, .8);
+    }
+    /* Campo marcado como erróneo por el JavaScript */
+    input[aria-invalid="true"] {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(255, 92, 138, .2);
+    }
+
+    .fila-busqueda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .fila-busqueda input { flex: 1 1 200px; width: auto; }
+
+    .fila-fecha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mensaje {
+      min-height: 1.6em;
+      margin: 12px 0;
+      font-size: .93rem;
+      font-weight: 500;
+      color: var(--error);
+    }
+
+    /* =====================================================================
+       8. BOTONES
+       ===================================================================== */
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      font: 700 1rem var(--fuente-texto);
+      letter-spacing: .04em;
+      color: #140c2e;
+      background: linear-gradient(135deg, #efe6ff, #b18cff 55%, #7e5cff);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px -8px rgba(177, 140, 255, .85);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .boton:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 30px -8px rgba(177, 140, 255, 1);
+    }
+    .boton:active { transform: translateY(0) scale(.98); }
+
+    .boton--ancho { width: 100%; }
+
+    /* Botón de compatibilidades: transparente con el color del elemento */
+    .boton--secundario {
+      color: var(--texto);
+      background: color-mix(in srgb, var(--acento) 12%, transparent);
+      border: 1px solid var(--acento);
+      box-shadow: 0 0 22px -6px var(--acento);
+    }
+    .boton--secundario:hover {
+      background: color-mix(in srgb, var(--acento) 26%, transparent);
+      box-shadow: 0 10px 30px -6px var(--acento);
+    }
+
+    /* Botones pequeños con nombre de signo (elementos, error) */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-signo {
+      padding: 6px 14px;
+      font: 600 .9rem var(--fuente-texto);
+      color: var(--texto);
+      background: color-mix(in srgb, var(--acento) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--acento) 50%, transparent);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .chip-signo:hover {
+      background: color-mix(in srgb, var(--acento) 30%, transparent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px -6px var(--acento);
+    }
+
+    /* =====================================================================
+       9. RESULTADO (ficha del signo)
+       ===================================================================== */
+    .tarjeta--resultado {
+      box-shadow: 0 20px 60px -25px rgba(0, 0, 0, .8), 0 0 80px -30px var(--acento);
+      transition: box-shadow .6s;
+    }
+
+    .resultado {
+      display: grid;
+      align-items: center;
+      min-height: 240px;
+    }
+
+    .resultado__vacio {
+      text-align: center;
+      color: var(--texto-suave);
+    }
+    .resultado__vacio svg {
+      width: 56px;
+      fill: var(--foco);
+      filter: drop-shadow(0 0 12px var(--foco));
+      animation: latido 3s ease-in-out infinite;
+    }
+
+    .ficha {
+      display: grid;
+      grid-template-columns: minmax(180px, 270px) 1fr;
+      gap: clamp(20px, 4vw, 44px);
+      align-items: start;
+    }
+
+    .ficha__imagen {
+      width: 100%;
+      max-width: 270px;
+      margin-inline: auto;
+      color: var(--acento);              /* el SVG usa currentColor */
+      animation: girar-entrada 1s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+    .ficha__imagen svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 26px color-mix(in srgb, var(--acento) 55%, transparent));
+    }
+
+    /* Partes animadas del medallón SVG */
+    .medallon__anillo {
+      transform-origin: 100px 100px;     /* centro del viewBox 200×200 */
+      animation: rotar 60s linear infinite;
+    }
+    .medallon__glifo {
+      filter: drop-shadow(0 0 5px currentColor);
+      animation: latido 3.5s ease-in-out infinite;
+    }
+    .medallon__glifo > * {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: trazar 1.4s .35s ease forwards;
+    }
+
+    /* Los textos de la ficha aparecen uno detrás de otro */
+    .ficha__info > * { animation: aparecer .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .ficha__info > :nth-child(2) { animation-delay: .08s; }
+    .ficha__info > :nth-child(3) { animation-delay: .16s; }
+    .ficha__info > :nth-child(4) { animation-delay: .24s; }
+    .ficha__info > :nth-child(5) { animation-delay: .32s; }
+    .ficha__info > :nth-child(6) { animation-delay: .40s; }
+
+    .ficha__antetitulo {
+      margin: 0;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+    .ficha__nombre {
+      margin: 4px 0 0;
+      font-family: var(--fuente-titulo);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      letter-spacing: .06em;
+      color: var(--acento);
+      text-shadow: 0 0 30px color-mix(in srgb, var(--acento) 60%, transparent);
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: .88rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--acento) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--acento) 55%, transparent);
+    }
+    .etiqueta__icono {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: var(--acento);
+      stroke-width: 9;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .ficha__descripcion { margin: 0 0 14px; }
+
+    .rasgos {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+    .rasgos li {
+      padding: 4px 12px;
+      font-size: .9rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .06);
+    }
+    .rasgos li::before {
+      content: "✦ ";
+      color: var(--acento);
+    }
+
+    .datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .dato {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-left: 3px solid var(--acento);
+    }
+    .dato--ancho { grid-column: 1 / -1; }
+    .dato h4 {
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+    .dato p { margin: 0; }
+
+    /* =====================================================================
+       10. COMPATIBILIDADES
+       ===================================================================== */
+    .acciones-compat {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .compatibilidades {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      animation: aparecer .6s backwards;
+    }
+    .compatibilidades h3 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-family: var(--fuente-titulo);
+      font-size: 1.25rem;
+      letter-spacing: .06em;
+    }
+
+    .compat-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 16px;
+    }
+
+    .compat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 16px 18px;
+      font: inherit;
+      text-align: left;
+      color: var(--texto);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--acento) 18%, transparent), rgba(255, 255, 255, .03));
+      border: 1px solid color-mix(in srgb, var(--acento) 45%, transparent);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      /* "backwards" y no "both": así, al terminar, el :hover puede mover la tarjeta */
+      animation: girar-tarjeta .7s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+    .compat:nth-child(2) { animation-delay: .12s; }
+    .compat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -10px var(--acento);
+    }
+    .compat svg {
+      flex-shrink: 0;
+      width: 52px;
+      color: var(--acento);
+      filter: drop-shadow(0 0 6px var(--acento));
+    }
+    .compat strong {
+      display: block;
+      font-family: var(--fuente-titulo);
+      font-size: 1.2rem;
+      color: var(--acento);
+    }
+    .compat small { color: var(--texto-suave); }
+    .compat__ver {
+      margin-left: auto;
+      font-size: .8rem;
+      white-space: nowrap;
+      color: var(--texto-suave);
+    }
+
+    .compat-motivo {
+      max-width: 62ch;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: .95rem;
+      color: var(--texto-suave);
+    }
+
+    /* =====================================================================
+       11. RUEDA DEL ZODIACO
+       Cada botón se coloca en círculo con transform:
+       1) lo centra, 2) gira su ángulo, 3) lo empuja hacia fuera,
+       4) deshace el giro para que el contenido quede derecho.
+       ===================================================================== */
+    .rueda {
+      --tam: min(560px, calc(100vw - 32px));   /* tamaño de la rueda */
+      position: relative;
+      width: var(--tam);
+      height: var(--tam);
+      margin: 0 auto;
+    }
+    .rueda::before,
+    .rueda::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .rueda::before {
+      inset: 3%;
+      border: 1px dashed rgba(255, 255, 255, .2);
+      animation: rotar 90s linear infinite;
+    }
+    .rueda::after {
+      inset: 22%;
+      border: 1px solid rgba(177, 140, 255, .28);
+      box-shadow: inset 0 0 60px -10px rgba(177, 140, 255, .5);
+    }
+
+    .rueda__centro {
+      position: absolute;
+      inset: 31%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(177, 140, 255, .25), rgba(10, 8, 30, .65) 70%);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+    .rueda__centro span {
+      font-family: var(--fuente-titulo);
+      font-size: calc(var(--tam) * .12);
+      line-height: 1;
+      color: var(--foco);
+      text-shadow: 0 0 24px rgba(255, 215, 107, .6);
+    }
+    .rueda__centro small {
+      font-size: clamp(.6rem, 1.6vw, .75rem);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    .signo-rueda {
+      --ang: calc(var(--i) * 30deg - 90deg);  /* --i lo pone el JavaScript (0 a 11) */
+      --escala: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: calc(var(--tam) * .17);
+      height: calc(var(--tam) * .17);
+      padding: 0;
+      font: 600 clamp(.55rem, 1.5vw, .75rem)/1 var(--fuente-texto);
+      letter-spacing: .03em;
+      color: var(--texto);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .13), rgba(10, 8, 30, .78));
+      border: 1px solid color-mix(in srgb, var(--acento) 45%, transparent);
+      border-radius: 50%;
+      cursor: pointer;
+      transform:
+        translate(-50%, -50%)
+        rotate(var(--ang))
+        translateX(calc(var(--tam) * .39))
+        rotate(calc(var(--ang) * -1))
+        scale(var(--escala));
+      transition: transform .3s, box-shadow .3s, border-color .3s, background .3s;
+    }
+    .signo-rueda svg {
+      width: 46%;
+      color: var(--acento);
+      filter: drop-shadow(0 0 4px var(--acento));
+    }
+    .signo-rueda:hover,
+    .signo-rueda:focus-visible,
+    .signo-rueda.activo {
+      --escala: 1.13;
+      z-index: 2;
+      border-color: var(--acento);
+      box-shadow: 0 0 26px -2px var(--acento);
+    }
+    .signo-rueda.activo {
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--acento) 35%, transparent), rgba(10, 8, 30, .8));
+    }
+
+    /* =====================================================================
+       12. LOS CUATRO ELEMENTOS
+       ===================================================================== */
+    .elementos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      gap: 20px;
+    }
+    .elemento {
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .elemento:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8), 0 0 50px -20px var(--acento);
+    }
+    .elemento__icono {
+      width: 54px;
+      height: 54px;
+      fill: none;
+      stroke: var(--acento);
+      stroke-width: 5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px var(--acento));
+    }
+    .elemento h3 {
+      margin: 12px 0 2px;
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      color: var(--acento);
+    }
+    .elemento__claves {
+      margin: 0 0 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+    .elemento p { margin: 0 0 16px; }
+    .elemento .chips { margin-top: auto; }   /* los botones siempre abajo */
+
+    /* =====================================================================
+       13. PIE DE PÁGINA
+       ===================================================================== */
+    .pie {
+      padding: 32px 16px 48px;
+      text-align: center;
+      font-size: .88rem;
+      color: var(--texto-suave);
+    }
+    .pie p { margin: 4px 0; }
+
+    /* =====================================================================
+       14. RESPONSIVE (pantallas pequeñas)
+       ===================================================================== */
+    @media (max-width: 720px) {
+      .ficha { grid-template-columns: 1fr; }
+      .ficha__imagen { max-width: 210px; }
+    }
+
+    @media (max-width: 480px) {
+      .fila-busqueda .boton { width: 100%; }
+      /* En la rueda pequeña solo cabe el símbolo; el nombre sigue en aria-label */
+      .signo-rueda span { display: none; }
+      .signo-rueda svg { width: 56%; }
+      .compat__ver { display: none; }
+    }
+
+    /* =====================================================================
+       15. MOVIMIENTO REDUCIDO
+       Si la persona ha pedido al sistema menos animaciones, las quitamos.
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo animado: tres capas de estrellas y dos estrellas fugaces -->
+  <div class="cielo" aria-hidden="true">
+    <div class="estrellas estrellas--pequenas"></div>
+    <div class="estrellas estrellas--medianas"></div>
+    <div class="estrellas estrellas--grandes"></div>
+    <span class="fugaz"></span>
+    <span class="fugaz fugaz--2"></span>
+  </div>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera">
+    <div class="orbita" aria-hidden="true"></div>
+    <p class="cabecera__antetitulo">Guía interactiva</p>
+    <h1>Zodiaco</h1>
+    <p class="subtitulo">
+      Descubre tu signo por su nombre o por tu fecha de nacimiento, explora sus rasgos
+      y averigua con qué signos conectas mejor.
+    </p>
+    <nav aria-label="Secciones de la página">
+      <ul class="menu">
+        <li><a href="#buscar">Buscar</a></li>
+        <li><a href="#fecha">Por fecha</a></li>
+        <li><a href="#rueda">Rueda</a></li>
+        <li><a href="#elementos">Elementos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- ===================== 1 y 3. FORMULARIOS ===================== -->
+    <section class="paneles" aria-label="Formas de consultar un signo">
+
+      <!-- Usamos <form> para que también funcione con la tecla Intro.
+           "novalidate" desactiva los avisos del navegador: validamos nosotros. -->
+      <form class="tarjeta panel" id="buscar" novalidate>
+        <h2 class="panel__titulo"><span class="panel__numero">01</span> Buscar por nombre</h2>
+        <p class="panel__texto">Escribe el nombre de un signo. Da igual que uses mayúsculas o tildes.</p>
+
+        <div class="campo">
+          <label for="entrada-signo">Nombre del signo</label>
+          <div class="fila-busqueda">
+            <input type="text" id="entrada-signo" list="lista-nombres"
+                   placeholder="Ej.: Géminis" autocomplete="off" spellcheck="false">
+            <button type="submit" class="boton">Buscar signo</button>
+          </div>
+        </div>
+
+        <!-- Sugerencias al escribir -->
+        <datalist id="lista-nombres">
+          <option value="Aries"></option>
+          <option value="Tauro"></option>
+          <option value="Géminis"></option>
+          <option value="Cáncer"></option>
+          <option value="Leo"></option>
+          <option value="Virgo"></option>
+          <option value="Libra"></option>
+          <option value="Escorpio"></option>
+          <option value="Sagitario"></option>
+          <option value="Capricornio"></option>
+          <option value="Acuario"></option>
+          <option value="Piscis"></option>
+        </datalist>
+      </form>
+
+      <form class="tarjeta panel" id="fecha" novalidate>
+        <h2 class="panel__titulo"><span class="panel__numero">02</span> Calcular por fecha</h2>
+        <p class="panel__texto">Escribe en número el día y el mes en que naciste.</p>
+
+        <!-- type="text" (y no "number") para poder detectar si alguien escribe letras.
+             inputmode="numeric" muestra el teclado numérico en el móvil. -->
+        <div class="fila-fecha">
+          <div class="campo">
+            <label for="entrada-dia">Día</label>
+            <input type="text" id="entrada-dia" inputmode="numeric" placeholder="1 – 31"
+                   autocomplete="off" aria-describedby="mensaje-fecha">
+          </div>
+          <div class="campo">
+            <label for="entrada-mes">Mes</label>
+            <input type="text" id="entrada-mes" inputmode="numeric" placeholder="1 – 12"
+                   autocomplete="off" aria-describedby="mensaje-fecha">
+          </div>
+        </div>
+
+        <p class="mensaje" id="mensaje-fecha" role="alert"></p>
+        <button type="submit" class="boton boton--ancho">Calcular signo</button>
+      </form>
+    </section>
+
+    <!-- ===================== RESULTADO + 2. COMPATIBILIDADES ===================== -->
+    <section id="zona-resultado" aria-labelledby="titulo-resultado">
+      <h2 class="sr-only" id="titulo-resultado">Resultado</h2>
+
+      <div class="tarjeta tarjeta--resultado" id="tarjeta-resultado">
+        <!-- Aquí escribe el JavaScript la ficha con innerHTML -->
+        <div id="resultado" class="resultado">
+          <div class="resultado__vacio">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 6 L59 41 L94 50 L59 59 L50 94 L41 59 L6 50 L41 41 Z"/>
+            </svg>
+            <p>
+              Aquí aparecerá la ficha del signo.<br>
+              Búscalo por su nombre, calcúlalo con tu fecha o pulsa uno en la rueda.
+            </p>
+          </div>
+        </div>
+
+        <!-- Oculto (hidden) hasta que se muestre un signo -->
+        <div class="acciones-compat">
+          <button type="button" id="boton-compatibilidades" class="boton boton--secundario"
+                  aria-expanded="false" aria-controls="compatibilidades" hidden>
+            Ver compatibilidades
+          </button>
+        </div>
+
+        <div id="compatibilidades" class="compatibilidades" hidden></div>
+      </div>
+
+      <!-- Avisos breves para lectores de pantalla -->
+      <p id="estado" class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <!-- ===================== RUEDA DEL ZODIACO ===================== -->
+    <section id="rueda" aria-labelledby="titulo-rueda">
+      <h2 class="titulo-seccion" id="titulo-rueda">La rueda del zodiaco</h2>
+      <p class="intro-seccion">Pulsa cualquier signo para ver su ficha completa.</p>
+
+      <!-- Los 12 botones los crea el JavaScript -->
+      <div class="rueda" id="rueda-signos">
+        <div class="rueda__centro" aria-hidden="true">
+          <span>12</span>
+          <small>signos</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOS CUATRO ELEMENTOS ===================== -->
+    <section id="elementos" aria-labelledby="titulo-elementos">
+      <h2 class="titulo-seccion" id="titulo-elementos">Los cuatro elementos</h2>
+      <p class="intro-seccion">
+        La astrología agrupa los doce signos en cuatro elementos. Cada elemento reúne
+        tres signos que comparten una forma parecida de ver la vida.
+      </p>
+
+      <div class="elementos">
+        <article class="tarjeta elemento" data-elemento="fuego">
+          <!-- Símbolos alquímicos: triángulo hacia arriba = fuego -->
+          <svg class="elemento__icono" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 16 L86 80 H14 Z"/>
+          </svg>
+          <h3>Fuego</h3>
+          <p class="elemento__claves">Energía · Pasión · Acción</p>
+          <p>Son entusiastas, valientes y espontáneos. Contagian su vitalidad, les gusta
+             tomar la iniciativa y les mueve la ilusión de empezar cosas nuevas.</p>
+          <div class="chips">
+            <button type="button" class="chip-signo" data-signo="aries">Aries</button>
+            <button type="button" class="chip-signo" data-signo="leo">Leo</button>
+            <button type="button" class="chip-signo" data-signo="sagitario">Sagitario</button>
+          </div>
+        </article>
+
+        <article class="tarjeta elemento" data-elemento="tierra">
+          <!-- Triángulo hacia abajo con una línea = tierra -->
+          <svg class="elemento__icono" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 84 L86 20 H14 Z"/><path d="M20 42 H80"/>
+          </svg>
+          <h3>Tierra</h3>
+          <p class="elemento__claves">Estabilidad · Constancia · Realismo</p>
+          <p>Son prácticos, pacientes y responsables. Prefieren lo concreto a lo
+             abstracto y construyen paso a paso, con los pies en el suelo.</p>
+          <div class="chips">
+            <button type="button" class="chip-signo" data-signo="tauro">Tauro</button>
+            <button type="button" class="chip-signo" data-signo="virgo">Virgo</button>
+            <button type="button" class="chip-signo" data-signo="capricornio">Capricornio</button>
+          </div>
+        </article>
+
+        <article class="tarjeta elemento" data-elemento="aire">
+          <!-- Triángulo hacia arriba con una línea = aire -->
+          <svg class="elemento__icono" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 16 L86 80 H14 Z"/><path d="M20 58 H80"/>
+          </svg>
+          <h3>Aire</h3>
+          <p class="elemento__claves">Ideas · Comunicación · Libertad</p>
+          <p>Son curiosos, sociables y racionales. Les encanta conversar, intercambiar
+             ideas y conocer gente; necesitan espacio para pensar por su cuenta.</p>
+          <div class="chips">
+            <button type="button" class="chip-signo" data-signo="geminis">Géminis</button>
+            <button type="button" class="chip-signo" data-signo="libra">Libra</button>
+            <button type="button" class="chip-signo" data-signo="acuario">Acuario</button>
+          </div>
+        </article>
+
+        <article class="tarjeta elemento" data-elemento="agua">
+          <!-- Triángulo hacia abajo = agua -->
+          <svg class="elemento__icono" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 84 L86 20 H14 Z"/>
+          </svg>
+          <h3>Agua</h3>
+          <p class="elemento__claves">Emoción · Intuición · Empatía</p>
+          <p>Son sensibles, intuitivos y protectores. Viven las emociones con
+             intensidad y captan enseguida cómo se sienten los demás.</p>
+          <div class="chips">
+            <button type="button" class="chip-signo" data-signo="cancer">Cáncer</button>
+            <button type="button" class="chip-signo" data-signo="escorpio">Escorpio</button>
+            <button type="button" class="chip-signo" data-signo="piscis">Piscis</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Versión IA de la práctica «Signos del zodiaco» · 1.º DAW · Programación</p>
+    <p>La astrología no es una ciencia: esta página es educativa y de entretenimiento.</p>
+  </footer>
+
+  <script>
+    "use strict";  // modo estricto: el navegador avisa de más errores
+
+    /* =====================================================================
+       1. DATOS GENERALES
+       ===================================================================== */
+
+    // Los 12 signos en el orden del zodiaco (se usan para construir la rueda)
+    const LISTA_SIGNOS = [
+      "aries", "tauro", "geminis", "cancer", "leo", "virgo",
+      "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"
+    ];
+
+    const NOMBRES_ELEMENTO = { fuego: "Fuego", tierra: "Tierra", aire: "Aire", agua: "Agua" };
+
+    // Frase que explica por qué se llevan bien los signos de un mismo elemento
+    const AFINIDAD_ELEMENTO = {
+      fuego: "comparten entusiasmo, energía y ganas de vivir aventuras",
+      tierra: "comparten la constancia, el realismo y el gusto por construir algo sólido",
+      aire: "comparten la curiosidad, las ideas y las ganas de conversar",
+      agua: "comparten la sensibilidad, la intuición y la profundidad emocional"
+    };
+
+    // Símbolos alquímicos de los elementos (para las etiquetas de la ficha)
+    const ICONOS_ELEMENTO = {
+      fuego: '<path d="M50 16 L86 80 H14 Z"/>',
+      tierra: '<path d="M50 84 L86 20 H14 Z"/><path d="M20 42 H80"/>',
+      aire: '<path d="M50 16 L86 80 H14 Z"/><path d="M20 58 H80"/>',
+      agua: '<path d="M50 84 L86 20 H14 Z"/>'
+    };
+
+    const NOMBRES_MES = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    // Días máximos de cada mes (febrero con 29 porque no sabemos el año).
+    // Es solo una lista de números: no usamos objetos Date.
+    const DIAS_POR_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+    /* =====================================================================
+       2. IMÁGENES SVG
+       Cada símbolo se dibuja con trazos dentro de un cuadrado de 100×100.
+       Todos usan el mismo grosor y "currentColor", así toman el color del
+       elemento y el estilo es coherente entre los doce.
+       ===================================================================== */
+    const GLIFOS = {
+      aries:
+        '<path d="M50 86 V46"/>' +
+        '<path d="M50 46 C50 22 38 14 28 16 C16 18 14 34 22 42 C26 46 32 47 35 44"/>' +
+        '<path d="M50 46 C50 22 62 14 72 16 C84 18 86 34 78 42 C74 46 68 47 65 44"/>',
+      tauro:
+        '<circle cx="50" cy="64" r="21"/>' +
+        '<path d="M16 16 C20 34 34 43 50 43 C66 43 80 34 84 16"/>',
+      geminis:
+        '<path d="M22 18 Q50 30 78 18"/><path d="M22 82 Q50 70 78 82"/>' +
+        '<path d="M38 25 V75"/><path d="M62 25 V75"/>',
+      cancer:
+        '<circle cx="30" cy="40" r="11"/><path d="M30 29 C48 18 74 20 86 36"/>' +
+        '<circle cx="70" cy="60" r="11"/><path d="M70 71 C52 82 26 80 14 64"/>',
+      leo:
+        '<circle cx="30" cy="64" r="12"/>' +
+        '<path d="M42 64 C42 44 36 30 46 22 C56 14 74 18 76 32 C78 44 66 52 64 62 C62 74 70 82 80 80 C86 79 88 74 86 70"/>',
+      virgo:
+        '<path d="M14 30 V74"/><path d="M14 38 C14 26 32 26 32 38 V74"/>' +
+        '<path d="M32 38 C32 26 50 26 50 38 V66 C50 80 62 86 74 74"/>' +
+        '<path d="M50 60 C54 46 76 42 80 56 C84 70 68 80 58 86"/>',
+      libra:
+        '<path d="M16 80 H84"/>' +
+        '<path d="M16 64 H34 C28 56 28 40 40 34 C46 31 54 31 60 34 C72 40 72 56 66 64 H84"/>',
+      escorpio:
+        '<path d="M14 30 V74"/><path d="M14 38 C14 26 32 26 32 38 V74"/>' +
+        '<path d="M32 38 C32 26 50 26 50 38 V70 C50 78 56 80 64 78 L84 72"/>' +
+        '<path d="M74 64 L84 72 L76 82"/>',
+      sagitario:
+        '<path d="M20 80 L80 20"/><path d="M50 20 H80 V50"/><path d="M30 48 L52 70"/>',
+      capricornio:
+        '<path d="M16 24 L32 70 L46 30 C50 22 58 26 58 38 V62 C58 76 72 82 80 72 C88 60 74 50 66 58 C58 66 60 80 48 88"/>',
+      acuario:
+        '<path d="M14 44 L28 32 L42 44 L56 32 L70 44 L84 32"/>' +
+        '<path d="M14 68 L28 56 L42 68 L56 56 L70 68 L84 56"/>',
+      piscis:
+        '<path d="M24 16 C46 32 46 68 24 84"/><path d="M76 16 C54 32 54 68 76 84"/>' +
+        '<path d="M20 50 H80"/>'
+    };
+
+    // Imagen de error: un signo de interrogación
+    const GLIFO_ERROR =
+      '<path d="M34 38 C34 20 66 20 66 38 C66 52 50 52 50 64"/>' +
+      '<circle cx="50" cy="80" r="2" fill="currentColor"/>';
+
+    // Cuatro destellos fijos que decoran el medallón
+    const DESTELLOS_MEDALLON =
+      '<path d="M46 41 L47.2 44.8 L51 46 L47.2 47.2 L46 51 L44.8 47.2 L41 46 L44.8 44.8 Z"/>' +
+      '<path d="M154 42.5 L154.9 45.1 L157.5 46 L154.9 46.9 L154 49.5 L153.1 46.9 L150.5 46 L153.1 45.1 Z"/>' +
+      '<path d="M154 149 L155.2 152.8 L159 154 L155.2 155.2 L154 159 L152.8 155.2 L149 154 L152.8 152.8 Z"/>' +
+      '<path d="M46 150.5 L46.9 153.1 L49.5 154 L46.9 154.9 L46 157.5 L45.1 154.9 L42.5 154 L45.1 153.1 Z"/>';
+
+    // Las 12 marcas del anillo (una cada 30 grados) se calculan una sola vez
+    const MARCAS_MEDALLON = crearMarcasDelAnillo();
+
+    // Cada degradado SVG necesita un id único en la página: usamos un contador
+    let contadorDegradados = 0;
+
+    /**
+     * Calcula con seno y coseno las 12 rayitas del anillo del medallón.
+     * El centro del dibujo es (100, 100).
+     */
+    function crearMarcasDelAnillo() {
+      let lineas = "";
+      for (let i = 0; i < 12; i++) {
+        const angulo = (i * 30 * Math.PI) / 180;      // grados → radianes
+        const x1 = (100 + 86 * Math.cos(angulo)).toFixed(1);
+        const y1 = (100 + 86 * Math.sin(angulo)).toFixed(1);
+        const x2 = (100 + 92 * Math.cos(angulo)).toFixed(1);
+        const y2 = (100 + 92 * Math.sin(angulo)).toFixed(1);
+        lineas += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="2" stroke-opacity="0.7"/>`;
+      }
+      return lineas;
+    }
+
+    /**
+     * Devuelve el SVG grande (medallón) de un signo o el de error.
+     * pathLength="1" hace que cada trazo "mida" 1; así el CSS puede
+     * animar su dibujo de 1 (oculto) a 0 (visible) sin saber su longitud real.
+     */
+    function dibujarMedallon(clave, textoAlternativo) {
+      contadorDegradados++;
+      const idDegradado = "halo-" + contadorDegradados;
+      const glifo = clave === "error" ? GLIFO_ERROR : GLIFOS[clave];
+      const glifoAnimado = glifo
+        .replaceAll("<path ", '<path pathLength="1" ')
+        .replaceAll("<circle ", '<circle pathLength="1" ');
+
+      return `
+        <svg class="medallon" viewBox="0 0 200 200" role="img" aria-label="${textoAlternativo}">
+          <defs>
+            <radialGradient id="${idDegradado}" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="currentColor" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#${idDegradado})"/>
+          <circle cx="100" cy="100" r="93" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+          <g class="medallon__anillo" fill="none" stroke="currentColor">
+            <circle cx="100" cy="100" r="82" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="1 5"/>
+            ${MARCAS_MEDALLON}
+          </g>
+          <circle cx="100" cy="100" r="70" fill="#0a0820" fill-opacity="0.6" stroke="currentColor" stroke-opacity="0.35"/>
+          <g fill="currentColor" opacity="0.85">${DESTELLOS_MEDALLON}</g>
+          <g class="medallon__glifo" transform="translate(55 55) scale(0.9)" fill="none"
+             stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+            ${glifoAnimado}
+          </g>
+        </svg>`;
+    }
+
+    /** Devuelve solo el símbolo, pequeño (para la rueda y las compatibilidades). */
+    function dibujarIcono(clave) {
+      return `
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            ${GLIFOS[clave]}
+          </g>
+        </svg>`;
+    }
+
+    /* =====================================================================
+       3. EL SWITCH: comprueba el signo y devuelve toda su información
+       Recibe el nombre YA normalizado (sin tildes y en minúsculas).
+       Si el nombre no es un signo, devuelve null.
+       ===================================================================== */
+    function obtenerSigno(nombre) {
+      switch (nombre) {
+        case "aries":
+          return {
+            clave: "aries",
+            nombre: "Aries",
+            fechas: "Del 21 de marzo al 19 de abril",
+            elemento: "fuego",
+            descripcion: "Primer signo del zodiaco. Aries representa el impulso de empezar: es directo, valiente y lleno de energía. Le gustan los retos y prefiere actuar antes que esperar.",
+            rasgos: ["Valiente", "Entusiasta", "Directo", "Competitivo"],
+            planeta: "Marte",
+            suerte: "Rubí · color rojo",
+            fuerte: "La iniciativa: siempre es el primero en lanzarse.",
+            debil: "La impaciencia y el genio rápido.",
+            curiosidad: "Se representa con el carnero del vellocino de oro de la mitología griega. Abre el zodiaco porque el Sol entra en Aries con el equinoccio de primavera.",
+            compatibles: ["leo", "sagitario"]
+          };
+
+        case "tauro":
+          return {
+            clave: "tauro",
+            nombre: "Tauro",
+            fechas: "Del 20 de abril al 20 de mayo",
+            elemento: "tierra",
+            descripcion: "Tauro es constante, tranquilo y muy práctico. Valora la seguridad, la comodidad y los placeres sencillos: la buena comida, la música y la naturaleza.",
+            rasgos: ["Paciente", "Leal", "Práctico", "Sensorial"],
+            planeta: "Venus",
+            suerte: "Esmeralda · color verde",
+            fuerte: "La constancia: cuando empieza algo, lo termina.",
+            debil: "La terquedad y la resistencia a los cambios.",
+            curiosidad: "En la constelación de Tauro están las Pléyades, un grupo de estrellas que se ve a simple vista en las noches de invierno.",
+            compatibles: ["virgo", "capricornio"]
+          };
+
+        case "geminis":
+          return {
+            clave: "geminis",
+            nombre: "Géminis",
+            fechas: "Del 21 de mayo al 20 de junio",
+            elemento: "aire",
+            descripcion: "Géminis es curioso, ingenioso y comunicativo. Su mente va rápida: le encanta aprender, conversar y conocer gente nueva.",
+            rasgos: ["Curioso", "Versátil", "Sociable", "Ingenioso"],
+            planeta: "Mercurio",
+            suerte: "Ágata · color amarillo",
+            fuerte: "La capacidad de adaptarse a cualquier situación.",
+            debil: "La inconstancia: se aburre pronto y cambia de idea.",
+            curiosidad: "Sus dos estrellas más brillantes se llaman Cástor y Pólux, como los gemelos de la mitología griega.",
+            compatibles: ["libra", "acuario"]
+          };
+
+        case "cancer":
+          return {
+            clave: "cancer",
+            nombre: "Cáncer",
+            fechas: "Del 21 de junio al 22 de julio",
+            elemento: "agua",
+            descripcion: "Cáncer es sensible, protector y muy familiar. Cuida de los suyos, tiene una gran memoria emocional y necesita sentirse en casa.",
+            rasgos: ["Empático", "Protector", "Intuitivo", "Leal"],
+            planeta: "La Luna",
+            suerte: "Piedra de luna · color plateado",
+            fuerte: "La empatía: entiende lo que sienten los demás.",
+            debil: "Los cambios de humor y la tendencia a encerrarse en su caparazón.",
+            curiosidad: "Es la constelación del zodiaco menos brillante. En su centro está el cúmulo del Pesebre, un enjambre de estrellas que se distingue con prismáticos.",
+            compatibles: ["escorpio", "piscis"]
+          };
+
+        case "leo":
+          return {
+            clave: "leo",
+            nombre: "Leo",
+            fechas: "Del 23 de julio al 22 de agosto",
+            elemento: "fuego",
+            descripcion: "Leo es generoso, creativo y carismático. Le gusta brillar, ser protagonista y animar con su optimismo a quienes le rodean.",
+            rasgos: ["Carismático", "Generoso", "Creativo", "Seguro de sí"],
+            planeta: "El Sol",
+            suerte: "Citrino · color dorado",
+            fuerte: "La generosidad y la capacidad de liderar.",
+            debil: "El orgullo y la necesidad de reconocimiento.",
+            curiosidad: "Su estrella más brillante es Régulo, que significa «pequeño rey». Cada noviembre parece salir de Leo la lluvia de estrellas de las Leónidas.",
+            compatibles: ["aries", "sagitario"]
+          };
+
+        case "virgo":
+          return {
+            clave: "virgo",
+            nombre: "Virgo",
+            fechas: "Del 23 de agosto al 22 de septiembre",
+            elemento: "tierra",
+            descripcion: "Virgo es analítico, ordenado y servicial. Se fija en los detalles, le gusta hacer las cosas bien y ayudar de forma práctica.",
+            rasgos: ["Detallista", "Trabajador", "Analítico", "Servicial"],
+            planeta: "Mercurio",
+            suerte: "Zafiro · color azul marino",
+            fuerte: "La precisión: encuentra el error que nadie ve.",
+            debil: "El perfeccionismo y la autocrítica excesiva.",
+            curiosidad: "Es la constelación más grande del zodiaco. Su estrella principal, Espiga, representa una espiga de trigo en la mano de la doncella.",
+            compatibles: ["tauro", "capricornio"]
+          };
+
+        case "libra":
+          return {
+            clave: "libra",
+            nombre: "Libra",
+            fechas: "Del 23 de septiembre al 22 de octubre",
+            elemento: "aire",
+            descripcion: "Libra busca el equilibrio, la armonía y la justicia. Es diplomático, amable y tiene buen gusto para la belleza y el arte.",
+            rasgos: ["Diplomático", "Justo", "Sociable", "Elegante"],
+            planeta: "Venus",
+            suerte: "Ópalo · color rosa",
+            fuerte: "La diplomacia: sabe mediar en cualquier conflicto.",
+            debil: "La indecisión: le cuesta elegir entre dos opciones.",
+            curiosidad: "Es el único signo representado por un objeto, la balanza. Antiguamente sus estrellas se consideraban «las pinzas del escorpión».",
+            compatibles: ["geminis", "acuario"]
+          };
+
+        // Dos "case" seguidos: "escorpio" y "escorpion" llevan al mismo resultado
+        case "escorpio":
+        case "escorpion":
+          return {
+            clave: "escorpio",
+            nombre: "Escorpio",
+            fechas: "Del 23 de octubre al 21 de noviembre",
+            elemento: "agua",
+            descripcion: "Escorpio es intenso, apasionado y muy observador. Sus emociones son profundas y, cuando se compromete, lo hace de verdad.",
+            rasgos: ["Intenso", "Leal", "Decidido", "Magnético"],
+            planeta: "Plutón (y Marte en la astrología clásica)",
+            suerte: "Topacio · color granate",
+            fuerte: "La determinación: no se rinde fácilmente.",
+            debil: "Los celos y la dificultad para perdonar.",
+            curiosidad: "Su estrella más brillante, Antares, es una supergigante roja; su nombre significa «rival de Marte» por su color.",
+            compatibles: ["cancer", "piscis"]
+          };
+
+        case "sagitario":
+          return {
+            clave: "sagitario",
+            nombre: "Sagitario",
+            fechas: "Del 22 de noviembre al 21 de diciembre",
+            elemento: "fuego",
+            descripcion: "Sagitario es aventurero, optimista y amante de la libertad. Le encanta viajar, aprender y buscar el sentido de las cosas.",
+            rasgos: ["Aventurero", "Optimista", "Sincero", "Independiente"],
+            planeta: "Júpiter",
+            suerte: "Turquesa · color morado",
+            fuerte: "El optimismo contagioso.",
+            debil: "La impaciencia y la falta de tacto al decir lo que piensa.",
+            curiosidad: "Mirando hacia Sagitario se encuentra el centro de nuestra galaxia, la Vía Láctea.",
+            compatibles: ["aries", "leo"]
+          };
+
+        case "capricornio":
+          return {
+            clave: "capricornio",
+            nombre: "Capricornio",
+            fechas: "Del 22 de diciembre al 19 de enero",
+            elemento: "tierra",
+            descripcion: "Capricornio es ambicioso, responsable y disciplinado. Se marca metas a largo plazo y trabaja con paciencia hasta alcanzarlas.",
+            rasgos: ["Responsable", "Ambicioso", "Disciplinado", "Realista"],
+            planeta: "Saturno",
+            suerte: "Ónix · color gris oscuro",
+            fuerte: "La disciplina: puede esforzarse durante años por un objetivo.",
+            debil: "La rigidez y la tendencia a trabajar demasiado.",
+            curiosidad: "Se representa como una cabra con cola de pez. El trópico de Capricornio se llama así porque hace unos 2000 años el Sol estaba en esta constelación durante el solsticio de diciembre.",
+            compatibles: ["tauro", "virgo"]
+          };
+
+        case "acuario":
+          return {
+            clave: "acuario",
+            nombre: "Acuario",
+            fechas: "Del 20 de enero al 18 de febrero",
+            elemento: "aire",
+            descripcion: "Acuario es original, independiente y humanitario. Piensa en el futuro, defiende sus ideas y le importa mejorar el mundo.",
+            rasgos: ["Original", "Independiente", "Humanitario", "Idealista"],
+            planeta: "Urano (y Saturno en la astrología clásica)",
+            suerte: "Amatista · color azul eléctrico",
+            fuerte: "La creatividad para encontrar soluciones nuevas.",
+            debil: "Puede parecer distante o testarudo con sus ideas.",
+            curiosidad: "De esta constelación parece salir la lluvia de estrellas de las Eta Acuáridas, formada por restos del cometa Halley.",
+            compatibles: ["geminis", "libra"]
+          };
+
+        case "piscis":
+          return {
+            clave: "piscis",
+            nombre: "Piscis",
+            fechas: "Del 19 de febrero al 20 de marzo",
+            elemento: "agua",
+            descripcion: "Piscis es soñador, compasivo e imaginativo. Tiene una gran sensibilidad artística y una intuición que a menudo le guía.",
+            rasgos: ["Compasivo", "Imaginativo", "Intuitivo", "Artístico"],
+            planeta: "Neptuno (y Júpiter en la astrología clásica)",
+            suerte: "Aguamarina · color verde mar",
+            fuerte: "La compasión: se pone en el lugar de los demás.",
+            debil: "Tiende a evadirse de la realidad cuando algo le preocupa.",
+            curiosidad: "Hoy el equinoccio de primavera ocurre con el Sol en la constelación de Piscis, no en Aries, por un movimiento lentísimo del eje de la Tierra llamado precesión.",
+            compatibles: ["cancer", "escorpio"]
+          };
+
+        default:
+          return null;   // no es ningún signo
+      }
+    }
+
+    /* =====================================================================
+       4. FUNCIONES DE AYUDA
+       ===================================================================== */
+
+    /**
+     * Deja el texto listo para el switch:
+     * "  CÁNCER " → "cancer"
+     * normalize("NFD") separa cada letra de su tilde ("á" → "a" + "´")
+     * y replace borra esas tildes sueltas.
+     */
+    function normalizarTexto(texto) {
+      return texto
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "");
+    }
+
+    /**
+     * Convierte los caracteres especiales de HTML en texto inofensivo.
+     * Así, si alguien escribe <b>hola</b>, se muestra tal cual y no
+     * se interpreta como HTML al usar innerHTML.
+     */
+    function escaparHTML(texto) {
+      const reemplazos = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return texto.replace(/[&<>"']/g, (caracter) => reemplazos[caracter]);
+    }
+
+    /** Pone en mayúscula la primera letra: "abril" → "Abril" */
+    function capitalizar(texto) {
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    /** Mensaje corto para lectores de pantalla */
+    function anunciar(mensaje) {
+      document.getElementById("estado").textContent = mensaje;
+    }
+
+    /** Hace scroll hasta el resultado solo si no se está viendo ya */
+    function llevarAlResultado() {
+      const zona = document.getElementById("zona-resultado");
+      const posicion = zona.getBoundingClientRect();
+      const fueraDeVista = posicion.top < 0 || posicion.top > window.innerHeight * 0.55;
+      const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (fueraDeVista) {
+        zona.scrollIntoView({ behavior: menosMovimiento ? "auto" : "smooth", block: "start" });
+      }
+    }
+
+    /* =====================================================================
+       5. MOSTRAR UN SIGNO (función central)
+       La usan la búsqueda, el cálculo por fecha, la rueda, los elementos
+       y las compatibilidades: todas pasan por el mismo switch.
+       ===================================================================== */
+
+    // Guardamos el último signo mostrado para saber de quién ver las compatibilidades
+    let signoActual = null;
+
+    function mostrarSigno(textoEscrito, antetitulo = "Signo del zodiaco") {
+      const signo = obtenerSigno(normalizarTexto(textoEscrito));
+
+      ocultarCompatibilidades();   // al cambiar de signo, se cierran
+
+      if (signo === null) {
+        signoActual = null;
+        mostrarError(textoEscrito);
+        ocultarBotonCompatibilidades();
+        marcarActivoEnRueda(null);
+        anunciar("Signo no encontrado.");
+        return;
+      }
+
+      signoActual = signo;
+      pintarFicha(signo, antetitulo);
+      mostrarBotonCompatibilidades();
+      marcarActivoEnRueda(signo.clave);
+      anunciar(`Mostrando la ficha de ${signo.nombre}.`);
+    }
+
+    /**
+     * Escribe la ficha del signo con innerHTML.
+     * Como innerHTML crea elementos nuevos, sus animaciones CSS
+     * arrancan solas cada vez.
+     */
+    function pintarFicha(signo, antetitulo) {
+      document.getElementById("tarjeta-resultado").dataset.elemento = signo.elemento;
+
+      const listaRasgos = signo.rasgos.map((rasgo) => `<li>${rasgo}</li>`).join("");
+
+      document.getElementById("resultado").innerHTML = `
+        <article class="ficha">
+          <div class="ficha__imagen">
+            ${dibujarMedallon(signo.clave, "Símbolo de " + signo.nombre)}
+          </div>
+
+          <div class="ficha__info">
+            <p class="ficha__antetitulo">${antetitulo}</p>
+            <h3 class="ficha__nombre">${signo.nombre}</h3>
+
+            <div class="etiquetas">
+              <span class="etiqueta">${signo.fechas}</span>
+              <span class="etiqueta">
+                <svg class="etiqueta__icono" viewBox="0 0 100 100" aria-hidden="true">${ICONOS_ELEMENTO[signo.elemento]}</svg>
+                Elemento: ${NOMBRES_ELEMENTO[signo.elemento]}
+              </span>
+            </div>
+
+            <p class="ficha__descripcion">${signo.descripcion}</p>
+
+            <ul class="rasgos" aria-label="Rasgos principales">${listaRasgos}</ul>
+
+            <div class="datos">
+              <div class="dato"><h4>Planeta regente</h4><p>${signo.planeta}</p></div>
+              <div class="dato"><h4>Piedra y color de la suerte</h4><p>${signo.suerte}</p></div>
+              <div class="dato"><h4>Punto fuerte</h4><p>${signo.fuerte}</p></div>
+              <div class="dato"><h4>Punto débil</h4><p>${signo.debil}</p></div>
+              <div class="dato dato--ancho"><h4>Curiosidad</h4><p>${signo.curiosidad}</p></div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    /** Ficha de error, con su propia imagen y botones para probar otro signo */
+    function mostrarError(textoEscrito) {
+      document.getElementById("tarjeta-resultado").dataset.elemento = "error";
+
+      const texto = textoEscrito.trim();
+      const explicacion = texto === ""
+        ? "No has escrito ningún nombre."
+        : `«${escaparHTML(texto)}» no es un signo del zodiaco.`;
+
+      const sugerencias = LISTA_SIGNOS.map((clave) => {
+        const signo = obtenerSigno(clave);
+        return `<button type="button" class="chip-signo" data-signo="${clave}" data-elemento="${signo.elemento}">${signo.nombre}</button>`;
+      }).join("");
+
+      document.getElementById("resultado").innerHTML = `
+        <article class="ficha">
+          <div class="ficha__imagen">
+            ${dibujarMedallon("error", "Signo no encontrado")}
+          </div>
+          <div class="ficha__info">
+            <p class="ficha__antetitulo">Signo no encontrado</p>
+            <h3 class="ficha__nombre">Vaya…</h3>
+            <p class="ficha__descripcion">${explicacion} Revisa cómo lo has escrito o elige uno de estos:</p>
+            <div class="chips">${sugerencias}</div>
+          </div>
+        </article>`;
+    }
+
+    /** Resalta en la rueda el signo que se está mostrando */
+    function marcarActivoEnRueda(clave) {
+      document.querySelectorAll(".signo-rueda").forEach((boton) => {
+        boton.classList.toggle("activo", boton.dataset.signo === clave);
+      });
+    }
+
+    /* =====================================================================
+       6. COMPATIBILIDADES (funciones separadas)
+       ===================================================================== */
+    const botonCompatibilidades = document.getElementById("boton-compatibilidades");
+    const zonaCompatibilidades = document.getElementById("compatibilidades");
+
+    function mostrarBotonCompatibilidades() {
+      botonCompatibilidades.hidden = false;
+    }
+
+    function ocultarBotonCompatibilidades() {
+      botonCompatibilidades.hidden = true;
+    }
+
+    function ocultarCompatibilidades() {
+      zonaCompatibilidades.hidden = true;
+      zonaCompatibilidades.innerHTML = "";
+      botonCompatibilidades.setAttribute("aria-expanded", "false");
+      botonCompatibilidades.textContent = "Ver compatibilidades";
+    }
+
+    /** Crea la tarjeta de un signo compatible (al pulsarla, abre su ficha) */
+    function crearTarjetaCompatible(signo) {
+      return `
+        <button type="button" class="compat" data-signo="${signo.clave}" data-elemento="${signo.elemento}">
+          ${dibujarIcono(signo.clave)}
+          <span>
+            <strong>${signo.nombre}</strong>
+            <small>${signo.fechas}</small>
+          </span>
+          <span class="compat__ver" aria-hidden="true">Ver ficha →</span>
+        </button>`;
+    }
+
+    function mostrarCompatibilidades() {
+      if (signoActual === null) return;
+
+      // Buscamos la información de los dos compatibles con el mismo switch
+      const primero = obtenerSigno(signoActual.compatibles[0]);
+      const segundo = obtenerSigno(signoActual.compatibles[1]);
+      const elemento = signoActual.elemento;
+
+      zonaCompatibilidades.innerHTML = `
+        <h3>Los signos más compatibles con ${signoActual.nombre}</h3>
+        <div class="compat-lista">
+          ${crearTarjetaCompatible(primero)}
+          ${crearTarjetaCompatible(segundo)}
+        </div>
+        <p class="compat-motivo">
+          Según la astrología tradicional, ${signoActual.nombre}, ${primero.nombre} y ${segundo.nombre}
+          son signos de ${NOMBRES_ELEMENTO[elemento]}: ${AFINIDAD_ELEMENTO[elemento]}.
+        </p>`;
+
+      zonaCompatibilidades.hidden = false;
+      botonCompatibilidades.setAttribute("aria-expanded", "true");
+      botonCompatibilidades.textContent = "Ocultar compatibilidades";
+      anunciar(`Compatibles con ${signoActual.nombre}: ${primero.nombre} y ${segundo.nombre}.`);
+    }
+
+    /** El mismo botón abre y cierra las compatibilidades */
+    function alternarCompatibilidades() {
+      const estaAbierto = botonCompatibilidades.getAttribute("aria-expanded") === "true";
+      if (estaAbierto) {
+        ocultarCompatibilidades();
+      } else {
+        mostrarCompatibilidades();
+      }
+    }
+
+    /* =====================================================================
+       7. CÁLCULO POR FECHA DE NACIMIENTO
+       ===================================================================== */
+    const entradaDia = document.getElementById("entrada-dia");
+    const entradaMes = document.getElementById("entrada-mes");
+    const mensajeFecha = document.getElementById("mensaje-fecha");
+
+    /**
+     * Decide el signo SOLO con if / else if comparando mes y día.
+     * Cada signo ocupa el final de un mes y el principio del siguiente.
+     */
+    function calcularSignoPorFecha(dia, mes) {
+      if ((mes === 3 && dia >= 21) || (mes === 4 && dia <= 19)) {
+        return "aries";
+      } else if ((mes === 4 && dia >= 20) || (mes === 5 && dia <= 20)) {
+        return "tauro";
+      } else if ((mes === 5 && dia >= 21) || (mes === 6 && dia <= 20)) {
+        return "geminis";
+      } else if ((mes === 6 && dia >= 21) || (mes === 7 && dia <= 22)) {
+        return "cancer";
+      } else if ((mes === 7 && dia >= 23) || (mes === 8 && dia <= 22)) {
+        return "leo";
+      } else if ((mes === 8 && dia >= 23) || (mes === 9 && dia <= 22)) {
+        return "virgo";
+      } else if ((mes === 9 && dia >= 23) || (mes === 10 && dia <= 22)) {
+        return "libra";
+      } else if ((mes === 10 && dia >= 23) || (mes === 11 && dia <= 21)) {
+        return "escorpio";
+      } else if ((mes === 11 && dia >= 22) || (mes === 12 && dia <= 21)) {
+        return "sagitario";
+      } else if ((mes === 12 && dia >= 22) || (mes === 1 && dia <= 19)) {
+        return "capricornio";
+      } else if ((mes === 1 && dia >= 20) || (mes === 2 && dia <= 18)) {
+        return "acuario";
+      } else if ((mes === 2 && dia >= 19) || (mes === 3 && dia <= 20)) {
+        return "piscis";
+      } else {
+        return "";   // no debería pasar si la fecha ya está validada
+      }
+    }
+
+    /**
+     * Comprueba que un texto sea un número entero.
+     * Devuelve un mensaje de error o "" si está bien.
+     */
+    function comprobarNumero(texto, nombreCampo) {
+      // ¿Hay letras? (normalizamos para detectar también á, é, ñ...)
+      if (/[a-zñ]/i.test(normalizarTexto(texto))) {
+        return `El ${nombreCampo} solo admite números: has escrito letras.`;
+      }
+      // ¿Hay otros símbolos (puntos, comas, guiones, espacios)?
+      if (!/^\d+$/.test(texto)) {
+        return `El ${nombreCampo} debe ser un número entero, sin espacios, signos ni decimales.`;
+      }
+      return "";
+    }
+
+    /**
+     * Valida el día y el mes escritos.
+     * Devuelve null si todo está bien, o { mensaje, campo } si hay un error.
+     */
+    function validarFecha(textoDia, textoMes) {
+      if (textoDia === "" || textoMes === "") {
+        return {
+          mensaje: "Escribe el día y el mes de tu nacimiento.",
+          campo: textoDia === "" ? "dia" : "mes"
+        };
+      }
+
+      const errorDia = comprobarNumero(textoDia, "día");
+      if (errorDia !== "") return { mensaje: errorDia, campo: "dia" };
+
+      const errorMes = comprobarNumero(textoMes, "mes");
+      if (errorMes !== "") return { mensaje: errorMes, campo: "mes" };
+
+      const dia = Number(textoDia);
+      const mes = Number(textoMes);
+
+      if (dia < 1 || dia > 31) {
+        return { mensaje: "Número fuera de rango: el día tiene que estar entre 1 y 31.", campo: "dia" };
+      }
+      if (mes < 1 || mes > 12) {
+        return { mensaje: "Número fuera de rango: el mes tiene que estar entre 1 y 12.", campo: "mes" };
+      }
+
+      // Extra: que el día exista en ese mes (por ejemplo, no hay 31 de abril)
+      const maximo = DIAS_POR_MES[mes - 1];
+      if (dia > maximo) {
+        const mensaje = mes === 2
+          ? "Febrero no tiene más de 29 días."
+          : `${capitalizar(NOMBRES_MES[mes - 1])} solo tiene ${maximo} días.`;
+        return { mensaje: mensaje, campo: "dia" };
+      }
+
+      return null;
+    }
+
+    function limpiarErroresFecha() {
+      mensajeFecha.textContent = "";
+      entradaDia.removeAttribute("aria-invalid");
+      entradaMes.removeAttribute("aria-invalid");
+    }
+
+    function mostrarErrorFecha(error) {
+      // textContent (y no innerHTML): el mensaje se muestra como texto plano
+      mensajeFecha.textContent = error.mensaje;
+      const campo = error.campo === "dia" ? entradaDia : entradaMes;
+      campo.setAttribute("aria-invalid", "true");
+      campo.focus();
+    }
+
+    /* =====================================================================
+       8. GESTORES DE EVENTOS
+       ===================================================================== */
+
+    // Formulario 1: buscar por nombre
+    function gestionarBusquedaPorNombre(evento) {
+      evento.preventDefault();   // evita que el formulario recargue la página
+      mostrarSigno(document.getElementById("entrada-signo").value);
+      llevarAlResultado();
+    }
+
+    // Formulario 2: calcular por fecha
+    function gestionarCalculoPorFecha(evento) {
+      evento.preventDefault();
+      limpiarErroresFecha();
+
+      const textoDia = entradaDia.value.trim();
+      const textoMes = entradaMes.value.trim();
+
+      const error = validarFecha(textoDia, textoMes);
+      if (error !== null) {
+        mostrarErrorFecha(error);
+        return;
+      }
+
+      const dia = Number(textoDia);
+      const mes = Number(textoMes);
+      const clave = calcularSignoPorFecha(dia, mes);
+
+      mostrarSigno(clave, `Nacimiento: ${dia} de ${NOMBRES_MES[mes - 1]}`);
+      llevarAlResultado();
+    }
+
+    /**
+     * Delegación de eventos: un solo "escuchador" para todos los botones
+     * que tengan data-signo (rueda, elementos, error y compatibilidades),
+     * incluso los que se crean después con innerHTML.
+     */
+    function gestionarClicEnSigno(evento) {
+      const boton = evento.target.closest("[data-signo]");
+      if (boton === null) return;
+
+      mostrarSigno(boton.dataset.signo);
+      llevarAlResultado();
+    }
+
+    /** Crea los 12 botones de la rueda a partir de LISTA_SIGNOS */
+    function construirRueda() {
+      let html = "";
+
+      LISTA_SIGNOS.forEach((clave, posicion) => {
+        const signo = obtenerSigno(clave);   // reutilizamos el switch
+        html += `
+          <button type="button" class="signo-rueda" style="--i: ${posicion}"
+                  data-signo="${clave}" data-elemento="${signo.elemento}"
+                  aria-label="Ver ${signo.nombre}">
+            ${dibujarIcono(clave)}
+            <span>${signo.nombre}</span>
+          </button>`;
+      });
+
+      document.getElementById("rueda-signos").insertAdjacentHTML("beforeend", html);
+    }
+
+    /* =====================================================================
+       9. ARRANQUE
+       El <script> está al final del <body>, así que el HTML ya existe.
+       ===================================================================== */
+    function iniciar() {
+      construirRueda();
+
+      document.getElementById("buscar").addEventListener("submit", gestionarBusquedaPorNombre);
+      document.getElementById("fecha").addEventListener("submit", gestionarCalculoPorFecha);
+      botonCompatibilidades.addEventListener("click", alternarCompatibilidades);
+      document.addEventListener("click", gestionarClicEnSigno);
+
+      // Al volver a escribir en la fecha, se borra el aviso de error
+      entradaDia.addEventListener("input", limpiarErroresFecha);
+      entradaMes.addEventListener("input", limpiarErroresFecha);
+    }
+
+    iniciar();
+  </script>
+</body>
+</html>

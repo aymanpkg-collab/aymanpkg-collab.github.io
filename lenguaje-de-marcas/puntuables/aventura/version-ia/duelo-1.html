@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duelo: los tres Morvath · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-acertijo" data-archivo="duelo-1.html" data-total-finales="12" data-requiere="escama espada pluma" data-rechazo="rechazo.html">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/trono.png" alt="La sala del trono en penumbra, con la niebla cubriendo el suelo" width="1200" height="600" />
+        <figcaption class="etiqueta">Duelo · I</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>Los tres Morvath</h1>
+        <p>Morvath golpea el suelo con el bastón. La sala tiembla, la niebla se levanta en remolinos y, cuando se aparta, ya no hay un hechicero, sino <strong>tres</strong>: uno junto al trono, otro junto a la columna y otro junto a la ventana. Los tres levantan el bastón a la vez y hablan con la misma voz: «¿A cuál vas a atacar, herrero? Solo uno es de carne y hueso».</p>
+        <p>Las antorchas de la pared arden a tu espalda y alargan tu sombra hacia delante. Tu sombra llega hasta los pies del Morvath de la columna y allí se cruza con otra sombra, igual de larga. Delante de los otros dos, en cambio, las losas brillan limpias, como si la luz los atravesara.</p>
+        <p class="despues">Tienes un solo golpe. Si te equivocas, el verdadero Morvath te atacará por la espalda.</p>
+        <h2 class="pregunta">¿A cuál atacas?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1, 2 o 3.</p>
+        <nav class="decisiones respuestas">
+          <a class="decision" href="final-sombra.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Al del trono</strong><small>Se ríe más fuerte que los otros</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="duelo-2.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Al de la columna</strong><small>Apenas se mueve</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="final-sombra.html">
+            <span class="runa">3</span>
+            <span class="texto"><strong>Al de la ventana</strong><small>Su bastón brilla más</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

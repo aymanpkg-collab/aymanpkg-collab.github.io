@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Piscis">
+  <rect width="300" height="300" rx="28" fill="#e0ebf6"/>
+  <circle cx="150" cy="120" r="88" fill="#3a6ea5"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 10 C46 35 46 65 22 90"/>
+    <path d="M78 10 C54 35 54 65 78 90"/>
+    <path d="M22 50 L78 50"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#3a6ea5">Piscis</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">19 feb – 20 mar · Agua</text>
+</svg>

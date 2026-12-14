@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abre la caja fuerte</title>
+    <style>
+      body {
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        background: linear-gradient(#1b1440, #3a1d5c) fixed;
+        color: #f4efff;
+        max-width: 560px;
+        margin: 30px auto;
+        padding: 0 15px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #ffc83d;
+        text-shadow: 0 3px 0 #8a4b00;
+      }
+
+      h2 {
+        color: #ffc83d;
+        font-size: 18px;
+        margin-top: 0;
+      }
+
+      .zona {
+        background-color: #2a2058;
+        border: 2px solid #5b479c;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      input {
+        margin: 6px;
+        font-family: inherit;
+      }
+
+      .caja {
+        width: 420px;
+        max-width: 100%;
+        height: 420px;
+        margin: 0 auto 10px;
+        padding-top: 70px;
+        box-sizing: border-box;
+        background-image: url("imagenes/caja.svg");
+        background-size: 100% 100%;
+      }
+
+      .columna {
+        display: inline-block;
+        width: 76px;
+      }
+
+      .columna img {
+        display: block;
+        margin: 4px auto;
+      }
+
+      .flecha {
+        cursor: pointer;
+      }
+
+      input[type="button"] {
+        padding: 12px 22px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #ff9b3d;
+        color: #2b1200;
+        border: none;
+        border-bottom: 4px solid #b85a0c;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      input[type="button"]:hover {
+        background-color: #ffb566;
+      }
+
+      input:disabled,
+      input[type="button"]:disabled:hover {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      #intentos {
+        font-size: 20px;
+        font-weight: bold;
+        color: #5fe0d0;
+      }
+
+      #combinacion {
+        font-size: 24px;
+        color: #ffc83d;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #5b479c;
+        padding: 8px;
+      }
+
+      th {
+        color: #5fe0d0;
+      }
+
+      .valoracion {
+        font-size: 20px;
+        font-weight: bold;
+        color: #ffc83d;
+        margin: 8px 0;
+      }
+
+      #reiniciar {
+        display: none;
+      }
+    </style>
+    <script>
+      let secreto1;
+      let secreto2;
+      let secreto3;
+
+      let actual1 = 0;
+      let actual2 = 0;
+      let actual3 = 0;
+
+      let intentos = 0;
+      let max_intentos = 5;
+
+      let filas = "";
+      let combinaciones = "";
+
+      function numero_aleatorio() {
+        return Math.floor(Math.random() * 10);
+      }
+
+      function generar_combinacion() {
+        secreto1 = numero_aleatorio();
+        secreto2 = numero_aleatorio();
+        secreto3 = numero_aleatorio();
+      }
+
+      function siguiente(numero) {
+        if (numero == 9) {
+          return 0;
+        }
+        return numero + 1;
+      }
+
+      function anterior(numero) {
+        if (numero == 0) {
+          return 9;
+        }
+        return numero - 1;
+      }
+
+      function subir(posicion) {
+        if (posicion == 1) {
+          actual1 = siguiente(actual1);
+        } else if (posicion == 2) {
+          actual2 = siguiente(actual2);
+        } else {
+          actual3 = siguiente(actual3);
+        }
+        mostrar_numeros();
+      }
+
+      function bajar(posicion) {
+        if (posicion == 1) {
+          actual1 = anterior(actual1);
+        } else if (posicion == 2) {
+          actual2 = anterior(actual2);
+        } else {
+          actual3 = anterior(actual3);
+        }
+        mostrar_numeros();
+      }
+
+      function mostrar_numeros() {
+        document.getElementById("numero1").src = "imagenes/" + actual1 + ".svg";
+        document.getElementById("numero2").src = "imagenes/" + actual2 + ".svg";
+        document.getElementById("numero3").src = "imagenes/" + actual3 + ".svg";
+        document.getElementById("numero1").alt = actual1;
+        document.getElementById("numero2").alt = actual2;
+        document.getElementById("numero3").alt = actual3;
+      }
+
+      function comparar(numero, secreto) {
+        if (numero < secreto) {
+          return "mayor";
+        } else if (numero > secreto) {
+          return "menor";
+        } else {
+          return "correcto";
+        }
+      }
+
+      function pista(nombre, numero, secreto) {
+        return (
+          "El " + nombre + " número es " + comparar(numero, secreto) + "<br />"
+        );
+      }
+
+      function anadir_historial() {
+        filas =
+          filas +
+          "<tr>" +
+          "<td>" +
+          intentos +
+          "</td>" +
+          "<td>" +
+          actual1 +
+          " - " +
+          actual2 +
+          " - " +
+          actual3 +
+          "</td>" +
+          "<td>" +
+          comparar(actual1, secreto1) +
+          ", " +
+          comparar(actual2, secreto2) +
+          ", " +
+          comparar(actual3, secreto3) +
+          "</td>" +
+          "</tr>";
+
+        document.getElementById("historial").innerHTML =
+          "<table>" +
+          "<tr><th>Intento</th><th>Números</th><th>Resultado</th></tr>" +
+          filas +
+          "</table>";
+      }
+
+      function valoracion() {
+        if (intentos == 1) {
+          return "Habilidad excelente";
+        } else if (intentos <= 3) {
+          return "Buena intuición";
+        } else {
+          return "Has necesitado esforzarte";
+        }
+      }
+
+      function flechas_normales(posicion) {
+        let arriba = document.getElementById("arriba" + posicion);
+        let abajo = document.getElementById("abajo" + posicion);
+        arriba.src = "imagenes/arriba.svg";
+        abajo.src = "imagenes/abajo.svg";
+        arriba.style.visibility = "visible";
+        abajo.style.visibility = "visible";
+      }
+
+      function ocultar_flechas(posicion) {
+        document.getElementById("arriba" + posicion).style.visibility =
+          "hidden";
+        document.getElementById("abajo" + posicion).style.visibility = "hidden";
+      }
+
+      function pista_visual(posicion, numero, secreto) {
+        flechas_normales(posicion);
+        if (numero < secreto) {
+          document.getElementById("arriba" + posicion).src =
+            "imagenes/arriba_resaltada.svg";
+        } else if (numero > secreto) {
+          document.getElementById("abajo" + posicion).src =
+            "imagenes/abajo_resaltada.svg";
+        } else {
+          ocultar_flechas(posicion);
+        }
+      }
+
+      function mostrar_intentos() {
+        document.getElementById("intentos").innerHTML =
+          "Intento " + intentos + " de " + max_intentos;
+      }
+
+      function terminar(mensaje) {
+        document.getElementById("estado").innerHTML =
+          mensaje + "<p class='valoracion'>" + valoracion() + "</p>";
+        document.getElementById("reiniciar").style.display = "inline";
+        document.getElementById("probar").disabled = true;
+        ocultar_flechas(1);
+        ocultar_flechas(2);
+        ocultar_flechas(3);
+      }
+
+      function probar() {
+        let combinacion = "|" + actual1 + "-" + actual2 + "-" + actual3 + "|";
+
+        if (combinaciones.includes(combinacion)) {
+          document.getElementById("pistas").innerHTML =
+            "Ya has probado esta combinación";
+          return;
+        }
+        combinaciones = combinaciones + combinacion;
+
+        intentos = intentos + 1;
+        mostrar_intentos();
+        anadir_historial();
+
+        document.getElementById("pistas").innerHTML =
+          pista("primer", actual1, secreto1) +
+          pista("segundo", actual2, secreto2) +
+          pista("tercer", actual3, secreto3);
+
+        pista_visual(1, actual1, secreto1);
+        pista_visual(2, actual2, secreto2);
+        pista_visual(3, actual3, secreto3);
+
+        if (actual1 == secreto1 && actual2 == secreto2 && actual3 == secreto3) {
+          terminar(
+            "¡Enhorabuena! Has abierto la caja fuerte<br />" +
+              "<img src='imagenes/felicitacion.svg' alt='Felicitación' width='200' />",
+          );
+        } else if (intentos == max_intentos) {
+          terminar("Has agotado los 5 intentos. La caja sigue cerrada");
+        }
+      }
+
+      function mostrar_combinacion() {
+        document.getElementById("combinacion").innerHTML =
+          secreto1 + " - " + secreto2 + " - " + secreto3;
+      }
+
+      function iniciar() {
+        generar_combinacion();
+        intentos = 0;
+        mostrar_intentos();
+
+        filas = "";
+        combinaciones = "";
+        document.getElementById("historial").innerHTML =
+          "Todavía no hay intentos";
+
+        actual1 = 0;
+        actual2 = 0;
+        actual3 = 0;
+        mostrar_numeros();
+
+        flechas_normales(1);
+        flechas_normales(2);
+        flechas_normales(3);
+
+        document.getElementById("pistas").innerHTML = "";
+        document.getElementById("combinacion").innerHTML = "";
+        document.getElementById("estado").innerHTML =
+          "La caja está cerrada. ¡Adivina la combinación!";
+
+        document.getElementById("reiniciar").style.display = "none";
+        document.getElementById("probar").disabled = false;
+      }
+    </script>
+  </head>
+  <body onload="iniciar()">
+    <h1>Abre la caja fuerte</h1>
+
+    <div class="zona">
+      <h2>Combinación</h2>
+      <div class="caja">
+        <div class="columna">
+          <img
+            class="flecha"
+            id="arriba1"
+            src="imagenes/arriba.svg"
+            alt="Subir"
+            width="50"
+            onclick="subir(1)"
+          />
+          <img id="numero1" src="imagenes/0.svg" alt="0" width="66" />
+          <img
+            class="flecha"
+            id="abajo1"
+            src="imagenes/abajo.svg"
+            alt="Bajar"
+            width="50"
+            onclick="bajar(1)"
+          />
+        </div>
+        <div class="columna">
+          <img
+            class="flecha"
+            id="arriba2"
+            src="imagenes/arriba.svg"
+            alt="Subir"
+            width="50"
+            onclick="subir(2)"
+          />
+          <img id="numero2" src="imagenes/0.svg" alt="0" width="66" />
+          <img
+            class="flecha"
+            id="abajo2"
+            src="imagenes/abajo.svg"
+            alt="Bajar"
+            width="50"
+            onclick="bajar(2)"
+          />
+        </div>
+        <div class="columna">
+          <img
+            class="flecha"
+            id="arriba3"
+            src="imagenes/arriba.svg"
+            alt="Subir"
+            width="50"
+            onclick="subir(3)"
+          />
+          <img id="numero3" src="imagenes/0.svg" alt="0" width="66" />
+          <img
+            class="flecha"
+            id="abajo3"
+            src="imagenes/abajo.svg"
+            alt="Bajar"
+            width="50"
+            onclick="bajar(3)"
+          />
+        </div>
+        <br />
+        <input
+          type="button"
+          id="probar"
+          value="Probar combinación"
+          onclick="probar()"
+        />
+      </div>
+      <div id="pistas"></div>
+    </div>
+
+    <div class="zona">
+      <h2>Información del juego</h2>
+      <div id="intentos"></div>
+      <div id="estado"></div>
+      <input
+        type="button"
+        id="reiniciar"
+        value="Reiniciar juego"
+        onclick="iniciar()"
+      />
+    </div>
+
+    <div class="zona">
+      <h2>Historial de intentos</h2>
+      <div id="historial"></div>
+    </div>
+
+    <div class="zona">
+      <h2>Comprobación</h2>
+      <input
+        type="button"
+        value="Mostrar combinación"
+        onclick="mostrar_combinacion()"
+      />
+      <div id="combinacion"></div>
+    </div>
+  </body>
+</html>

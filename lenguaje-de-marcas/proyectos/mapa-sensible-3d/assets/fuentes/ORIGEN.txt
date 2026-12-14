@@ -1,0 +1,7 @@
+ibm-plex-mono 5.3.0 (OFL-1.1) huella OK, 2 archivos
+ibm-plex-sans 5.3.0 (OFL-1.1) huella OK, 2 archivos
+cormorant-garamond 5.3.0 (OFL-1.1) huella OK, 2 archivos
+eb-garamond 5.3.0 (OFL-1.1) huella OK, 2 archivos
+space-grotesk 5.3.0 (OFL-1.1) huella OK, 2 archivos
+exo-2 5.3.0 (OFL-1.1) huella OK, 2 archivos
+Origen: registro de npm (@fontsource/*), huella sha512 comprobada. Solo subconjunto latin (incluye á é í ó ú ñ ü ¿ ¡).

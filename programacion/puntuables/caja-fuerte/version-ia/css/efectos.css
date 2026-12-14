@@ -1,0 +1,93 @@
+/* Ambiente y efectos del juego. Nada de aquí recibe clics */
+
+/* Orden: mundo 0, torre y sombras 1, cofre y mago 2, partículas 4, textos y paneles 5 */
+.centro { z-index: auto; }
+.cofre { z-index: 2; }
+.pedestal { z-index: 1; } /* el cofre apoya encima */
+.mago { overflow: visible; z-index: 2; }
+#lienzo { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.barra, .dock, .lado, #panel-estado, .pistas, .linea-aviso { z-index: 5; }
+
+/* ---------- ambiente ---------- */
+.nubes { overflow: visible; animation: deriva 46s ease-in-out infinite alternate; }
+#nubes { animation-duration: 30s; animation-direction: alternate-reverse; }
+@keyframes deriva { from { translate: -34px 0; } to { translate: 34px 0; } }
+
+.motas { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.motas i {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+  width: 9px; height: 9px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(#fff, #d9b8ff 35%, #b78cff00 70%);
+  animation: mota calc(7s + var(--x) * .05s) ease-in-out calc(var(--y) * -.13s) infinite;
+}
+.motas i:nth-child(3n) { background: radial-gradient(#fff, #ffd36b 35%, #ffd36b00 70%); }
+@keyframes mota {
+  0% { translate: 0 30px; opacity: 0; }
+  30% { translate: 26px -10px; opacity: .9; }
+  65% { translate: -18px -46px; opacity: .5; }
+  100% { translate: 12px -90px; opacity: 0; }
+}
+
+/* Mago: la capa se mece, la cabeza respira y el orbe late */
+#tunica { transform-origin: 112px 150px; animation: capa-viento 5s ease-in-out infinite alternate; }
+#cabeza { transform-origin: 112px 130px; animation: respira 5s ease-in-out infinite alternate; }
+#halo { transform-origin: 189px 50px; animation: late 2.6s ease-in-out infinite alternate; }
+@keyframes capa-viento { from { transform: skewX(-1.2deg); } to { transform: skewX(1.6deg); } }
+@keyframes respira { from { transform: translateY(0); } to { transform: translateY(2.5px); } }
+@keyframes late { from { transform: scale(.85); opacity: .75; } to { transform: scale(1.15); opacity: 1; } }
+#brazo-vara { transform-origin: 194px 198px; transition: transform .16s ease-out; }
+.alza #brazo-vara { transform: translateY(-12px) rotate(13deg); }
+.alza #halo { animation: none; transform: scale(1.6); opacity: 1; }
+
+/* ---------- tensión: de 0 a 1 según los fallos ---------- */
+.hero { --tension: 0; }
+#tiniebla {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(#0a0426cc 10%, #160a3cdd 45%, #0c0524bb);
+  opacity: calc(var(--tension) * .8); transition: opacity 1s;
+}
+.nubarron { position: absolute; top: -4%; width: 62%; height: 46%; transition: translate 1.4s cubic-bezier(.2, .7, .3, 1); }
+.nubarron.izquierda { left: 0; translate: calc(-125% + var(--tension) * 108%) 0; }
+.nubarron.derecha { right: 0; translate: calc(125% - var(--tension) * 108%) 0; }
+.nubarron svg { width: 100%; height: 100%; overflow: visible; }
+#relampago {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at 50% 0, #d6c8ff, #8a6ae000 75%);
+}
+
+/* ---------- piezas temporales ---------- */
+.fx { position: fixed; z-index: 4; pointer-events: none; transform: translate(-50%, -50%); }
+.fx svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.trozo { z-index: 6; background: linear-gradient(135deg, #efe2ff, #7a45d6); clip-path: polygon(50% 0, 100% 70%, 20% 100%); }
+.ojo-fx { filter: drop-shadow(0 0 10px #35d4f5); }
+.ojo-fx .ico { stroke: #d8fbff; stroke-width: 1.6; }
+.sello-fx.izquierda { clip-path: polygon(-20% -20%, 56% -20%, 44% 30%, 58% 55%, 46% 120%, -20% 120%); }
+.sello-fx.derecha { clip-path: polygon(120% -20%, 56% -20%, 44% 30%, 58% 55%, 46% 120%, 120% 120%); }
+
+/* ---------- botón de silencio ---------- */
+#silencio {
+  position: absolute; right: 26px; top: 14px; z-index: 60;
+  width: 42px; height: 42px; padding: 8px; border-radius: 50%;
+  background: #140835d9; border: 1px solid #ffd36b88;
+}
+#silencio svg {
+  width: 100%; height: 100%; display: block;
+  fill: none; stroke: #ffd36b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+#silencio .tachado, #silencio[aria-pressed="true"] .ondas { display: none; }
+#silencio[aria-pressed="true"] .tachado { display: block; }
+.en-cine #silencio, .en-intro #silencio { position: fixed; }
+
+@media (max-height: 700px) and (min-width: 1101px) { #silencio { top: 8px; } }
+@media (max-width: 1100px) {
+  #silencio { right: 8px; top: 6px; width: 36px; height: 36px; padding: 7px; }
+  .mago { z-index: 3; }
+  .nubarron { height: 22%; }
+}
+@media (max-width: 480px) { h1 { font-size: 22px; padding-right: 26px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nubes, .motas i, #tunica, #cabeza, #halo { animation: none; }
+  .motas, #lienzo { display: none; }
+  .nubarron, #brazo-vara { transition: none; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Signo no encontrado">
+  <rect width="300" height="300" rx="28" fill="#eceef0"/>
+  <circle cx="150" cy="120" r="88" fill="#6c757d"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 35 C35 12 65 12 65 35 C65 52 50 52 50 68"/>
+  </g>
+  <circle cx="150" cy="157" r="5" fill="#ffffff"/>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#6c757d">Signo no encontrado</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">Revisa cómo lo has escrito</text>
+</svg>

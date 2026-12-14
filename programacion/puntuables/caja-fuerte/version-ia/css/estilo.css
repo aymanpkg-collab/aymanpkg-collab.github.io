@@ -1,0 +1,212 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: #1c1640;
+  color: #f6ecff;
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+}
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.hero {
+  position: relative;
+  height: 100vh; min-height: 600px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* ---------- paisaje por capas ---------- */
+.mundo { position: absolute; inset: 0; z-index: 0; }
+.capa {
+  position: absolute; left: -2.5%; top: -2.5%; width: 105%; height: 105%;
+  will-change: transform;
+  transition: transform .25s ease-out, filter 2.5s;
+}
+.torre { z-index: 1; }
+/* El mundo empieza gris. Cada parte recupera el color con la clase «restaurada» */
+.parte { filter: grayscale(1) brightness(.72) contrast(.95); }
+.parte.restaurada { filter: none; }
+
+/* ---------- barra superior ---------- */
+.barra {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 10px 26px;
+  background: linear-gradient(#150e3acc, #150e3a00);
+}
+h1 {
+  margin: 0; text-align: center;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 36px; letter-spacing: .16em; text-transform: uppercase;
+  background: linear-gradient(#fff6cc, #ffd36b 55%, #c98a1e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 10px #7a35d6);
+}
+.hud { display: flex; align-items: center; gap: 16px; }
+.cristales { display: flex; gap: 6px; }
+.cr { width: 28px; height: 40px; --a: #c9a3ff; --b: #7a45d6; --c: #efe2ff; filter: drop-shadow(0 0 7px #b78cff); }
+.cr.apagado { --a: #4a3d66; --b: #2f2548; --c: #5c4e7c; filter: none; }
+.intento {
+  font-size: 20px; font-weight: 700; color: #ffe08a; white-space: nowrap;
+  background: #140835d9; border: 1px solid #ffd36b88; border-radius: 999px; padding: 5px 16px;
+}
+
+/* ---------- paneles ---------- */
+.panel { background: #1b1440e8; border: 1px solid #ffd36b88; border-radius: 14px; padding: 10px 14px; font-size: 14px; }
+.panel h2 { margin: 0 0 4px; font: 700 17px "Palatino Linotype", Georgia, serif; color: #ffd36b; letter-spacing: .06em; }
+.panel h2 small { font: 12px "Segoe UI", sans-serif; color: #c9b8f2; letter-spacing: 0; }
+#panel-estado { position: absolute; z-index: 3; left: 26px; top: 72px; width: 270px; }
+#estado p { margin: 4px 0; }
+#estado img { display: block; width: 100%; height: auto; }
+#estado .valoracion { font-size: 18px; font-weight: 700; color: #ffe08a; text-align: center; }
+.lado { position: absolute; z-index: 3; right: 26px; top: 72px; width: 300px; display: grid; gap: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: #ffd36b; font-weight: 600; }
+th, td { padding: 4px; border-bottom: 1px solid #5b3a9a; }
+.vision { display: flex; gap: 10px; align-items: center; padding: 3px 0; }
+.vision svg { width: 28px; height: 28px; flex: none; }
+.vision svg, .ico { fill: none; stroke: #ffd36b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- centro: mago, cofre y pedestal ---------- */
+.centro {
+  position: relative; z-index: 2; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 6px; padding-bottom: 8px;
+}
+.altar { display: flex; flex-direction: column; align-items: center; }
+.mago { position: absolute; left: 11%; bottom: 50px; height: 300px; }
+.cofre { --h: 42px; --R: calc(var(--h) * 1.539); position: relative; z-index: 1; width: 410px; aspect-ratio: 460 / 320; }
+.cofre-dibujo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pedestal { position: relative; width: 500px; height: 92px; margin-top: -14px; display: grid; place-items: center; padding-top: 14px; }
+.pedestal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#probar { position: relative; }
+
+.boton {
+  font-weight: 700; font-size: 18px; line-height: 1; color: #2a1200;
+  background: linear-gradient(#ffe48a, #e0a43a); border: 0; border-bottom: 4px solid #8a5a14;
+  border-radius: 12px; padding: 13px 28px; box-shadow: 0 0 22px #ffc83d88;
+}
+.boton:disabled { background: #7d7488; border-color: #4b4455; color: #2a2431; box-shadow: none; }
+#reiniciar { display: block; width: 100%; padding: 10px; font-size: 16px; }
+
+/* ---------- ruedas: cilindros de 10 caras ---------- */
+.ruedas {
+  position: absolute; left: 14%; right: 14%; top: 40.5%; bottom: 11.5%;
+  display: flex; justify-content: space-evenly; align-items: center;
+}
+.rueda { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.flecha { width: calc(var(--h) * 1.5); height: 24px; padding: 0; border: 0; background: none; touch-action: manipulation; }
+.flecha svg { width: 100%; height: 100%; fill: #a98cf0; stroke: #2a1458; stroke-width: 1.5; stroke-linejoin: round; }
+.flecha:hover svg { fill: #cdb8ff; }
+.flecha.pista svg { fill: #ffe48a; stroke: #8a5a14; filter: drop-shadow(0 0 7px #ffc83d); }
+.sin-flechas .flecha { visibility: hidden; }
+.ventana {
+  position: relative; width: calc(var(--h) * 1.5); height: calc(var(--h) * 1.85);
+  overflow: hidden; perspective: 420px; border-radius: 8px; background: #0a0420;
+  box-shadow: 0 0 0 2px #8a5a14, 0 0 0 3px #ffd36b;
+}
+.acertada .ventana { box-shadow: 0 0 0 2px #ffd36b, 0 0 14px 3px #ffd36b; }
+.cilindro {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--R) * -1)) rotateX(var(--giro, 0deg));
+  transition: transform .4s cubic-bezier(.3, 1.3, .6, 1);
+}
+/* Cada cara va 36° por encima de la anterior: sobre el 0 se ve el 1, que es a donde lleva la flecha de arriba */
+.cara {
+  position: absolute; left: 0; right: 0; top: calc(50% - var(--h) / 2); height: var(--h);
+  background: linear-gradient(90deg, #1b0d40, #3a1d78 50%, #1b0d40);
+  backface-visibility: hidden;
+  transform: rotateX(calc(var(--k) * 36deg)) translateZ(var(--R));
+}
+.cara img { display: block; width: 100%; height: 100%; }
+.acertada .cara { background: linear-gradient(90deg, #4a2a00, #a86b0a 50%, #4a2a00); }
+/* Número quemado por la Llama: ceniza y una raya */
+.cara.quemada { background: linear-gradient(90deg, #1c1a1e, #454048 50%, #1c1a1e); }
+.cara.quemada img { filter: grayscale(1) brightness(.65); }
+.cara.quemada::after {
+  content: ""; position: absolute; left: 14%; right: 14%; top: 46%; height: 4px;
+  background: #ff6a3c; transform: rotate(-24deg); box-shadow: 0 0 6px #ff6a3c;
+}
+.ventana::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(#000a 0, #0000 30%, #0000 70%, #000a 100%);
+}
+/* Mientras un hechizo espera rueda */
+.eligiendo .rueda:not(.acertada) .ventana {
+  cursor: pointer; box-shadow: 0 0 0 3px #7ff3ff, 0 0 18px 5px #35d4f5;
+}
+
+/* ---------- mensajes ---------- */
+.pistas { display: flex; justify-content: center; gap: 10px; min-height: 38px; }
+.pista-txt { background: #140835e6; border: 1px solid #ffd36b88; border-radius: 10px; padding: 7px 14px; font-size: 15px; }
+.pista-txt b, #aviso b, .vision b { color: #ffd36b; }
+.linea-aviso { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; }
+#aviso:not(:empty) { background: #0c2a44f0; border: 1px solid #7ff3ff99; border-radius: 10px; padding: 4px 14px; font-size: 15px; }
+.boton-claro { background: #1b1440; color: #ffe08a; border: 1px solid #ffd36b; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+/* ---------- maná, hechizos y comprobación ---------- */
+.dock {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  padding: 9px 20px; background: linear-gradient(#0c0422cc, #0c0422); border-top: 1px solid #ffd36b66;
+}
+.mana { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #ffe08a; }
+.mana svg { width: 28px; height: 34px; }
+.gema { --ga: #d9c2ff; --gb: #6a35c4; --gc: #9560ec; filter: drop-shadow(0 0 6px #b78cff); }
+.gema.vacia { --ga: #3a2e55; --gb: #241b3a; --gc: #2f2548; filter: none; }
+.hechizos { display: flex; gap: 10px; }
+.hechizo {
+  display: flex; align-items: center; gap: 9px; width: 200px;
+  background: linear-gradient(#24104f, #170a38); color: #f6ecff;
+  border: 1px solid #ffd36b99; border-radius: 12px; padding: 7px 10px;
+  font-weight: 600; font-size: 15px; line-height: 1.2; text-align: left;
+}
+.hechizo .ico { width: 34px; height: 34px; flex: none; }
+.hechizo .txt { display: flex; flex-direction: column; gap: 2px; }
+.hechizo:hover:enabled { border-color: #ffd36b; background: #35186e; }
+.hechizo[aria-pressed="true"] { border-color: #7ff3ff; box-shadow: 0 0 14px #35d4f5; }
+.hechizo:disabled { opacity: .5; }
+.coste { display: inline-flex; align-items: center; gap: 4px; color: #ffe08a; font-size: 14px; }
+.coste svg { width: 14px; height: 16px; }
+.comprobacion { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 150px; font-size: 14px; }
+.comprobacion button { background: none; border: 0; padding: 4px; color: #b9a6e8; font-size: 13px; text-decoration: underline; }
+#combinacion { min-height: 19px; color: #ffe08a; font-weight: 700; }
+
+/* ---------- ventanas bajas (portátil con las barras del navegador) ---------- */
+@media (max-height: 700px) and (min-width: 1101px) {
+  .barra { padding-block: 5px; }
+  h1 { font-size: 32px; }
+  #panel-estado, .lado { top: 60px; }
+  .mago { height: 250px; bottom: 30px; }
+}
+
+/* ---------- tableta y móvil: todo en una columna ---------- */
+@media (max-width: 1100px) {
+  .hero { height: auto; min-height: 100vh; overflow: visible; padding: 0 10px 16px; gap: 10px; }
+  .mundo, .torre { position: fixed; }
+  .barra { grid-template-columns: 1fr; gap: 6px; padding: 8px 0 0; }
+  .hud { order: 1; justify-content: center; }
+  .barra > span { display: none; }
+  h1 { font-size: 26px; letter-spacing: .1em; }
+  #panel-estado, .lado { position: relative; inset: auto; width: 100%; max-width: 500px; margin: 0 auto; }
+  #estado img { max-width: 260px; margin: 0 auto; }
+  .centro { flex: none; padding: 0; }
+  .altar { position: relative; width: 100%; max-width: 500px; }
+  .cofre { width: min(100%, 410px); --h: min(42px, 9.4vw); }
+  .flecha { height: min(24px, 6vw); }
+  .mago { left: -4px; bottom: 2px; height: 108px; z-index: 2; pointer-events: none; }
+  .pedestal { width: 100%; }
+  #probar { font-size: 16px; padding: 12px 16px; }
+  .pistas { flex-wrap: wrap; gap: 6px; }
+  .linea-aviso { flex-wrap: wrap; }
+  .dock { flex-direction: column; gap: 10px; padding: 10px; border: 1px solid #ffd36b66; border-radius: 14px; width: 100%; max-width: 500px; margin: 0 auto; }
+  .hechizos { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .hechizo { width: auto; font-size: 14px; }
+  .lado { order: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa, .cilindro { transition: none; }
+}

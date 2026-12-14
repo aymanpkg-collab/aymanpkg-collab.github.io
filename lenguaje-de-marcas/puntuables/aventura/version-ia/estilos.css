@@ -1,0 +1,651 @@
+/* El Cristal del Alba — versión IA
+   Principios de movimiento (skill emil-design-eng): solo transform y opacity,
+   ease-out fuerte, pulsación con scale(0.97), hover solo con ratón y respeto
+   a "reducir movimiento". */
+
+:root {
+  --noche: #0e0b16;
+  --noche-2: #1a1428;
+  --pergamino: #f6eedb;
+  --pergamino-2: #efe2c4;
+  --tinta: #2a2017;
+  --tinta-suave: #6b5a45;
+  --oro: #e5b65c;
+  --oro-fuerte: #b8862b;
+  --violeta: #3b2a5c;
+  --rojo: #9e3b33;
+  --verde: #2f6b4f;
+  --borde: #e0cfa8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sombra: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -10%, #3a2860 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #1d2a3f 0%, transparent 50%),
+    var(--noche);
+  color: var(--pergamino);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+/* ---------- barra superior ---------- */
+.barra {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.marca {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--oro);
+}
+.finales {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #cfc3e6;
+}
+.finales-puntos { display: flex; gap: 4px; }
+.finales-puntos i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #8d7bb3;
+}
+.finales-puntos i.hecho { background: var(--oro); border-color: var(--oro); }
+
+/* ---------- escena ---------- */
+.escena {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+.ilustracion {
+  position: relative;
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  animation: aparecer 420ms var(--ease-out) both;
+}
+.ilustracion img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ilustracion::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, rgba(14, 11, 22, 0.55));
+  pointer-events: none;
+}
+.etiqueta {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(14, 11, 22, 0.6);
+  backdrop-filter: blur(6px);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--oro);
+}
+
+.pergamino {
+  position: relative;
+  max-width: 780px;
+  margin: -64px auto 0;
+  padding: 40px 48px 36px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--pergamino), var(--pergamino-2));
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+  animation: aparecer 420ms var(--ease-out) 60ms both;
+}
+.tipo-mapa .pergamino { margin-top: 8px; }
+
+.pergamino h1 {
+  margin: 0 0 18px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+  color: var(--violeta);
+}
+.pergamino > p:first-of-type:not(.sin-capital)::first-letter {
+  float: left;
+  margin: 6px 10px 0 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--oro-fuerte);
+}
+.pergamino strong { color: var(--violeta); }
+
+.enigma {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--oro);
+  border-radius: 0 12px 12px 0;
+  background: rgba(59, 42, 92, 0.08);
+  font-size: 1.2em;
+  font-style: italic;
+  color: var(--violeta);
+}
+.despues { color: var(--tinta-suave); }
+
+.pregunta {
+  margin: 30px 0 4px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 20px;
+  color: var(--violeta);
+}
+.ayuda {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+/* ---------- decisiones (rollover y pulsación) ---------- */
+.decisiones {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.decision {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--borde);
+  border-radius: 14px;
+  background: #fffaf0;
+  color: var(--tinta);
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+  animation: aparecer 320ms var(--ease-out) both;
+}
+.decision:nth-child(1) { animation-delay: 120ms; }
+.decision:nth-child(2) { animation-delay: 170ms; }
+.decision:nth-child(3) { animation-delay: 205ms; }
+.decision:nth-child(4) { animation-delay: 230ms; }
+
+.decision:active { transform: scale(0.97); }
+.decision:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+.runa {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--violeta);
+  color: var(--oro);
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+}
+.texto { display: grid; gap: 2px; }
+.texto strong { color: var(--tinta); font-weight: 500; font-size: 1.05em; }
+.texto small { color: var(--tinta-suave); font-size: 15px; }
+.flecha {
+  font-size: 22px;
+  color: var(--oro-fuerte);
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Acertijos de botones: tres respuestas en fila */
+.respuestas { grid-template-columns: repeat(3, 1fr); }
+.respuestas .decision {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 12px;
+}
+.respuestas .flecha { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .decision:hover {
+    background: #fff1cf;
+    border-color: var(--oro);
+    box-shadow: 0 10px 24px -14px rgba(184, 134, 43, 0.9);
+  }
+  .decision:hover .flecha { transform: translateX(4px); }
+  .lugar:hover, .boton:hover { background: var(--oro); color: var(--noche); }
+}
+
+/* ---------- acertijo con caja de texto ---------- */
+.palabras { color: var(--tinta-suave); }
+.palabra {
+  display: inline-block;
+  margin: 2px 4px;
+  padding: 2px 12px;
+  border: 1.5px dashed var(--oro-fuerte);
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--violeta);
+}
+.respuesta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.respuesta input {
+  flex: 1 1 220px;
+  padding: 12px 16px;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  background: #fffdf7;
+  color: var(--tinta);
+  font: inherit;
+  transition: border-color 200ms ease;
+}
+.respuesta input:focus { outline: none; border-color: var(--violeta); }
+.boton {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--violeta);
+  color: var(--oro);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.boton:active { transform: scale(0.97); }
+.aviso {
+  min-height: 1.6em;
+  color: var(--rojo);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+}
+.aviso.visible { opacity: 1; transform: none; }
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- mapa de imágenes ---------- */
+.mapa {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+}
+.mapa img { display: block; width: 100%; height: auto; }
+.resaltado {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.resaltado * {
+  fill: rgba(229, 182, 92, 0.22);
+  stroke: var(--oro-fuerte);
+  stroke-width: 5;
+  animation: aparecer-suave 160ms ease both;
+}
+.destino { min-height: 3.2em; margin: 12px 0 0; color: var(--tinta-suave); }
+.destino strong { color: var(--violeta); }
+.lugares { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.lugar {
+  padding: 6px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.lugar:active { transform: scale(0.97); }
+
+/* ---------- finales ---------- */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.sello-bueno { background: #f3e0ad; color: #7a5410; }
+.sello-malo { background: #ecd6d2; color: var(--rojo); }
+.sello-icono { font-size: 20px; }
+.cierre {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 22px;
+  color: var(--violeta);
+}
+.contador { color: var(--tinta-suave); }
+
+.pie {
+  padding: 8px 16px 32px;
+  text-align: center;
+  font-size: 14px;
+  color: #8a7fa3;
+}
+
+/* =====================================================================
+   AMPLIACIÓN: vida, fragmentos, duelo y efectos
+   ===================================================================== */
+
+/* ---------- transición entre páginas ---------- */
+/* Los navegadores modernos funden una página con la siguiente al seguir un enlace */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 280ms; }
+/* Respaldo para navegadores sin @view-transition: app.js añade .saliendo antes de cambiar */
+.barra, .escena, .pie { transition: opacity 180ms ease; }
+body.saliendo .barra, body.saliendo .escena, body.saliendo .pie { opacity: 0; }
+
+/* ---------- partículas de luz (canvas creado por app.js) ---------- */
+.particulas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.barra, .escena, .pie { position: relative; z-index: 1; }
+
+/* ---------- barra: corazones y fragmentos ---------- */
+.estado { display: flex; align-items: center; gap: 14px; }
+.corazones { display: flex; gap: 3px; }
+.corazon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: transparent;
+  stroke: #8d7bb3;
+  stroke-width: 2;
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+.corazon.lleno svg {
+  fill: #e0565b;
+  stroke: #e0565b;
+  filter: drop-shadow(0 0 4px rgba(224, 86, 91, 0.6));
+}
+.corazones.golpe { animation: golpe 520ms var(--ease-out); }
+.corazones.cura { animation: latido 700ms var(--ease-out); }
+
+.huecos { display: flex; gap: 5px; }
+.hueco {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px dashed #8d7bb3;
+  border-radius: 50%;
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.hueco svg { width: 14px; height: 14px; fill: #5a4a7a; }
+.hueco.lleno {
+  border: 1.5px solid var(--oro);
+  background: rgba(229, 182, 92, 0.16);
+  box-shadow: 0 0 10px rgba(229, 182, 92, 0.55);
+}
+.hueco.lleno svg { fill: var(--oro); }
+.hueco.brillo { animation: brillo 1100ms var(--ease-out); }
+
+@keyframes golpe {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes latido {
+  40% { transform: scale(1.25); }
+}
+@keyframes brillo {
+  0% { transform: scale(0.6); box-shadow: 0 0 0 rgba(229, 182, 92, 0); }
+  50% { transform: scale(1.35); box-shadow: 0 0 24px rgba(229, 182, 92, 1); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- avisos flotantes (toasts) ---------- */
+.avisos {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  padding: 10px 20px;
+  border: 1.5px solid var(--oro);
+  border-radius: 999px;
+  background: rgba(14, 11, 22, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--sombra);
+  color: var(--pergamino);
+  font-size: 16px;
+  white-space: nowrap;
+  animation: toast-entra 360ms var(--ease-out) both;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.toast strong { color: var(--oro); }
+.toast-dano { border-color: #e0565b; }
+.toast-dano strong { color: #ff8f8f; }
+.toast-cura { border-color: #6fcf97; }
+.toast-cura strong { color: #8fe3b0; }
+.toast.fuera { opacity: 0; transform: translateY(-8px); }
+@keyframes toast-entra {
+  from { opacity: 0; transform: translateY(-14px) scale(0.95); }
+}
+
+/* ---------- acertijos difíciles ---------- */
+.intentos { margin: 8px 0 0; font-size: 15px; color: var(--tinta-suave); }
+.pista {
+  display: block;
+  margin-top: 6px;
+  color: var(--violeta);
+  font-style: italic;
+}
+form.temblor { animation: golpe 420ms var(--ease-out); }
+.respuesta input:disabled { opacity: 0.6; }
+.grabado {
+  margin: 24px 0;
+  padding: 22px 26px;
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, rgba(42, 32, 23, 0.04) 0 6px, transparent 6px 12px);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.05em;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--tinta);
+}
+.reinicio { margin: 18px 0 0; font-size: 15px; text-align: right; }
+.reinicio a { color: var(--tinta-suave); }
+
+/* Aviso si el navegador no deja guardar la partida (lo crea app.js) */
+.sin-almacenamiento {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* ---------- el engaste del duelo ---------- */
+.engaste {
+  margin: 22px 0;
+  padding: 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a1f40, #1a1428);
+  color: var(--pergamino);
+  text-align: center;
+}
+.engaste-estado { margin: 0 0 14px; color: #d8cbee; }
+.engaste-huecos { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.engaste-hueco {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px dashed #8d7bb3;
+  border-radius: 50%;
+  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+.engaste-hueco svg { width: 30px; height: 30px; fill: var(--oro); }
+.engaste-hueco.puesto { border-style: solid; border-color: var(--oro); animation: latido 400ms var(--ease-out); }
+.engaste-hueco.mal { border-color: #e0565b; background: rgba(224, 86, 91, 0.15); }
+.engaste.encendido .engaste-hueco {
+  background: rgba(229, 182, 92, 0.25);
+  box-shadow: 0 0 30px rgba(229, 182, 92, 0.9);
+}
+.piezas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pieza {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 1.5px solid #5a4a7a;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--pergamino);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+.pieza svg { width: 30px; height: 30px; fill: var(--oro); }
+.pieza:active { transform: scale(0.97); }
+.pieza:focus-visible, .engaste-reiniciar:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.pieza:disabled { opacity: 0.35; cursor: not-allowed; }
+.engaste-reiniciar {
+  margin-top: 12px;
+  border: 0;
+  background: none;
+  color: #b9a9d9;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pieza:not(:disabled):hover { background: rgba(229, 182, 92, 0.15); border-color: var(--oro); }
+}
+
+/* ---------- pantallas de final ---------- */
+.tipo-bueno .ilustracion { box-shadow: 0 0 80px -10px rgba(229, 182, 92, 0.55), var(--sombra); }
+.tipo-malo .ilustracion img { filter: saturate(0.5) brightness(0.75); }
+.tipo-malo { background: radial-gradient(ellipse at 50% -10%, #4a1f2e 0%, transparent 60%), var(--noche); }
+.tipo-bueno .pergamino, .tipo-malo .pergamino, .tipo-medias .pergamino { text-align: left; }
+.tipo-bueno .pergamino { border-top: 4px solid var(--oro); }
+.tipo-malo .pergamino { border-top: 4px solid var(--rojo); }
+.tipo-medias .pergamino { border-top: 4px solid #8d7bb3; }
+.sello { animation: sello 600ms var(--ease-out) 300ms both; }
+.sello-medias { background: #e3dcef; color: var(--violeta); }
+.sello-secreto {
+  background: linear-gradient(90deg, #f3e0ad, #fff6d8, #f3e0ad);
+  background-size: 200% 100%;
+  color: #7a5410;
+  box-shadow: 0 0 24px rgba(229, 182, 92, 0.7);
+  animation: sello 600ms var(--ease-out) 300ms both, destello 3s linear 1s infinite;
+}
+.final-secreto .pergamino h1 {
+  background: linear-gradient(90deg, var(--violeta), var(--oro-fuerte), var(--violeta));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: destello 4s linear infinite;
+}
+@keyframes sello {
+  from { opacity: 0; transform: scale(0.7) rotate(-6deg); }
+}
+@keyframes destello {
+  to { background-position: -200% 0; }
+}
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  background: rgba(59, 42, 92, 0.06);
+  font-size: 16px;
+}
+.resumen-titulo {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  color: var(--violeta);
+}
+.resumen-dato { display: inline-flex; align-items: center; gap: 8px; }
+.resumen .corazon svg { width: 16px; height: 16px; stroke: #b9a9d9; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes aparecer-suave {
+  from { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .ilustracion { border-radius: 14px; }
+  .pergamino { margin-top: -24px; padding: 26px 18px 22px; }
+  .respuestas { grid-template-columns: 1fr; }
+  .finales-puntos { display: none; }
+  .barra { flex-wrap: wrap; }
+  .marca { width: 100%; text-align: center; }
+  .barra { justify-content: center; }
+  .piezas { grid-template-columns: 1fr; }
+  .toast { white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilustracion, .pergamino, .decision { animation-name: aparecer-suave; }
+  .decision:active, .boton:active, .lugar:active, .pieza:active { transform: none; }
+  .flecha, .aviso { transition: opacity 200ms ease; }
+  /* Sin sacudidas, latidos ni destellos: solo cambios de color y opacidad */
+  .corazones.golpe, .corazones.cura, .hueco.brillo, form.temblor, .engaste-hueco.puesto,
+  .sello, .sello-secreto, .final-secreto .pergamino h1 { animation: none; }
+  .toast { animation-name: aparecer-suave; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

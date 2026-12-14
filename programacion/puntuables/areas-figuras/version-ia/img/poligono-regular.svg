@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Polígono regular (hexágono) con sus medidas: perímetro y apotema (imagen generada con IA) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" font-family="Arial, sans-serif" font-size="14">
+  <!-- Texto de arriba: qué es el perímetro -->
+  <text x="150" y="22" text-anchor="middle" fill="#dc2626">perímetro = suma de los 6 lados</text>
+
+  <!-- La figura: hexágono regular (6 lados iguales) con centro en (150,110) -->
+  <polygon points="230,110 190,40.7 110,40.7 70,110 110,179.3 190,179.3" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+
+  <!-- Centro del polígono -->
+  <circle cx="150" cy="110" r="3" fill="#dc2626"/>
+
+  <!-- Apotema: del centro al punto medio de un lado, formando 90° -->
+  <line x1="150" y1="110" x2="150" y2="179.3" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M150,169.3 h10 v10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="158" y="150" fill="#dc2626">apotema</text>
+</svg>

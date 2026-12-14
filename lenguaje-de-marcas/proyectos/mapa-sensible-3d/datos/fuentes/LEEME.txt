@@ -1,0 +1,4 @@
+jpl-tabla1-1800-2050.txt: tabla 1 de «Approximate Positions of the Planets» (E. M. Standish, JPL/NASA), válida de 1800 a 2050:
+elementos orbitales de los 8 planetas (EM Bary = Tierra-Luna) y su cambio por siglo. Sacada tal cual de la página.
+jpl-approx_pos.html: la página completa, con el método (cómo pasar de los elementos a la posición) y los errores esperados.
+Origen: https://ssd.jpl.nasa.gov/planets/approx_pos.html — descargada el 14/11/2026 por Claude del portátil.

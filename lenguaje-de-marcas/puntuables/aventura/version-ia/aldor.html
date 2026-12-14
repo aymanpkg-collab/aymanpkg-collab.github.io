@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La prueba de las estrellas · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-mapa" data-archivo="aldor.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+
+      <article class="pergamino">
+        <h1>La prueba de las estrellas</h1>
+        <p>Aldor te espera en lo alto de una roca, con las alas medio abiertas. Tiene el cuerpo de un león y la cabeza de un águila, y te mira con un ojo dorado, sin parpadear. «Los grifos volamos de noche y jamás nos perdemos», dice con una voz que suena a viento entre las ramas. «¿Sabes por qué? Porque conocemos la estrella que no se mueve, la que siempre señala el norte. Si de verdad quieres mi pluma, señálamela».</p>
+        <p>Lirien se acerca a tu oído: «Busca el <strong>carro</strong>: siete estrellas, cuatro forman la caja y tres el mango. Fíjate en las dos estrellas del lado de la caja que está más lejos del mango. Sigue la línea que va de la de abajo a la de arriba y continúa hacia el cielo unas <strong>cinco veces</strong> la distancia que las separa. Y piensa antes de elegir: Aldor no soporta a los que adivinan al azar».</p>
+        <h2 class="pregunta">Toca la estrella que no se mueve</h2>
+        <div class="mapa">
+        <img src="img/cielo.png" alt="Cielo nocturno con la constelación del carro y tres estrellas brillantes marcadas con los números I, II y III. Abajo, la silueta del grifo Aldor sobre una roca" width="1200" height="600" usemap="#cielo" />
+        <svg class="resaltado" viewBox="0 0 1200 600" aria-hidden="true"></svg>
+        </div>
+        <map name="cielo">
+        <area shape="circle" coords="230,150,40" href="caida.html" alt="Estrella I" data-nombre="Estrella I" data-desc="Brillante y solitaria, sobre el mango del carro" />
+        <area shape="circle" coords="545,120,40" href="pluma.html" alt="Estrella II" data-nombre="Estrella II" data-desc="Una estrella tranquila, en lo alto del cielo" />
+        <area shape="circle" coords="780,240,40" href="caida.html" alt="Estrella III" data-nombre="Estrella III" data-desc="Una estrella clara, cerca de la cabeza de Aldor" />
+        </map>
+        <p class="destino" aria-live="polite">Pasa el ratón por el cielo para ver cada estrella.</p>
+        <nav class="lugares" aria-label="Elegir estrella">
+        <a class="lugar" href="caida.html">Estrella I</a>
+        <a class="lugar" href="pluma.html">Estrella II</a>
+        <a class="lugar" href="caida.html">Estrella III</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

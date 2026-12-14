@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La aldea de Valdeluz · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="index.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/aldea.png" alt="Valdeluz al amanecer, con el templo vacío y una niebla gris acercándose por el este" width="1200" height="600" />
+        <figcaption class="etiqueta">Capítulo I</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>La aldea de Valdeluz</h1>
+        <p>Aquella mañana, el gallo de Valdeluz no cantó. Te despertaste en el taller de la herrería con el olor del carbón todavía en la ropa y un silencio extraño en las calles. Cuando saliste, todos los vecinos miraban hacia el templo de la plaza, donde desde hacía trescientos años brillaba el <strong>Cristal del Alba</strong>.</p>
+        <p>El pedestal estaba vacío. Sin su luz, las flores de los balcones ya empezaban a doblarse y, por el este, una niebla gris avanzaba despacio sobre los campos, apagando el color de todo lo que tocaba.</p>
+        <p>La anciana Maela se abrió paso entre la gente y puso en tus manos la vieja espada de tu padre. «Ha sido Morvath, el hechicero de la Torre Negra. Antes de la próxima luna llena, la niebla cubrirá Valdeluz para siempre. Eres joven, Kael, pero tienes el corazón de un herrero: sabes que las cosas rotas se pueden arreglar».</p>
+        <p>Luego bajó la voz para que solo la oyeras tú: «Escucha bien. Cuando ese ladrón arrancó el cristal, se agrietó, y <strong>tres esquirlas de luz</strong> salieron volando: una hacia las <strong>Montañas de Escarcha</strong>, otra hacia el <strong>Lago de Plata</strong> y la última hacia el <strong>Bosque de Sauces</strong>. Sin las tres, el cristal no es más que vidrio, y la puerta del trono de Morvath no se abrirá para ti. No vayas a la torre con las manos vacías». Antes de soltarte, te dio un pergamino enrollado: el mapa de Eldoria.</p>
+        <h2 class="pregunta">¿Por dónde empiezas tu viaje?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1, 2 o 3.</p>
+        <nav class="decisiones">
+          <a class="decision" href="torre.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Ir directamente a la Torre Negra</strong><small>El camino más corto… y el más peligroso</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="bosque.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Atravesar el Bosque de Sauces</strong><small>Dicen que allí viven criaturas que podrían ayudarte</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="mapa.html">
+            <span class="runa">3</span>
+            <span class="texto"><strong>Abrir el mapa de Eldoria</strong><small>Estudiar todos los caminos antes de decidir</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+        <p class="reinicio"><a href="index.html?nueva">Empezar una partida nueva</a></p>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

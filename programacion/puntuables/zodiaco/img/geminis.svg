@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Géminis">
+  <rect width="300" height="300" rx="28" fill="#fbf3dc"/>
+  <circle cx="150" cy="120" r="88" fill="#d9a520"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 22 L35 78"/>
+    <path d="M65 22 L65 78"/>
+    <path d="M15 15 Q50 32 85 15"/>
+    <path d="M15 85 Q50 68 85 85"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#d9a520">Géminis</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">21 may – 20 jun · Aire</text>
+</svg>

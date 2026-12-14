@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duelo: ciego en la sala · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-texto" data-archivo="duelo-2.html" data-total-finales="12" data-requiere="escama espada pluma" data-rechazo="rechazo.html">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/trono.png" alt="La sala del trono cubierta por algo gris y espeso que apenas deja ver los ventanales" width="1200" height="600" />
+        <figcaption class="etiqueta">Duelo · II</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>Ciego en la sala</h1>
+        <p>Tu espada atraviesa el aire junto a la columna y choca contra el bastón de Morvath con un chasquido. Los dos dobles se deshacen como humo. El hechicero retrocede con una grieta nueva en el bastón y los ojos llenos de rabia.</p>
+        <p>Abre los brazos y los ventanales estallan hacia dentro. Algo gris, frío y húmedo entra a borbotones desde fuera y lo cubre todo: ya no ves tus manos ni tus pies. Desde algún lugar, la voz de Morvath susurra: «Aquí dentro nadie me encuentra. Te daré una oportunidad: nombra lo que te rodea y se apartará de ti. Pero cada vez que falles, te morderá».</p>
+        <blockquote class="enigma">«No soy nube, aunque lo parezca: camino pegada a la tierra. Nazco del agua sin ser agua y del frío sin ser hielo. No tengo manos y borro los caminos; no tengo boca y me trago las montañas. El sol me deshace cada mañana, y cada noche vuelvo.»</blockquote>
+        <h2 class="pregunta">Nombra lo que te rodea</h2>
+        <p class="ayuda">Sin opciones. Cada fallo te cuesta un corazón: tienes como mucho tres intentos, y nunca más que los corazones que te queden.</p>
+        <form class="respuesta" data-respuestas='{"niebla":"duelo-3.html","neblina":"duelo-3.html","bruma":"duelo-3.html","niebla de morvath":"duelo-3.html"}' data-intentos="3" data-dano-por-fallo="1" data-fallo="final-sombra.html" data-pista="Pista: es lo mismo que avanza desde hace días hacia Valdeluz." autocomplete="off">
+        <label for="respuesta" class="oculto">Tu respuesta</label>
+        <input type="text" id="respuesta" name="respuesta" placeholder="Escribe aquí…" spellcheck="false" />
+        <button type="submit" class="boton">Nombrarla</button>
+        </form>
+        <p class="intentos">Intentos: 3</p>
+        <p class="aviso" role="status" data-aviso="Algo frío te muerde el brazo. «Te equivocas», susurra Morvath." data-agotado="La niebla te envuelve por completo y ya no sabes dónde está el suelo…"></p>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

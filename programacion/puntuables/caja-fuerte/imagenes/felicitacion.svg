@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="16" fill="#120c2e" stroke="#c9912b" stroke-width="4" />
+  <path d="M65 40 H135 V80 A35 35 0 0 1 65 80 Z" fill="#ffc83d" />
+  <path d="M65 50 H45 A22 30 0 0 0 70 88" fill="none" stroke="#ffc83d" stroke-width="8" />
+  <path d="M135 50 H155 A22 30 0 0 1 130 88" fill="none" stroke="#ffc83d" stroke-width="8" />
+  <rect x="93" y="112" width="14" height="22" fill="#ffc83d" />
+  <rect x="70" y="134" width="60" height="12" fill="#ffc83d" />
+  <text x="100" y="178" font-family="Trebuchet MS, sans-serif" font-size="20" fill="#5fe0d0" text-anchor="middle">¡ABIERTA!</text>
+</svg>

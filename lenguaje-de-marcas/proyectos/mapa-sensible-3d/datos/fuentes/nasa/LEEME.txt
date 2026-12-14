@@ -1,0 +1,2 @@
+Planetary Fact Sheets de la NASA (NSSDCA, D. R. Williams), pasadas a texto el 14/11/2026.
+Original de cada una: https://nssdc.gsfc.nasa.gov/planetary/factsheet/<nombre>.html

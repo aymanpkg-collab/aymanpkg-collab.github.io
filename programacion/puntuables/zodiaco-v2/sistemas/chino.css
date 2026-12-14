@@ -1,0 +1,22 @@
+/* CHINO: tinta y sello. Papel de arroz, tinta negra y rojo de bermellón. */
+[data-sistema="chino"] {
+  --fondo: #efe8d8; --superficie: #f7f2e7; --texto: #1a1714; --tenue: #5c554b;
+  --laton: #a3201a; --laton-disco: #d6b98c; --laton-brillo: #e9d6b4; --grabado: #2a1a0c;
+  --patina: #a3201a; --sobre-patina: #fff6ea;
+  --fuente-grabado: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --fuente-texto: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="chino"] {
+    --fondo: #120f0d; --superficie: #1a1613; --texto: #efe6d5; --tenue: #b3a894;
+    --laton: #ef8a7c; --laton-disco: #c9a877; --laton-brillo: #e0c89c; --grabado: #211409;
+    --patina: #ef8a7c; --sobre-patina: #2a0b07;
+  }
+}
+
+.sello-chino {
+  display: grid; place-items: center; flex: none; width: 150px; height: 150px; border-radius: 10px;
+  background: #a3201a; color: #fff6ea; font: 700 6rem/1 "Noto Serif SC", SimSun, serif;
+  box-shadow: inset 0 0 0 5px #a3201a, inset 0 0 0 8px #fff6ea;
+  rotate: -3deg;
+}

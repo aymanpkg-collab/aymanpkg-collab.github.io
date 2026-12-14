@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Cristal del Alba - El mapa de Eldoria</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <h1>El Cristal del Alba</h1>
+    <h2>Escena: El mapa de Eldoria</h2>
+
+    <p>
+      Desenrollas el pergamino de Maela sobre una piedra. Es un mapa antiguo
+      del reino, dibujado a mano con tinta marrón. Unos caminos punteados salen
+      de Valdeluz hacia cinco lugares. Al pasar el dedo por encima de cada
+      dibujo, el mapa parece calentarse un poco, como si quisiera mostrarte el
+      camino.
+    </p>
+
+    <h3>Haz clic en el lugar del mapa al que quieres ir</h3>
+    <p>
+      <img src="img/mapa.png" alt="Mapa del reino de Eldoria" width="640" height="360" usemap="#eldoria" />
+    </p>
+    <map name="eldoria">
+      <area shape="poly" coords="40,130,110,35,180,110,250,45,320,130" href="montanas.html" alt="Montañas de Escarcha" title="Montañas de Escarcha" />
+      <area shape="circle" coords="130,235,62" href="bosque.html" alt="Bosque de Sauces" title="Bosque de Sauces" />
+      <area shape="circle" coords="430,225,52" href="lago.html" alt="Lago de Plata" title="Lago de Plata" />
+      <area shape="rect" coords="505,45,555,165" href="torre.html" alt="Torre Negra" title="Torre Negra" />
+      <area shape="rect" coords="278,276,375,316" href="index.html" alt="Volver a Valdeluz" title="Volver a Valdeluz" />
+    </map>
+  </body>
+</html>

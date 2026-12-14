@@ -1,0 +1,23 @@
+Cinturón de asteroides (16/11/2026, Claude del portátil)
+
+Origen: NASA/JPL Small-Body Database (SBDB) Query API, https://ssd-api.jpl.nasa.gov/sbdb_query.api
+Consulta: fields=pdes,name,a,e,i,om,w,ma,epoch,H · sb-class=IMB,MBA,OMB (cinturón principal: interior, principal y exterior)
+          · sb-ns=n (solo numerados) · sb-cdata={"AND":["H|LT|15"]} (magnitud absoluta H < 15: los más grandes).
+Resultado: 63 978 asteroides. Todos con la misma época: JD 2461200.5 (TDB). Elementos heliocéntricos, eclíptica J2000
+(el mismo marco que la tabla 1 de JPL de los planetas).
+
+Archivos:
+- sbdb/sbdb-cinturon-H15.json: la respuesta tal cual (5,5 MB). sha256 b1c5e543da07faa2575e4f655c6e5e5dc9400a69a9d9665474285bbb7a75bff8
+- ../cinturon.bin: lo mismo, compacto, para la web. SIN Ceres (pdes 1), que ya es un astro de la web: 63 977 rocas.
+  Float32, little-endian, 6 números por roca y en este orden: a (UA), e, i (°), Ω = om (°), ω = w (°), M = ma (°) en la época.
+  Número de rocas = bytes / 24. La primera es (2) Pallas: 2.77, 0.2307, 34.93, 172.89, 310.97, 254.25.
+  sha256 970106457f486836399683c54a2b71fea6bb7ed01656b476d2b71a372f671dc2
+- horizons/horizons-asteroide-4-2026-11-16.txt y horizons-asteroide-2-2026-11-16.txt: Vesta y Pallas, vectores heliocéntricos
+  (eclíptica, UA) del 16 y 17/11/2026 de JPL Horizons, para comprobar el cálculo.
+  Vesta (roca de cinturon.bin cuyo a=2.361, e=0.0902; es la 3.ª, índice 2) el 16/11/2026 00:00 TDB: x 2.188691, y 1.158278, z -0.300895
+  Pallas (índice 0): x 2.408922, y 0.913969, z -0.841838
+
+Comprobado en el portátil: con Kepler de dos cuerpos (n = 0.9856076686 / a^1.5 °/día desde la época) Vesta sale a 0,010° y
+Pallas a 0,005° de Horizons, y la distancia al Sol a menos de 0,02 %.
+Histograma de a: huecos de Kirkwood claros en 2,50, 2,82, 2,95 y 3,27 UA (resonancias 3:1, 5:2, 7:3 y 2:1 con Júpiter).
+Datos completos hasta H 15 (el cinturón conocido llega a ~1,48 millones; estos son los más grandes).

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de habilidad en videojuegos (versión IA)</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- Fondo de estrellas animado (lo dibuja js/decoracion.js) -->
+    <canvas id="fondo" aria-hidden="true"></canvas>
+
+    <header class="cabecera">
+      <h1>
+        <!-- Logo en letras pixeladas, dibujado con JavaScript -->
+        <canvas id="logo" width="100" height="15" aria-hidden="true"></canvas>
+        <!-- Texto real del título, para lectores de pantalla -->
+        <span class="solo-lector">Calculadora de habilidad en videojuegos</span>
+      </h1>
+      <div class="cabecera-pie">
+        <p class="subtitulo">&gt; Versión IA · introduce tus puntuaciones o demuéstralas jugando<span class="cursor">_</span></p>
+        <input type="button" id="boton_sonido" class="boton-sonido" value="🔊 SONIDO" onclick="cambiar_silencio()" />
+      </div>
+    </header>
+
+    <main class="contenido">
+      <!-- COLUMNA IZQUIERDA: formulario + tabla -->
+      <section class="columna-principal">
+        <div class="caja-formulario">
+          <h2>Introducir datos</h2>
+
+          <!-- Nombre del juego: desplegable para elegir rápido + caja para escribir -->
+          <label for="selector_juego">Nombre del juego</label>
+          <div class="fila-nombre">
+            <select id="selector_juego" onchange="cambiar_selector()">
+              <option value="">— Elige un juego —</option>
+              <option value="mario">mario</option>
+              <option value="project zomboid">project zomboid</option>
+              <option value="dark souls">dark souls</option>
+              <option value="tetris">tetris</option>
+              <option value="minecraft">minecraft</option>
+              <option value="fortnite">fortnite</option>
+              <option value="otro">Otro (escríbelo)</option>
+            </select>
+            <input
+              type="text"
+              id="juego"
+              placeholder="o escribe el nombre"
+              oninput="sincronizar_selector()"
+            />
+          </div>
+
+          <div class="fila-numeros">
+            <div>
+              <label for="puntuacion">Puntuación (0-100)</label>
+              <input type="number" id="puntuacion" min="0" max="100" placeholder="0 - 100" />
+            </div>
+            <div>
+              <label for="peso">Peso (vacío = 1)</label>
+              <input type="number" id="peso" step="0.1" min="0.1" placeholder="1" />
+            </div>
+          </div>
+
+          <div class="botones">
+            <input type="button" value="Agregar puntuación" onclick="juegos()" />
+            <input type="button" value="Eliminar última puntuación" onclick="eliminar()" />
+            <input type="button" value="Reiniciar tabla" onclick="reiniciar()" />
+          </div>
+          <div class="botones">
+            <input type="button" class="boton-jugar" value="🎮 Demostrar jugando" onclick="abrirMinijuego()" />
+          </div>
+        </div>
+
+        <!-- Aquí se dibuja la tabla con innerHTML -->
+        <div id="resultado"></div>
+      </section>
+
+      <!-- COLUMNA DERECHA: juegos disponibles, como cartuchos -->
+      <aside class="panel-juegos">
+        <h2>Juegos disponibles</h2>
+        <p class="pista">Elige un cartucho:</p>
+        <ul class="lista-juegos">
+          <li data-juego="mario" onclick="elegir_juego('mario')">
+            <img src="imagenes/mario.svg" alt="" />
+            <span><b>MARIO</b><small>Saltos</small></span>
+          </li>
+          <li data-juego="project zomboid" onclick="elegir_juego('project zomboid')">
+            <img src="imagenes/zomboid.svg" alt="" />
+            <span><b>PROJECT ZOMBOID</b><small>Sobrevive a la horda</small></span>
+          </li>
+          <li data-juego="dark souls" onclick="elegir_juego('dark souls')">
+            <img src="imagenes/darksouls.svg" alt="" />
+            <span><b>DARK SOULS</b><small>Duelo contra el jefe</small></span>
+          </li>
+          <li data-juego="tetris" onclick="elegir_juego('tetris')">
+            <img src="imagenes/tetris.svg" alt="" />
+            <span><b>TETRIS</b><small>Torre</small></span>
+          </li>
+          <li data-juego="minecraft" onclick="elegir_juego('minecraft')">
+            <img src="imagenes/minecraft.svg" alt="" />
+            <span><b>MINECRAFT</b><small>Mina rápida</small></span>
+          </li>
+          <li data-juego="fortnite" onclick="elegir_juego('fortnite')">
+            <img src="imagenes/fortnite.svg" alt="" />
+            <span><b>FORTNITE</b><small>Galería de tiro</small></span>
+          </li>
+        </ul>
+        <div class="nota" data-juego="otro" onclick="elegir_otro()">
+          <img src="imagenes/reflejos.svg" alt="" />
+          <span><b>OTRO JUEGO</b><small>Test de reflejos</small></span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Contenedor de los mensajes emergentes (toast) -->
+    <div id="avisos"></div>
+
+    <!-- Ventana del minijuego (modal). Empieza oculta. -->
+    <div id="modal" class="modal oculto">
+      <div class="modal-ventana">
+        <h2 id="modal_titulo">Minijuego</h2>
+        <p id="modal_instrucciones" class="instrucciones"></p>
+        <!-- Se dibuja a 320x180 (baja resolución) y el CSS lo amplía: así se ven píxeles grandes -->
+        <canvas id="lienzo" width="320" height="180"></canvas>
+        <div class="resultado-minijuego">
+          <span id="modal_puntuacion" class="puntuacion-final"></span>
+          <span id="modal_estrellas" class="estrellas"></span>
+        </div>
+        <div class="botones">
+          <input type="button" id="boton_agregar" class="boton-jugar oculto" value="Agregar a la tabla" onclick="agregar_desde_minijuego()" />
+          <input type="button" id="boton_repetir" class="oculto" value="Volver a jugar" onclick="volver_a_jugar()" />
+          <input type="button" value="Cerrar" onclick="cerrarMinijuego()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Los scripts van al final para que el HTML ya exista cuando se ejecuten.
+         El orden importa: cada archivo usa cosas de los anteriores. -->
+    <script src="js/calculadora.js"></script>
+    <script src="js/sonido.js"></script>
+    <script src="js/pixel.js"></script>
+    <script src="js/decoracion.js"></script>
+    <script src="js/minijuegos.js"></script>
+    <script src="js/minijuegos/saltos.js"></script>
+    <script src="js/minijuegos/zomboid.js"></script>
+    <script src="js/minijuegos/darksouls.js"></script>
+    <script src="js/minijuegos/torre.js"></script>
+    <script src="js/minijuegos/mina.js"></script>
+    <script src="js/minijuegos/galeria.js"></script>
+    <script src="js/minijuegos/reflejos.js"></script>
+  </body>
+</html>

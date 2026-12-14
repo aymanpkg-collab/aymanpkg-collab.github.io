@@ -1,0 +1,6 @@
+Texturas: Solar System Scope (https://www.solarsystemscope.com/textures/), licencia CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Descargadas el 14/11/2026: versión 2k (y 8k para la Vía Láctea), sin cambios.
+En la web hay que citar: «Texturas: Solar System Scope (CC BY 4.0)».
+Las de los planetas enanos de esa web son imaginadas: no se usan como reales.
+Desde el bloque 04 también se usan 2k_earth_clouds.jpg (nubes de la Tierra), 2k_earth_nightmap.jpg (luces
+de las ciudades) y 2k_venus_atmosphere.jpg como capa de nubes de Venus. Misma fuente y licencia.

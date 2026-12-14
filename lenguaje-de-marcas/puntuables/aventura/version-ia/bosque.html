@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Bosque de Sauces · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="bosque.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/bosque.png" alt="El Bosque de Sauces con un gran árbol de puerta redonda iluminada y setas brillantes" width="1200" height="600" />
+        <figcaption class="etiqueta">Capítulo II</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>El Bosque de Sauces</h1>
+        <p>Bajo los sauces, la luz se vuelve verde y el aire huele a lluvia. Las ramas cuelgan hasta el suelo como cortinas, y al apartarlas oyes risas pequeñas que se esconden antes de que puedas ver quién las hace. Aquí la niebla gris todavía no ha llegado: el bosque se defiende solo.</p>
+        <p>Llegas a un cruce. A la derecha, un sendero de setas que brillan como farolillos conduce hasta un árbol enorme con una puerta redonda tallada en el tronco y una luz cálida detrás. Allí vive <strong>Lirien</strong>, el hada guardiana del bosque.</p>
+        <p>A la izquierda, unas pequeñas luces azules flotan en el aire. Se mueven despacio, se detienen cuando te detienes… y parecen esperar a que las sigas.</p>
+        <h2 class="pregunta">¿Qué camino tomas?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1 o 2.</p>
+        <nav class="decisiones">
+          <a class="decision" href="hada.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Visitar el árbol del hada Lirien</strong><small>Una puerta con luz siempre es buena señal… ¿o no?</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="luces.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Seguir las luces azules</strong><small>Son preciosas, y parecen conocer el camino</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

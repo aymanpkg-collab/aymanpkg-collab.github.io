@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cuadrado con su medida: lado (imagen generada con IA) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- La figura: todos los lados miden lo mismo -->
+  <rect x="60" y="20" width="150" height="150" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+
+  <!-- Medida: lado (abajo) -->
+  <line x1="60" y1="190" x2="210" y2="190" stroke="#dc2626" stroke-width="2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="135" y="212" text-anchor="middle" fill="#dc2626">lado</text>
+
+  <!-- Medida: lado (derecha) -->
+  <line x1="230" y1="20" x2="230" y2="170" stroke="#dc2626" stroke-width="2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="238" y="100" fill="#dc2626">lado</text>
+</svg>

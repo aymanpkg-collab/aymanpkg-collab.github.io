@@ -1,0 +1,637 @@
+/* ============================================================
+   ZODIACO V2: LA PANTALLA DE LA WEB DE UNA SOLA PÁGINA
+   Regla principal: la PÁGINA nunca hace scroll. Todo cabe en
+   100dvh (la altura visible de la pantalla). Si un contenido es
+   muy largo, solo se desplaza su propia caja.
+
+   Escritorio:  [ barra ........................... ]
+                [ astrolabio ] [ PORTADA  o  LÁMINA  ]
+   Móvil:       barra / astrolabio pequeño / portada o lámina
+
+   El astrolabio no se mueve al pasar de la portada a una lámina:
+   solo cambia el panel de la derecha.
+   ============================================================ */
+
+:root {
+  --alto-barra: 56px;
+  /* Curva de cajón (la de los paneles que se deslizan en iOS):
+     arranca rápido y frena muy suave */
+  --curva-cajon: cubic-bezier(0.32, 0.72, 0, 1);
+  --sombra-flotante: 0 18px 40px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.12);
+  --velo: rgb(12 22 20 / 0.42);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sombra-flotante: 0 18px 40px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4); --velo: rgb(0 0 0 / 0.6); }
+}
+
+html, body { height: 100%; overflow: hidden; }   /* la página no se desplaza nunca */
+
+/* ---------- La rejilla de la pantalla ---------- */
+.app {
+  height: 100dvh;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: var(--alto-barra) minmax(0, 1fr);
+  grid-template-areas: "barra barra" "instrumento panel";
+  column-gap: clamp(20px, 3vw, 44px);
+  row-gap: 10px;
+  padding-block: 6px 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app > * { min-width: 0; min-height: 0; }
+
+/* ---------- 1. Barra superior ---------- */
+.barra-app { grid-area: barra; position: relative; display: flex; align-items: center; gap: 14px; }
+.marca {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 700 1.35rem/1 var(--fuente-grabado); letter-spacing: 0.14em; color: var(--laton); text-decoration: none;
+}
+.marca-flecha .icono { width: 20px; height: 20px; display: block; }
+/* En la portada sobran "volver" y el botón de la fecha: la fecha está en el panel */
+.app[data-vista="portada"] .marca, .app[data-vista="portada"] .chip-fecha { display: none; }
+.chip-fecha {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  padding: 8px 14px; border: 1px solid var(--laton); border-radius: 999px;
+  background: var(--superficie); color: var(--texto); font: 500 0.95rem var(--fuente-datos); cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms var(--curva-salida), background-color 200ms ease;
+}
+.chip-fecha:active { transform: scale(0.97); }
+.chip-etiqueta { font: 700 0.68rem var(--fuente-texto); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tenue); }
+.barra-acciones { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.boton--chico { padding: 9px 14px; font-size: 0.8rem; }
+.boton-redondo {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--laton);
+  background: transparent; color: var(--texto); font: 700 1rem var(--fuente-grabado); cursor: pointer;
+  display: grid; place-items: center; flex: none;
+  transition: transform 160ms var(--curva-salida), background-color 200ms ease;
+}
+.boton-redondo:active { transform: scale(0.94); }
+.boton-redondo .icono { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .chip-fecha:hover, .boton-redondo:hover { background: var(--laton-brillo); color: var(--grabado); }
+}
+
+/* ---------- 2. El instrumento ---------- */
+.instrumento {
+  grid-area: instrumento;
+  /* El lado del astrolabio sale del ALTO disponible, para que nunca obligue a hacer scroll */
+  --lado: max(240px, min(calc(100dvh - var(--alto-barra) - 120px), 38vw, 540px));
+  display: grid; align-content: center; justify-items: center; gap: 14px;
+}
+.instrumento .rueda { width: var(--lado); }
+.instrumento .lectura {
+  margin: 0; max-width: var(--lado); text-align: center; color: var(--tenue); font-size: 0.98rem; text-wrap: balance;
+}
+.lectura strong { color: var(--texto); }
+.lectura .grados { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- 3. La lámina ---------- */
+.lamina--app {
+  grid-area: panel; position: relative;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 14px;
+  padding: 20px clamp(16px, 2.4vw, 30px) 12px;
+  overflow: hidden;
+}
+.lamina--app .lamina-cabeza { gap: 14px; flex-wrap: nowrap; }
+.lamina--app .lamina-icono { width: 52px; height: 52px; }
+.lamina--app .lamina-icono .icono { width: 28px; height: 28px; }
+.lamina--app .lamina-titulo { font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
+.cabeza-textos { display: grid; gap: 4px; min-width: 0; }
+.cabeza-linea { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--tenue); font-size: 0.95rem; }
+.cabeza-linea strong { color: var(--texto); }
+
+/* Pestañas de sección, con un indicador que se desliza bajo la elegida */
+.secciones { min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); }
+.secciones-pista {
+  position: relative; display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: none;           /* en pantallas estrechas se desplazan de lado */
+}
+.secciones-pista::-webkit-scrollbar { display: none; }
+/* Si no caben (móvil), se difumina el borde derecho para indicar que hay más */
+.secciones-pista.desborda { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.secciones-pista.desborda.al-final { mask-image: none; }
+.pestana {
+  flex: none; padding: 10px 10px 12px; border: 0; background: none; cursor: pointer;
+  font: 700 0.78rem var(--fuente-grabado); letter-spacing: 0.05em; color: var(--tenue);
+  transition: color 200ms ease;
+}
+.pestana[aria-selected="true"] { color: var(--texto); }
+@media (hover: hover) and (pointer: fine) { .pestana:hover { color: var(--texto); } }
+.secciones-indicador {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: var(--ancho, 0px);
+  background: var(--patina); border-radius: 2px;
+  transform: translateX(var(--x, 0px));
+  transition: transform 240ms var(--curva-salida), width 240ms var(--curva-salida);
+}
+
+/* La escena: la única caja que puede desplazarse (último recurso) */
+.escena { min-height: 0; overflow: auto; overscroll-behavior: contain; position: relative; }
+.seccion { padding-bottom: 4px; }
+.seccion-contenido { display: grid; gap: 16px; align-content: start; }
+.seccion:focus-visible { outline-offset: -2px; }
+.seccion p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+
+.lamina-pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  font-size: 0.8rem; color: var(--tenue); border-top: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); padding-top: 8px;
+}
+
+/* Fundido de la lámina entera al cambiar de sistema */
+.lamina--app .lamina-cabeza, .lamina--app .escena { transition: opacity 180ms ease, filter 180ms ease; }
+.lamina--app.cambiando .lamina-cabeza, .lamina--app.cambiando .escena { opacity: 0; filter: blur(2px); }
+.lamina--app.cambiando { opacity: 1; filter: none; }
+
+/* El asa solo existe en el móvil */
+.asa { display: none; }
+
+/* ---------- Piezas de las secciones ---------- */
+.titulo-seccion { margin: 0; font: 700 1.05rem var(--fuente-grabado); letter-spacing: 0.08em; color: var(--laton); }
+.datos--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.datos--dos > div { grid-template-columns: minmax(6.5rem, 40%) minmax(0, 1fr); padding: 8px 0; }
+.nota-ejemplo { font-size: 0.82rem; color: var(--tenue); }
+
+/* Control segmentado (Hoy/Semana/Mes y categorías del ranking) */
+.segmentado {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 3px; border: 1px solid var(--laton); border-radius: 999px; justify-self: start;
+}
+.segmentado button {
+  position: relative; z-index: 1; padding: 7px 16px; border: 0; background: none; cursor: pointer;
+  font: 700 0.8rem var(--fuente-grabado); letter-spacing: 0.06em; color: var(--texto);
+  transition: color 200ms ease;
+}
+.segmentado button[aria-pressed="true"] { color: var(--sobre-patina); }
+.segmentado-ficha {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: var(--patina);
+  width: calc((100% - 6px) / var(--n)); transform: translateX(calc(100% * var(--i, 0)));
+  transition: transform 220ms var(--curva-salida);
+}
+
+/* Pronóstico: traducción y original ocupan la MISMA celda, así no salta nada al cambiar */
+.pila { display: grid; }
+.pila > * { grid-area: 1 / 1; transition: opacity 160ms ease; }
+.pila > [aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 0s 160ms; }
+.texto-pronostico { font-size: 1.05rem; }
+/* Textos largos en dos columnas si hay anchura (como una lámina impresa); en el móvil, una */
+.seccion p.texto-pronostico { max-width: none; columns: 2 24ch; column-gap: 28px; }
+.texto-pronostico[lang="en"] { font-style: italic; color: var(--tenue); }
+.cargando { animation: latido 900ms ease-in-out infinite alternate; color: var(--tenue); }
+@keyframes latido { from { opacity: 0.45; } to { opacity: 1; } }
+.fila-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.boton-texto {
+  border: 0; background: none; padding: 4px 0; color: var(--patina); font: 700 0.9rem var(--fuente-texto);
+  text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--laton) 60%, transparent); font-size: 0.9rem;
+}
+.chip--alerta { border-color: var(--tipo-moderno); color: var(--tipo-moderno); }
+
+/* Términos del glosario: subrayado de puntos */
+.termino {
+  border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: help;
+  text-transform: inherit; letter-spacing: inherit;        /* los botones no heredan esto solos */
+  text-decoration: underline dotted; text-underline-offset: 0.25em;
+}
+
+/* Ranking */
+/* Dos columnas (1-6 y 7-12) para que los 12 quepan sin desplazarse */
+.ranking--app {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--filas, 6), auto);
+  grid-auto-flow: column; gap: 2px 28px;
+}
+.ranking--app li { grid-template-columns: 1.6rem var(--nombre, 6.2rem) minmax(0, 1fr) var(--ancho-nota, 3rem); gap: 10px; line-height: 1.3; }
+.fila-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking--app .nota { text-align: right; white-space: nowrap; }
+.ranking--app li::before { font-size: 0.95rem; }
+.ranking--app button.fila {
+  grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: center;
+  border: 0; background: none; padding: 5px 6px; margin: 0 0 0 -6px; border-radius: 4px; color: var(--texto); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .ranking--app button.fila:hover { background: color-mix(in srgb, var(--laton) 16%, transparent); } }
+.ranking--app li.tuyo button.fila { background: color-mix(in srgb, var(--patina) 18%, transparent); font-weight: 700; }
+.ranking--app .carril { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--laton) 22%, transparent); overflow: hidden; }
+.ranking--app .barra {
+  display: block; height: 100%;           /* un span es "en línea": sin display:block no tiene alto */ width: 100%; transform-origin: left; transform: scaleX(var(--valor, 0));
+  transition: transform 420ms var(--curva-salida);
+}
+
+/* Compatibilidad */
+.compat-elegir { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.medidor { display: flex; gap: 4px; }
+.medidor span { width: 28px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--laton) 25%, transparent); transition: background-color 200ms ease; }
+.medidor span.lleno { background: var(--patina); }
+.resultado-compat { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--laton) 50%, transparent); }
+.resultado-compat h3 { margin: 0; font: 700 1.15rem var(--fuente-grabado); color: var(--laton); }
+.mini-signos { display: grid; grid-template-columns: repeat(var(--columnas, 6), minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mini-nombre { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-signos button {
+  width: 100%; padding: 6px 2px; border: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); border-radius: 3px;
+  background: none; color: var(--texto); font: 500 0.78rem var(--fuente-texto); cursor: pointer;
+  transition: transform 160ms var(--curva-salida), background-color 160ms ease;
+}
+.mini-signos button:active { transform: scale(0.96); }
+.mini-signos button[aria-pressed="true"] { background: var(--patina); color: var(--sobre-patina); border-color: var(--patina); }
+.mini-signos .estrellas { display: block; font: 500 0.7rem var(--fuente-datos); color: inherit; opacity: 0.8; }
+
+/* Amuletos: piezas de distinto tamaño (no una rejilla de tarjetas iguales) */
+.amuletos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.amuletos > div { padding: 12px 14px; border-top: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); }
+.amuletos > div:first-child { grid-column: span 2; grid-row: span 2; border-right: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); }
+.amuletos dt { font: 700 0.72rem var(--fuente-texto); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tenue); }
+.amuletos dd { margin: 4px 0 0; font: 700 1.05rem var(--fuente-grabado); }
+.amuletos > div:first-child dd { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--laton); }
+
+/* Saber más: las tarjetas se reparten el cuadro entero, sin deslizar.
+   container-type: size convierte .saber-mas en la "regla" de lo que lleva dentro:
+   1cqw es el 1 % de su ancho y 1cqh, el 1 % de su alto. */
+.seccion:has(.saber-mas), .seccion:has(.saber-mas) .seccion-contenido { height: 100%; }
+.seccion:has(.saber-mas) .seccion-contenido { grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+.saber-mas { container-type: size; min-height: 0; overflow-y: auto; }   /* solo se desplaza si de verdad no cabe */
+.saber-mas-rejilla {
+  height: 100%; display: grid; gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* minmax(min-content, 1fr): la fila se reparte el hueco, pero nunca es más baja que su texto */
+  grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  font-size: clamp(0.72rem, min(2.15cqw, 3.7cqh), 1.05rem);   /* la letra crece y encoge con la caja */
+}
+.saber-mas-rejilla article {
+  display: grid; gap: 0.4em; align-content: start;
+  padding: 0.75em 0.9em; border: 1px solid color-mix(in srgb, var(--laton) 50%, transparent); background: var(--fondo);
+}
+.saber-mas-rejilla h3 { margin: 0; font: 700 1em/1.2 var(--fuente-grabado); letter-spacing: 0.03em; color: var(--laton); }
+.saber-mas-rejilla p { line-height: 1.35; }
+/* Si la caja es estrecha, dos columnas y tres filas */
+@container (max-width: 620px) {
+  .saber-mas-rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+    font-size: clamp(0.72rem, min(2.9cqw, 2.5cqh), 1.05rem);
+  }
+}
+
+/* ---------- 4. Ventana emergente de la fecha (anclada al chip) ---------- */
+.pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;     /* JS lo coloca bajo el chip */
+  width: min(340px, calc(100vw - 32px)); padding: 16px;
+  background: var(--superficie); border: 1px solid var(--laton); box-shadow: var(--sombra-flotante);
+  transform-origin: top left;                 /* nace del chip, no del centro */
+}
+.pop.entrando { animation: pop-entrar 170ms var(--curva-salida); }
+.pop.saliendo { animation: pop-salir 120ms ease-out forwards; }
+@keyframes pop-entrar { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@keyframes pop-salir  { to   { opacity: 0; transform: scale(0.98); } }
+.pop-formulario { display: grid; gap: 12px; }
+.error-fecha { margin: 0; min-height: 1.2em; color: var(--tipo-moderno); font-size: 0.9rem; font-weight: 700; }
+
+/* ---------- 5. Hoja lateral y ventana modal (<dialog>) ---------- */
+dialog { color: var(--texto); }
+dialog::backdrop { background: var(--velo); }
+dialog[open]::backdrop { animation: velo-entrar 240ms ease; }
+dialog.saliendo::backdrop { animation: velo-salir 200ms ease forwards; }
+@keyframes velo-entrar { from { opacity: 0; } }
+@keyframes velo-salir  { to { opacity: 0; } }
+
+.hoja {
+  margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(420px, 92vw);
+  padding: 0; border: 0; border-left: 1px solid var(--laton);
+  background: var(--superficie); box-shadow: var(--sombra-flotante);
+}
+.hoja[open] { animation: hoja-entrar 340ms var(--curva-cajon); }
+.hoja.saliendo { animation: hoja-salir 220ms var(--curva-cajon) forwards; }
+@keyframes hoja-entrar { from { transform: translateX(100%); } }
+@keyframes hoja-salir  { to   { transform: translateX(100%); } }
+.hoja-dentro { display: grid; gap: 16px; padding: 20px 22px; }
+.hoja-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hoja-cabeza h2 { margin: 0; font: 700 1.5rem var(--fuente-grabado); color: var(--laton); letter-spacing: 0.04em; }
+#hoja-cuerpo { display: grid; gap: 14px; }
+#hoja-cuerpo p { margin: 0; }
+#hoja-cuerpo .boton { justify-self: start; }
+/* Lo largo (el pronóstico) va al final y a todo lo ancho: lo importante queda a la vista */
+.hoja-hoy { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); }
+.hoja-hoy h3 { margin: 0; font: 700 0.76rem var(--fuente-texto); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tenue); }
+
+.modal {
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 20px 22px;
+  border: 1px solid var(--laton); outline: 1px solid var(--laton); outline-offset: -7px;
+  background: var(--superficie); box-shadow: var(--sombra-flotante);
+}
+.modal[open] { animation: modal-entrar 200ms var(--curva-salida); }
+.modal.saliendo { animation: modal-salir 140ms ease-out forwards; }
+@keyframes modal-entrar { from { opacity: 0; transform: scale(0.96); } }
+@keyframes modal-salir  { to   { opacity: 0; transform: scale(0.98); } }
+#modal-cuerpo { display: grid; gap: 14px; padding-top: 12px; }
+#modal-cuerpo p { margin: 0; max-width: 66ch; }
+
+/* Pasaporte: 8 sellos que "caen" uno tras otro */
+.sellos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sello {
+  display: grid; justify-items: center; gap: 6px; padding: 14px 6px; text-align: center;
+  border: 2px solid var(--patina); border-radius: 50% / 40%; color: var(--patina);
+  rotate: var(--inclinado, -3deg);
+  animation: sello-caer 300ms var(--curva-salida) backwards;
+  animation-delay: calc(var(--orden) * 60ms + 120ms);
+}
+.sello .icono { width: 30px; height: 30px; }
+.sello b { font: 700 0.8rem var(--fuente-grabado); letter-spacing: 0.06em; color: var(--texto); }
+.sello span { font-size: 0.82rem; color: var(--tenue); }
+@keyframes sello-caer { from { opacity: 0; transform: scale(1.25); } }
+
+/* ---------- 6. Bocadillo del glosario ---------- */
+.bocadillo {
+  position: fixed; z-index: 30; left: 0; top: 0; max-width: 260px; padding: 10px 12px;
+  background: var(--texto); color: var(--fondo); font-size: 0.9rem; line-height: 1.45; border-radius: 4px;
+  box-shadow: var(--sombra-flotante); pointer-events: none;
+  transform-origin: bottom center;
+}
+.bocadillo.entrando { animation: bocadillo-entrar 130ms var(--curva-salida); }
+@keyframes bocadillo-entrar { from { opacity: 0; transform: scale(0.97) translateY(3px); } }
+
+/* ---------- 7. Avisos (toasts) ---------- */
+.avisos {
+  position: fixed; z-index: 40; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  translate: -50% 0; display: grid; gap: 8px; justify-items: center; pointer-events: none;
+}
+.aviso-toast {
+  padding: 10px 16px; border-radius: 4px; background: var(--texto); color: var(--fondo);
+  font-size: 0.92rem; box-shadow: var(--sombra-flotante);
+  animation: aviso-entrar 220ms var(--curva-salida);
+}
+.aviso-toast.saliendo { animation: aviso-salir 160ms ease-out forwards; }
+@keyframes aviso-entrar { from { opacity: 0; transform: translateY(10px); } }
+@keyframes aviso-salir  { to { opacity: 0; transform: translateY(4px); } }
+
+
+/* ---------- Campo de fecha en formato español: día · mes · año ---------- */
+.campo-fecha { border: 0; margin: 0; padding: 0; min-width: 0; }
+.campo-fecha legend {
+  padding: 0; margin-bottom: 6px;
+  font: 700 0.78rem var(--fuente-texto); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tenue);
+}
+.campo-fecha-partes { display: grid; grid-template-columns: 4.4rem minmax(7.5rem, 1fr) 5.8rem; gap: 8px; }
+.parte { display: grid; gap: 3px; min-width: 0; }
+.parte > span { font-size: 0.74rem; color: var(--tenue); }
+.parte input, .parte select {
+  width: 100%; min-width: 0; height: 2.75rem; font: 500 1.05rem var(--fuente-datos); padding: 0 10px; border-radius: 2px;
+  border: 1px solid var(--laton); background: var(--superficie); color: var(--texto);
+}
+.parte input { font-variant-numeric: tabular-nums; }
+.parte select { font-family: var(--fuente-texto); }
+.campo-fecha--compacto .campo-fecha-partes { grid-template-columns: 3.6rem minmax(6.8rem, 1fr) 4.8rem; gap: 6px; }
+.campo-fecha--compacto .parte > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.campo-fecha--compacto .parte input, .campo-fecha--compacto .parte select { height: 2.3rem; padding: 0 8px; font-size: 0.95rem; }
+
+/* ---------- VISTA PORTADA ---------- */
+.portada {
+  grid-area: panel; min-height: 0;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 16px;
+  align-content: start; padding-block: 8px 4px;
+}
+.portada-cabeza { display: grid; gap: 8px; }
+.portada-cabeza h1 {
+  margin: 0; font: 700 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--fuente-grabado);
+  letter-spacing: 0.12em; color: var(--laton);
+}
+.lema { margin: 0; font-size: 1.12rem; max-width: 46ch; color: var(--tenue); text-wrap: pretty; }
+.portada-fecha { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; }
+.portada-fecha .error-fecha { flex-basis: 100%; }
+.portada-cielos { display: grid; gap: 10px; align-content: start; min-height: 0; overflow: auto; }   /* desplazarse aquí es el último recurso */
+.portada-subtitulo { margin: 0; font: 700 1.05rem var(--fuente-grabado); letter-spacing: 0.1em; color: var(--laton); }
+.cielos {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px;
+}
+.cielo {
+  width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px;
+  padding: 5px 6px; border: 0; border-top: 1px solid color-mix(in srgb, var(--laton) 35%, transparent);
+  background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; border-radius: 3px;
+  transition: transform 160ms var(--curva-salida), background-color 160ms ease;
+}
+.cielo:active { transform: scale(0.98); }
+.cielo-disco {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--laton); background: var(--superficie); transition: background-color 160ms ease, color 160ms ease;
+}
+.cielo-disco .icono { width: 22px; height: 22px; }
+.cielo-textos { display: grid; min-width: 0; }
+.cielo-nombre { font: 700 0.95rem var(--fuente-grabado); letter-spacing: 0.06em; }
+.cielo-dato { font-size: 0.92rem; color: var(--tenue); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cielo-dato strong { color: var(--texto); }
+.cielo-tipo { font: 700 0.66rem var(--fuente-texto); letter-spacing: 0.1em; text-transform: uppercase; }
+.cielo-tipo--tradicion { color: var(--tipo-tradicion); }
+.cielo-tipo--ciencia { color: var(--tipo-ciencia); }
+.cielo-tipo--moderno { color: var(--tipo-moderno); }
+@media (hover: hover) and (pointer: fine) {
+  .cielo:hover { background: color-mix(in srgb, var(--laton) 12%, transparent); }
+  .cielo:hover .cielo-disco { background: var(--patina); color: var(--sobre-patina); border-color: var(--patina); }
+}
+.cielo:focus-visible .cielo-disco { background: var(--patina); color: var(--sobre-patina); }
+.portada-pie { margin: 0; font-size: 0.8rem; color: var(--tenue); }
+
+/* ---------- Datos de internet: estado, avisos y fallos ---------- */
+.meta-pronostico { margin: 0; font-size: 0.82rem; color: var(--tenue); }
+.aviso-viejo { margin: 0; font-size: 0.9rem; padding: 8px 12px; border-left: 3px solid var(--laton); background: color-mix(in srgb, var(--laton) 10%, transparent); }
+.fallo { display: grid; gap: 8px; justify-items: start; padding: 12px 14px; border: 1px dashed var(--tipo-moderno); }
+.fallo p { margin: 0; }
+.fallo-linea { color: var(--tipo-moderno); }
+.chips-retro { display: contents; }
+.nota-ranking { min-height: 2.6em; }
+
+/* ---------- Estilo propio de cada sistema ----------
+   Las variables de color cambian en [data-sistema], pero "color" se había heredado ya
+   calculado desde body: hay que volver a pedirlo aquí. */
+[data-sistema] { color: var(--texto); font-family: var(--fuente-texto); }
+.lamina--app { transition: background-color 180ms ease, border-color 180ms ease; }
+
+/* Una tira de días: hoy va resaltado */
+.tira-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tira-dias--13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+.tira-dias li {
+  display: grid; gap: 1px; justify-items: center; text-align: center; min-width: 0; padding: 7px 3px;
+  border: 1px solid color-mix(in srgb, var(--laton) 40%, transparent); border-radius: 3px;
+}
+.tira-dias li.es-hoy { border-color: var(--patina); background: color-mix(in srgb, var(--patina) 16%, transparent); }
+.tira-dias li.dia-bueno strong { color: var(--patina); }
+.tira-dias li.dia-malo strong { color: var(--tipo-moderno); }
+.tira-dias strong { font: 700 0.9rem/1.2 var(--fuente-grabado); max-width: 100%; overflow-wrap: anywhere; }
+.tira-fecha, .tira-abajo { font-size: 0.74rem; line-height: 1.2; color: var(--tenue); max-width: 100%; overflow-wrap: anywhere; }
+
+/* Filas de datos que llegan de internet o que cambian al pulsar */
+.planetas-hoy, .panchang, .almanaque, .energia, .augurio, .nakshatra-tuya { display: grid; gap: 10px; }
+.panchang p, .almanaque p, .energia p, .augurio p, .planetas-hoy p, .nakshatra-tuya p, .resultado-compat p { margin: 0; }
+
+/* En el pasaporte, cada sello lleva la letra de su sistema */
+.sello b { font-family: var(--fuente-grabado); }
+.sello span { color: var(--texto); font-family: var(--fuente-texto); }
+
+/* Al imprimir el pasaporte, solo el pasaporte */
+@media print {
+  body * { visibility: hidden; }
+  #modal, #modal * { visibility: visible; }
+  #modal { position: absolute; inset: 0; margin: 0; width: 100%; max-height: none; box-shadow: none; }
+  #modal .boton, #modal [data-cerrar] { display: none; }
+  html, body { height: auto; overflow: visible; }
+}
+
+/* ---------- Saber más: famosos ---------- */
+.famosos { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+
+/* ---------- Extra: tu cielo al nacer ---------- */
+.extra-cabeza { display: grid; gap: 4px; }
+.form-cielo { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; }
+.form-cielo .error-fecha { flex-basis: 100%; min-height: 0; }
+.form-cielo .error-fecha:empty { display: none; }
+.campo-hora-partes { display: grid; grid-template-columns: 3.6rem 3.6rem; gap: 6px; }
+/* flex: puede encoger hasta 9rem para que el botón quepa en la misma fila */
+.parte-zona { flex: 1 1 9rem; max-width: 15rem; }
+.parte-zona select { width: 100%; }
+.casilla { display: inline-flex; align-items: center; gap: 8px; min-height: 2.75rem; cursor: pointer; }
+.casilla input { width: 18px; height: 18px; margin: 0; }
+.parte input:disabled { opacity: 0.45; }
+.resultado-cielo { display: grid; gap: 8px; }
+.resultado-cielo p { margin: 0; }
+.luna-destacada { font-size: 1.15rem; }
+.luna-destacada strong { font-family: var(--fuente-grabado); color: var(--laton); }
+.cuerpos-nacimiento { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); column-gap: 16px; }
+.cuerpos-nacimiento > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 0; }
+
+/* Pantallas bajas: la portada se compacta para caber sin desplazarse */
+@media (max-height: 700px) {
+  .portada { gap: 12px; }
+  .lema { display: none; }
+  .portada-cabeza h1 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+  /* "Día / Mes / Año" solo para lectores de pantalla: los huecos ya dicen dd, mes y aaaa */
+  .portada .parte > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cielo { padding-block: 4px; }
+}
+
+/* Pantallas bajas (portátiles pequeños): la lámina aprieta sus huecos
+   para que cada sección quepa entera sin desplazarse */
+@media (max-height: 700px) and (min-width: 761px) {
+  .seccion-contenido { gap: 10px; }
+  .mini-signos { gap: 4px; }
+  .mini-signos button { padding-block: 3px; }
+  .resultado-compat { padding: 8px 12px; gap: 4px; }
+  .tira-dias li { padding-block: 4px; }
+}
+
+/* Pantallas medianas (tabletas, portátiles pequeños): astrolabio algo menor
+   para que las 7 pestañas quepan enteras */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .instrumento { --lado: max(240px, min(calc(100dvh - var(--alto-barra) - 120px), 34vw)); }
+  .pestana { padding-inline: 7px; font-size: 0.74rem; letter-spacing: 0.03em; }
+}
+
+/* ============================================================
+   MÓVIL: astrolabio pequeño arriba y lámina debajo.
+   El asa agranda la lámina tapando el astrolabio (las filas de la
+   rejilla se animan) para leer más sin hacer scroll de página.
+   ============================================================ */
+@media (max-width: 760px) {
+  .app {
+    --alto-instrumento: calc(var(--lado-movil) + 12px);
+    --lado-movil: min(46vw, 28dvh);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--alto-barra) var(--alto-instrumento) minmax(0, 1fr);
+    grid-template-areas: "barra" "instrumento" "panel";
+    row-gap: 8px; padding-bottom: 8px;
+    transition: grid-template-rows 420ms var(--curva-cajon);
+  }
+  .app.expandida { --alto-instrumento: 0px; }
+  .barra-app { gap: 10px; }
+  .marca { font-size: 1.05rem; letter-spacing: 0.1em; }
+  .chip-etiqueta { display: none; }
+  .chip-fecha { padding: 7px 11px; font-size: 0.85rem; }
+  .barra-acciones { gap: 6px; }
+  .barra-acciones .boton--chico { padding: 8px 10px; font-size: 0.72rem; }
+  .pop { transform-origin: top center; }
+  .app[data-vista="portada"] { --alto-instrumento: calc(var(--lado-movil) * 0.82 + 8px); }
+  .app[data-vista="portada"] .instrumento { --lado: calc(var(--lado-movil) * 0.82); }
+
+  .instrumento {
+    --lado: var(--lado-movil);
+    grid-template-columns: var(--lado) minmax(0, 1fr); align-items: center; justify-items: start; gap: 14px;
+    overflow: hidden;
+    transition: opacity 260ms ease, transform 420ms var(--curva-cajon);
+  }
+  .app.expandida .instrumento { opacity: 0; transform: scale(0.92); pointer-events: none; }
+  .instrumento .lectura { text-align: left; font-size: 0.86rem; }
+  .instrumento .rueda-centro { gap: 1px; }
+  .instrumento .rueda-centro .icono { width: 1.3rem; height: 1.3rem; }
+  .instrumento .rueda-centro .nombre { font-size: 0.6rem; letter-spacing: 0.04em; }
+
+  .lamina--app { padding: 14px 14px 8px; gap: 10px; }
+  .lamina--app .lamina-icono { width: 42px; height: 42px; }
+  .lamina--app .lamina-icono .icono { width: 22px; height: 22px; }
+  .asa {
+    display: grid; place-items: center; position: absolute; top: 0; left: 50%; translate: -50% 0;
+    width: 64px; height: 18px; border: 0; background: none; cursor: pointer; z-index: 2;
+  }
+  .asa span { width: 40px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--laton) 70%, transparent); }
+  .datos--dos { grid-template-columns: minmax(0, 1fr); }
+  .ranking--app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .segmentado { max-width: 100%; }
+  .segmentado button { padding-inline: 8px; font-size: 0.74rem; }
+  .mini-signos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tira-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tira-dias--13 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .frente { grid-template-columns: minmax(0, 1fr); }
+  .regla { height: 130px; }
+  .amuletos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amuletos > div:first-child { grid-row: auto; border-right: 0; }
+  .lamina-pie { font-size: 0.72rem; }
+  /* En el móvil no caben 6 tarjetas a la vista: una columna, con letra legible, y se baja dentro de la lámina */
+  .seccion:has(.saber-mas), .seccion:has(.saber-mas) .seccion-contenido { height: auto; }
+  .saber-mas { container-type: normal; overflow: visible; }
+  .saber-mas-rejilla { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; font-size: 0.9rem; }
+
+  .portada { gap: 12px; padding-top: 0; }
+  .portada-cabeza h1 { font-size: 1.9rem; }
+  .lema { display: none; }                       /* en el móvil, lo justo para que quepa sin desplazarse */
+  .portada-fecha { gap: 8px; }
+  .portada-fecha .boton { width: 100%; padding-block: 11px; }
+  .campo-fecha-partes { grid-template-columns: 3.8rem minmax(0, 1fr) 5.2rem; }
+  .cielos { gap: 0 12px; }
+  .cielo { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding-block: 5px; }
+  .cielo-disco { width: 34px; height: 34px; }
+  .cielo-disco .icono { width: 18px; height: 18px; }
+  .cielo-nombre { font-size: 0.8rem; }
+  .cielo-dato { font-size: 0.8rem; }
+  .cielo-tipo { display: none; }
+  .portada-pie { font-size: 0.72rem; }
+
+  /* En el móvil, la hoja sube desde abajo */
+  .hoja {
+    margin: auto 0 0; width: 100%; max-width: 100%; height: auto; max-height: 85dvh;
+    border-left: 0; border-top: 1px solid var(--laton); border-radius: 12px 12px 0 0;
+  }
+  .hoja[open] { animation-name: hoja-subir; }
+  .hoja.saliendo { animation-name: hoja-bajar; }
+  @keyframes hoja-subir { from { transform: translateY(100%); } }
+  @keyframes hoja-bajar { to   { transform: translateY(100%); } }
+  .sellos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ============================================================
+   MOVIMIENTO REDUCIDO: nada se desliza ni gira; solo fundidos cortos
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .app { transition: none; }
+  .cielo:active { transform: none; }
+  .secciones-indicador, .segmentado-ficha, .ranking--app .barra, .instrumento { transition: none; }
+  .hoja[open], .hoja.saliendo, .modal[open], .modal.saliendo, .pop.entrando, .pop.saliendo,
+  .aviso-toast, .aviso-toast.saliendo, .bocadillo.entrando, .sello {
+    animation-name: solo-fundido; animation-duration: 120ms;
+  }
+  .hoja.saliendo, .modal.saliendo, .pop.saliendo, .aviso-toast.saliendo { animation-name: solo-desvanecer; }
+  @keyframes solo-fundido { from { opacity: 0; } }
+  @keyframes solo-desvanecer { to { opacity: 0; } }
+  .cargando { animation: none; }
+}

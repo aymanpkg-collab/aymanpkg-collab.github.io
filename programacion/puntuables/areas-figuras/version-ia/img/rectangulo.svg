@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rectángulo con sus medidas: base y altura (imagen generada con IA) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <!-- Punta de flecha que se reutiliza en las líneas de medida -->
+    <marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- La figura -->
+  <rect x="40" y="30" width="200" height="120" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+
+  <!-- Medida: base -->
+  <line x1="40" y1="170" x2="240" y2="170" stroke="#dc2626" stroke-width="2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="140" y="192" text-anchor="middle" fill="#dc2626">base</text>
+
+  <!-- Medida: altura -->
+  <line x1="260" y1="30" x2="260" y2="150" stroke="#dc2626" stroke-width="2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="268" y="95" fill="#dc2626">altura</text>
+</svg>

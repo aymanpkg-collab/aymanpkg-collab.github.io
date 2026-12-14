@@ -1,0 +1,139 @@
+/* =====================================================================
+   estilos.css
+   Estilos compartidos por areas.html y areas-botones.html
+   ===================================================================== */
+
+/* Al pulsar un enlace del índice, la página se desplaza suavemente */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilo general de la página */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  max-width: 900px; /* ancho máximo para que no se estire demasiado */
+  margin: 0 auto; /* centra la página */
+  padding: 16px;
+}
+
+h1 {
+  text-align: center;
+  color: #1d4ed8;
+}
+
+/* ---------- Índice (página 1) y barra de botones (página 2) ---------- */
+#indice,
+#botones {
+  display: flex; /* pone los elementos en fila */
+  flex-wrap: wrap; /* si no caben, pasan a la línea siguiente */
+  gap: 8px; /* separación entre ellos */
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+#indice a {
+  text-decoration: none;
+  color: #1d4ed8;
+  border: 1px solid #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+#indice a:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* ---------- Tarjeta de cada figura ---------- */
+.figura {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  scroll-margin-top: 10px; /* deja un pequeño margen al saltar con el ancla */
+}
+
+.figura h2 {
+  margin-top: 0;
+  color: #1d4ed8;
+}
+
+/* Texto con la fórmula */
+.formula {
+  font-style: italic;
+  color: #4b5563;
+}
+
+/* La imagen nunca será más ancha que su tarjeta */
+.figura img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+}
+
+/* ---------- Cajas de texto con su etiqueta ---------- */
+.campo {
+  margin-bottom: 10px;
+}
+
+.campo label {
+  display: block; /* la etiqueta va encima de la caja */
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.campo input {
+  padding: 6px 8px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  width: 180px;
+}
+
+/* ---------- Botones ---------- */
+button {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer; /* el ratón se convierte en una mano */
+}
+
+button:hover {
+  background-color: #1e40af;
+}
+
+/* Botón de borrar en rojo */
+button.borrar {
+  background-color: #b91c1c;
+}
+
+button.borrar:hover {
+  background-color: #991b1b;
+}
+
+/* ---------- Resultado ---------- */
+.resultado {
+  font-weight: bold;
+  color: #15803d; /* verde */
+  min-height: 1.2em; /* reserva hueco aunque esté vacío */
+}
+
+/* Cuando hay error, el texto se pone rojo */
+.resultado.error {
+  color: #b91c1c;
+}
+
+/* Enlace "Volver al índice" */
+.volver {
+  display: inline-block;
+  margin-top: 6px;
+  color: #6b7280;
+}

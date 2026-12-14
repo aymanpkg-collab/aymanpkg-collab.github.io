@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Capricornio">
+  <rect width="300" height="300" rx="28" fill="#e7f1e1"/>
+  <circle cx="150" cy="120" r="88" fill="#5c8d45"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 25 L24 75 L40 25 C46 12 56 20 56 40 L56 68 C56 92 88 92 88 72 C88 56 68 56 63 70 C58 84 50 92 38 94"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#5c8d45">Capricornio</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">22 dic – 19 ene · Tierra</text>
+</svg>

@@ -1,0 +1,30 @@
+/* SIDERAL: manuscrito indio. Azafrán, índigo y bermellón. */
+[data-sistema="sideral"] {
+  --fondo: #f6e6c6; --superficie: #fdf3dd; --texto: #1f1a3a; --tenue: #5c5470;
+  --laton: #2b2f7d; --laton-disco: #eeb24a; --laton-brillo: #f7d48a; --grabado: #2a1a05;
+  --patina: #b3321a; --sobre-patina: #fff7ec;
+  --fuente-grabado: "Tiro Devanagari Sanskrit", Georgia, serif;
+  --fuente-texto: "Mukta", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="sideral"] {
+    --fondo: #121027; --superficie: #1a1738; --texto: #f5ead0; --tenue: #b8b1c9;
+    --laton: #f0b94e; --laton-disco: #f0b94e; --laton-brillo: #f8d78d; --grabado: #2a1a05;
+    --patina: #ff9a73; --sobre-patina: #2a0f05;
+  }
+}
+/* La cenefa: una fila de rombos arriba de la lámina */
+.lamina--app[data-sistema="sideral"] {
+  background-image: repeating-linear-gradient(135deg, var(--patina) 0 2px, transparent 2px 9px), repeating-linear-gradient(45deg, var(--patina) 0 2px, transparent 2px 9px);
+  background-size: 100% 6px; background-repeat: no-repeat;
+}
+
+.carta-fila { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.carta-texto { display: grid; gap: 8px; flex: 1 1 16rem; min-width: 0; }
+.carta-texto p { margin: 0; }
+.carta-sitio { display: grid; gap: 8px; }
+.carta-rombos { width: min(236px, 100%); flex: none; }
+@media (max-height: 700px) and (min-width: 761px) { .carta-rombos { width: 205px; } }
+.carta-rombos rect, .carta-rombos path { fill: none; stroke: var(--laton); stroke-width: 1.6; }
+.carta-signo { fill: var(--patina); font: 700 13px var(--fuente-texto); text-anchor: middle; }
+.carta-planetas { fill: var(--texto); font: 500 11px var(--fuente-texto); text-anchor: middle; }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="12" fill="#fff8e1"/>
+  <!-- barras de nivel: dos llenas -->
+  <rect x="20" y="55" width="16" height="20" rx="2" fill="#fb8c00"/>
+  <rect x="42" y="40" width="16" height="35" rx="2" fill="#fb8c00"/>
+  <rect x="64" y="25" width="16" height="50" rx="2" fill="#e0e0e0"/>
+  <text x="50" y="92" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#e65100">MEDIO</text>
+</svg>

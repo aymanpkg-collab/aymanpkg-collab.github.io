@@ -1,0 +1,32 @@
+/* AZTECA: códice. Papel amate, contornos negros, rojo, ocre y turquesa. */
+[data-sistema="azteca"] {
+  --fondo: #e8d6b4; --superficie: #f2e4c8; --texto: #24160d; --tenue: #64503c;
+  --laton: #a32a1c; --laton-disco: #dda447; --laton-brillo: #ecc47f; --grabado: #2b1707;
+  --patina: #0d7a78; --sobre-patina: #f6fbf8;
+  --fuente-grabado: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --fuente-texto: "Rubik", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="azteca"] {
+    --fondo: #1a110b; --superficie: #241810; --texto: #f2e4c8; --tenue: #c2ae94;
+    --laton: #f09a7c; --laton-disco: #dda447; --laton-brillo: #ecc47f; --grabado: #2b1707;
+    --patina: #4fd0c6; --sobre-patina: #06241f;
+  }
+}
+/* En un códice, todo va con un contorno negro: el borde de la lámina es grueso */
+.lamina--app[data-sistema="azteca"] { border-width: 2px; border-color: var(--texto); outline-color: var(--laton); }
+
+.puntos-azteca { display: inline-grid; grid-template-columns: repeat(5, 11px); gap: 4px; flex: none; }
+.puntos-azteca span { width: 11px; height: 11px; border-radius: 50%; background: var(--patina); box-shadow: 0 0 0 1px var(--texto); }
+
+.rueda-azteca { width: min(280px, 100%); flex: none; }
+@media (max-height: 700px) and (min-width: 761px) {
+  .rueda-azteca { width: 250px; }
+  [data-sistema="azteca"] .carta-texto { gap: 4px; }
+}
+.aro-azteca { fill: none; stroke: var(--texto); stroke-width: 2; }
+.sector-azteca { fill: color-mix(in srgb, var(--laton-disco) 40%, transparent); stroke: var(--texto); stroke-width: 1; }
+.sector-azteca.activo { fill: var(--laton); }
+.texto-sector { fill: var(--texto); font: 500 9.5px var(--fuente-texto); }
+.texto-sector.activo { fill: var(--superficie); font-weight: 800; }
+.centro-azteca { fill: var(--laton); font: 800 38px var(--fuente-texto); }

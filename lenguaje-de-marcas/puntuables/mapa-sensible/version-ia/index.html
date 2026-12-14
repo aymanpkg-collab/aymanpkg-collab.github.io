@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas del Sistema Solar · Versión IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,400&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- Fondo animado: nebulosas, estrellas que titilan y estrellas fugaces -->
+    <div class="cielo" aria-hidden="true">
+      <span class="estrellas e1"></span>
+      <span class="estrellas e2"></span>
+      <span class="estrellas e3"></span>
+      <span class="fugaz f1"></span>
+      <span class="fugaz f2"></span>
+      <span class="fugaz f3"></span>
+    </div>
+
+    <header class="cabecera">
+      <p class="antetitulo">Mapa sensible · Versión IA</p>
+      <h1>Atlas del Sistema Solar</h1>
+      <p class="intro">
+        Pasa el ratón por la imagen para localizar cada astro y púlsalo para abrir su ficha.
+        También puedes usar los botones o moverte con el tabulador.
+      </p>
+    </header>
+
+    <main class="tablero">
+      <!-- Columna izquierda: mapa, accesos rápidos y valoración (se queda fija al bajar) -->
+      <section class="columna-mapa" aria-label="Mapa del sistema solar">
+        <div class="mapa-contenedor">
+          <img id="mapa" src="img/sistema-solar-ia.png" width="1200" height="600"
+            alt="Panorámica del Sol, los ocho planetas y el telescopio James Webb" usemap="#mapa-solar" />
+          <svg class="resaltado" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+            <g id="formas"></g>
+          </svg>
+          <div id="etiqueta" class="etiqueta" hidden></div>
+        </div>
+
+        <map name="mapa-solar">
+          <area shape="circle" coords="30,300,212" href="#ficha" alt="Sol"
+            onclick="mostrar('sol'); return false;" onmouseover="resaltar('sol')" onmouseout="apagar()" onfocus="resaltar('sol')" onblur="apagar()" />
+          <area shape="circle" coords="300,360,18" href="#ficha" alt="Mercurio"
+            onclick="mostrar('mercurio'); return false;" onmouseover="resaltar('mercurio')" onmouseout="apagar()" onfocus="resaltar('mercurio')" onblur="apagar()" />
+          <area shape="circle" coords="372,255,26" href="#ficha" alt="Venus"
+            onclick="mostrar('venus'); return false;" onmouseover="resaltar('venus')" onmouseout="apagar()" onfocus="resaltar('venus')" onblur="apagar()" />
+          <area shape="circle" coords="458,345,31" href="#ficha" alt="Tierra"
+            onclick="mostrar('tierra'); return false;" onmouseover="resaltar('tierra')" onmouseout="apagar()" onfocus="resaltar('tierra')" onblur="apagar()" />
+          <area shape="circle" coords="540,250,23" href="#ficha" alt="Marte"
+            onclick="mostrar('marte'); return false;" onmouseover="resaltar('marte')" onmouseout="apagar()" onfocus="resaltar('marte')" onblur="apagar()" />
+          <area shape="circle" coords="665,335,64" href="#ficha" alt="Júpiter"
+            onclick="mostrar('jupiter'); return false;" onmouseover="resaltar('jupiter')" onmouseout="apagar()" onfocus="resaltar('jupiter')" onblur="apagar()" />
+          <area shape="poly" coords="739,274,751,260,833,207,936,222,951,236,939,250,857,303,754,288" href="#ficha" alt="Saturno"
+            onclick="mostrar('saturno'); return false;" onmouseover="resaltar('saturno')" onmouseout="apagar()" onfocus="resaltar('saturno')" onblur="apagar()" />
+          <area shape="circle" coords="990,365,38" href="#ficha" alt="Urano"
+            onclick="mostrar('urano'); return false;" onmouseover="resaltar('urano')" onmouseout="apagar()" onfocus="resaltar('urano')" onblur="apagar()" />
+          <area shape="circle" coords="1105,265,33" href="#ficha" alt="Neptuno"
+            onclick="mostrar('neptuno'); return false;" onmouseover="resaltar('neptuno')" onmouseout="apagar()" onfocus="resaltar('neptuno')" onblur="apagar()" />
+          <area shape="rect" coords="984,42,1116,160" href="#ficha" alt="Telescopio James Webb"
+            onclick="mostrar('webb'); return false;" onmouseover="resaltar('webb')" onmouseout="apagar()" onfocus="resaltar('webb')" onblur="apagar()" />
+        </map>
+
+        <nav id="accesos" class="accesos" aria-label="Elegir astro"></nav>
+
+        <form class="tarjeta valoracion" onsubmit="valorar(); return false;">
+          <h2 class="tarjeta-titulo">Tu valoración</h2>
+          <div class="campos">
+            <label>
+              Zona seleccionada
+              <input type="text" id="zona" readonly placeholder="Elige un astro" />
+            </label>
+            <label>
+              ¿Qué te parece?
+              <input type="text" id="valoracion" placeholder="Escribe tu opinión" />
+            </label>
+            <button type="button" class="boton" onclick="valorar()">Mostrar valoración</button>
+          </div>
+          <div id="resultado-valoracion" class="resultado" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Columna derecha: índice (reutilizable) y ficha del astro -->
+      <section class="columna-ficha" aria-label="Información del astro">
+        <nav id="indice" class="tarjeta indice" aria-label="Secciones de la ficha" hidden>
+          <span class="indice-titulo">Índice</span>
+          <a href="#descripcion">Descripción</a>
+          <a href="#datos">Datos principales</a>
+          <a href="#curiosidades">Curiosidades</a>
+        </nav>
+
+        <article id="ficha" class="tarjeta ficha">
+          <div id="informacion">
+            <div class="bienvenida">
+              <div class="orbita" aria-hidden="true"><span></span></div>
+              <h2>Elige un astro</h2>
+              <p>Pulsa cualquier astro de la imagen para ver su descripción, sus datos principales y algunas curiosidades.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="pie">
+      Versión generada con inteligencia artificial: código, textos e ilustraciones. Mapa sensible · Lenguaje de Marcas · 1.º DAW
+    </footer>
+  </body>
+</html>

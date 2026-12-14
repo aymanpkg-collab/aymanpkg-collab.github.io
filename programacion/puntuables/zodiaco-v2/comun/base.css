@@ -1,0 +1,251 @@
+/* ============================================================
+   BASE COMÚN DE ZODIACO V2: "el astrolabio de los ocho cielos"
+   Un instrumento común (el astrolabio) y una lámina por sistema.
+
+   Cada sistema cambia SOLO las variables de :root en su estilo.css
+   (latón, pátina, tinta, fuentes) y así tiene personalidad propia
+   sin romper la armonía del conjunto.
+   ============================================================ */
+
+/* Diseño: el instrumento a un lado y la lámina grabada al otro; en móvil, uno debajo del otro. */
+:root {
+  /* Taller de día: papel con pátina, tinta verdinegra, latón y cardenillo */
+  --fondo: #e2e8e4;
+  --superficie: #eef2ef;
+  --texto: #16221e;
+  --tenue: #4b5b55;
+  --linea: #16221e;
+  --laton: #7f5c1b;          /* latón oscuro: texto y bordes sobre fondo claro */
+  --laton-disco: #c9a35a;    /* el metal del instrumento */
+  --laton-brillo: #ead39a;
+  --grabado: #2a1c07;        /* tinta de lo grabado sobre el latón */
+  --patina: #236e62;         /* cardenillo: el color de acento */
+  --sobre-patina: #f4f1e8;
+
+  --tipo-tradicion: #7f5c1b;
+  --tipo-ciencia: #236e62;
+  --tipo-moderno: #9a3f2b;
+
+  --fuente-grabado: "Cinzel", "Trajan Pro", Georgia, serif;
+  --fuente-texto: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --fuente-datos: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Movimiento (Emil Kowalski): curvas fuertes y duraciones cortas */
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-giro: cubic-bezier(0.77, 0, 0.175, 1);
+  --duracion-giro: 650ms;
+
+  --ancho-max: 1160px;
+  accent-color: var(--patina);
+  caret-color: var(--patina);
+  scrollbar-color: var(--laton) var(--fondo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Observatorio de noche */
+    --fondo: #0c1614;
+    --superficie: #13211e;
+    --texto: #ebe5d4;
+    --tenue: #a2b2ac;
+    --linea: #ebe5d4;
+    --laton: #d9b264;
+    --laton-disco: #b38a3d;
+    --laton-brillo: #dcbc73;
+    --grabado: #1c1305;
+    --patina: #6cc2b1;
+    --sobre-patina: #0c1614;
+
+    --tipo-tradicion: #d9b264;
+    --tipo-ciencia: #6cc2b1;
+    --tipo-moderno: #f0937a;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Reset, accesibilidad y superficies del navegador ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }      /* que "hidden" gane siempre a display: grid/flex */
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1.0625rem/1.6 var(--fuente-texto);
+}
+::selection { background: var(--patina); color: var(--sobre-patina); }
+:focus-visible { outline: 2px solid var(--patina); outline-offset: 3px; }
+a { color: var(--patina); text-underline-offset: 0.2em; }
+img, svg { max-width: 100%; }
+
+.contenedor {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 40px;
+}
+.contenedor > * { min-width: 0; }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Iconos SVG ---------- */
+.icono { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icono .relleno { fill: currentColor; stroke: none; }
+
+/* ---------- Botones y campos ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 700 0.95rem/1 var(--fuente-grabado); letter-spacing: 0.08em;
+  padding: 13px 22px; border: 1px solid var(--laton); border-radius: 2px;
+  background: var(--laton-disco); color: var(--grabado); text-decoration: none; cursor: pointer;
+  box-shadow: inset 0 1px 0 var(--laton-brillo), 0 1px 2px rgb(0 0 0 / 0.18);
+  transition: transform 160ms var(--curva-salida), background-color 200ms ease;
+}
+.boton:active { transform: scale(0.97); }
+.boton--secundario { background: transparent; color: var(--texto); box-shadow: none; }
+.boton[aria-disabled="true"] { background: transparent; color: var(--tenue); border-style: dashed; box-shadow: none; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .boton:not([aria-disabled="true"]):hover { background: var(--laton-brillo); }
+}
+
+.campo { display: grid; gap: 6px; }
+.campo label {
+  font: 700 0.78rem var(--fuente-texto); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tenue);
+}
+.campo input, .campo select {
+  font: 500 1.05rem var(--fuente-datos); padding: 10px 12px; border-radius: 2px;
+  border: 1px solid var(--laton); background: var(--superficie); color: var(--texto);
+}
+.formulario-fecha { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+
+/* ---------- EL ASTROLABIO ---------- */
+.rueda { position: relative; width: min(480px, 100%); aspect-ratio: 1; justify-self: center; }
+.rueda-disco { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* Madre: el disco de latón con sus escalas grabadas */
+.rueda-borde {
+  fill: var(--laton-disco); stroke: var(--laton); stroke-width: 2;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.28));
+}
+.rueda-trazo { fill: none; stroke: var(--grabado); stroke-width: 0.9; }
+.rueda-trazo.fino { stroke-width: 0.6; }
+.rueda-grabado {
+  fill: var(--grabado); font: 700 8.5px var(--fuente-grabado); letter-spacing: 0.06em;
+  text-anchor: middle; dominant-baseline: central;
+}
+
+/* Alidada: la regla que apunta a la fecha */
+.rueda-alidada {
+  transform: rotate(var(--giro-alidada, 0deg)); transform-box: view-box; transform-origin: 200px 200px;
+  transition: transform var(--duracion-giro) var(--curva-giro);
+}
+.rueda-alidada .regla { stroke: var(--patina); stroke-width: 2.5; stroke-linecap: round; }
+.rueda-alidada .pinula { fill: var(--patina); }
+
+/* Red: la pieza calada con los medallones */
+.rueda-red {
+  transform: rotate(var(--giro, 0deg)); transform-box: view-box; transform-origin: 200px 200px;
+  transition: transform var(--duracion-giro) var(--curva-giro);
+}
+.rueda-aro { fill: none; stroke: var(--grabado); stroke-width: 2.2; }
+.rueda-radio { stroke: var(--grabado); stroke-width: 2.2; }
+.rueda-contenido {
+  transform: rotate(calc(-1 * var(--giro, 0deg))); transform-box: fill-box; transform-origin: center;
+  transition: transform var(--duracion-giro) var(--curva-giro);
+}
+.rueda-zona { fill: transparent; }
+.rueda-medallon { fill: var(--superficie); stroke: var(--grabado); stroke-width: 2; transition: fill 200ms ease; }
+.rueda-sector .icono { color: var(--texto); stroke-width: 1.7; transition: color 200ms ease; }
+.rueda-sector { cursor: pointer; }
+.rueda-sector.activo .rueda-medallon { fill: var(--patina); }
+.rueda-sector.activo .icono { color: var(--sobre-patina); }
+.rueda-sector:focus { outline: none; }
+.rueda-sector:focus-visible .rueda-medallon { stroke: var(--patina); stroke-width: 4; }
+@media (hover: hover) and (pointer: fine) {
+  .rueda-sector:not(.activo):hover .rueda-medallon { fill: var(--laton-brillo); }
+}
+.rueda-indice { fill: var(--patina); stroke: var(--grabado); stroke-width: 1; }
+
+/* Cubo central: muestra lo elegido */
+.rueda-centro {
+  position: absolute; inset: 32%; z-index: 1; border-radius: 50%;
+  background: var(--laton-disco);            /* tapa la alidada en el centro */
+  display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px;
+  pointer-events: none;
+}
+.rueda-centro .icono { width: clamp(1.8rem, 7vw, 2.6rem); height: clamp(1.8rem, 7vw, 2.6rem); color: var(--grabado); stroke-width: 1.5; }
+.rueda-centro .nombre { font: 700 clamp(0.8rem, 2.8vw, 1rem)/1.1 var(--fuente-grabado); letter-spacing: 0.08em; color: var(--grabado); }
+
+/* ---------- LA LÁMINA (el contenido de cada sistema) ---------- */
+.lamina {
+  display: grid; gap: 18px; align-content: start; min-width: 0;
+  padding: 28px clamp(18px, 4vw, 34px);
+  background: var(--superficie);
+  border: 1px solid var(--laton);
+  outline: 1px solid var(--laton); outline-offset: -7px;      /* doble filete grabado */
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+.lamina.cambiando { opacity: 0; filter: blur(2px); }
+.lamina-cabeza { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lamina-icono {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  border: 1px solid var(--laton); color: var(--patina); flex: none;
+}
+.lamina-icono .icono { width: 34px; height: 34px; }
+.lamina-titulo {
+  margin: 0; font: 700 clamp(1.9rem, 4.6vw, 3rem)/1.05 var(--fuente-grabado);
+  letter-spacing: 0.04em; color: var(--laton); text-wrap: balance;
+}
+.lamina-resumen { margin: 0; font-size: 1.15rem; max-width: 60ch; text-wrap: pretty; }
+
+/* Lista de datos con filetes, como una escala grabada */
+.datos { margin: 0; display: grid; }
+.datos > div { display: grid; grid-template-columns: minmax(7.5rem, 30%) minmax(0, 1fr); gap: 14px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--laton) 45%, transparent); }
+.datos dt { font: 700 0.76rem var(--fuente-texto); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tenue); padding-top: 3px; }
+.datos dd { margin: 0; text-wrap: pretty; }
+
+/* Tipo de sistema: tradición / ciencia / invento moderno */
+.sello-tipo {
+  display: inline-block; padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px;
+  font: 700 0.72rem var(--fuente-texto); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.sello-tipo--tradicion { color: var(--tipo-tradicion); }
+.sello-tipo--ciencia { color: var(--tipo-ciencia); }
+.sello-tipo--moderno { color: var(--tipo-moderno); }
+
+/* Pestañas (Hoy / Semana / Mes) */
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pestanas button {
+  font: 700 0.85rem var(--fuente-grabado); letter-spacing: 0.08em;
+  padding: 9px 16px; border: 1px solid var(--laton); border-radius: 999px;
+  background: transparent; color: var(--texto); cursor: pointer;
+  transition: transform 160ms var(--curva-salida), background-color 200ms ease;
+}
+.pestanas button:active { transform: scale(0.97); }
+.pestanas button[aria-selected="true"] { background: var(--patina); border-color: var(--patina); color: var(--sobre-patina); }
+
+/* Ranking */
+.ranking { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: puesto; }
+.ranking li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 12px; align-items: center; counter-increment: puesto; }
+.ranking li::before { content: counter(puesto); font: 700 1.1rem var(--fuente-grabado); color: var(--laton); }
+.ranking .barra { height: 6px; border-radius: 3px; background: var(--patina); }
+.ranking .nota { font: 500 0.9rem var(--fuente-datos); font-variant-numeric: tabular-nums; }
+
+/* Avisos y pie */
+.aviso { margin: 0; padding: 12px 16px; border: 1px dashed var(--laton); max-width: 70ch; }
+.pie { border-top: 1px solid var(--laton); padding-top: 16px; color: var(--tenue); font-size: 0.92rem; display: grid; gap: 4px; }
+.pie p { margin: 0; max-width: 75ch; }
+
+/* Movimiento reducido: sin giros, solo cambios suaves de opacidad */
+@media (prefers-reduced-motion: reduce) {
+  .rueda-red, .rueda-contenido, .rueda-alidada { transition: none; }
+  .lamina { transition: opacity 120ms ease; }
+  .lamina.cambiando { filter: none; }
+  .boton:active, .pestanas button:active { transform: none; }
+}

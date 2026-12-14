@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duelo: el engaste · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-acertijo" data-archivo="duelo-3.html" data-total-finales="12" data-requiere="escama espada pluma" data-rechazo="rechazo.html">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/trono.png" alt="El Cristal del Alba, apagado y agrietado, flotando sobre el trono" width="1200" height="600" />
+        <figcaption class="etiqueta">Duelo · III</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>El engaste</h1>
+        <p>Gritas <span data-dicha="duelo-2.html">la palabra</span> con todas tus fuerzas, y la niebla se aparta de ti como si le quemaras. Morvath queda al descubierto, encorvado, con el bastón lleno de grietas. Los dos corréis a la vez hacia el cristal que flota sobre el trono, pero tú eres más rápido: lo atrapas al vuelo y notas sus tres huecos vacíos bajo los dedos.</p>
+        <p>«¡Nunca sabrás en qué orden van!», chilla el hechicero mientras reúne fuerzas para un último hechizo. «¡Un error y las esquirlas te destrozarán las manos!». En el borde del engaste, casi borradas, hay unas letras diminutas:</p>
+        <blockquote class="enigma">«Como nace el día: primero arde la cumbre, luego brilla el espejo, al final despierta el viento.»</blockquote>
+        <div class="engaste" data-orden="escama espada pluma" data-destino="final-alba.html" hidden>
+        <p class="engaste-estado">Elige el primer fragmento.</p>
+        <div class="engaste-huecos" aria-hidden="true"><span class="engaste-hueco"></span><span class="engaste-hueco"></span><span class="engaste-hueco"></span></div>
+        <div class="piezas">
+        <button type="button" class="pieza" data-pieza="escama">Escama de Vyrnax</button>
+        <button type="button" class="pieza" data-pieza="espada">Hoja de la Dama</button>
+        <button type="button" class="pieza" data-pieza="pluma">Pluma de Aldor</button>
+        </div>
+        <button type="button" class="engaste-reiniciar">Quitar las esquirlas y empezar de nuevo</button>
+        </div>
+        <p class="ayuda">Si no te atreves a engarzarlas, siempre puedes alzar el cristal tal como está:</p>
+        <nav class="decisiones">
+        <a class="decision" href="final-victoria.html">
+        <span class="runa">1</span>
+        <span class="texto"><strong>Alzar el cristal sin engarzar las esquirlas</strong><small>Quizá su luz a medias baste para vencerle</small></span>
+        <span class="flecha" aria-hidden="true">→</span>
+        </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

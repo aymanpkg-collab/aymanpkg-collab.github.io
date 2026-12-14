@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Áreas de figuras planas (versión IA)</title>
+    <!-- Estilos y funciones compartidas (rutas relativas) -->
+    <link rel="stylesheet" href="css/estilos.css" />
+    <script src="js/calculos.js"></script>
+  </head>
+  <body>
+    <h1>Áreas de figuras planas</h1>
+
+    <!-- ÍNDICE: cada enlace salta a la sección con ese id (ancla) -->
+    <nav id="indice">
+      <a href="#rectangulo">Rectángulo</a>
+      <a href="#triangulo">Triángulo</a>
+      <a href="#rombo">Rombo</a>
+      <a href="#cuadrado">Cuadrado</a>
+      <a href="#paralelogramo">Paralelogramo</a>
+      <a href="#trapecio">Trapecio</a>
+      <a href="#romboide">Romboide</a>
+      <a href="#poligono_regular">Polígono regular</a>
+      <a href="#circulo">Círculo</a>
+    </nav>
+
+    <!-- ============ RECTÁNGULO ============ -->
+    <section id="rectangulo" class="figura">
+      <h2>Rectángulo</h2>
+      <p class="formula">Área = base × altura</p>
+      <img src="img/rectangulo.svg" alt="Rectángulo con su base y su altura" />
+      <div class="campo">
+        <label for="base_rectangulo">Base</label>
+        <input type="number" id="base_rectangulo" min="0" step="any" placeholder="Ej: 5" />
+      </div>
+      <div class="campo">
+        <label for="altura_rectangulo">Altura</label>
+        <input type="number" id="altura_rectangulo" min="0" step="any" placeholder="Ej: 3" />
+      </div>
+      <button type="button" onclick="calcular_rectangulo()">Calcular</button>
+      <p id="resultado_rectangulo" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ TRIÁNGULO ============ -->
+    <section id="triangulo" class="figura">
+      <h2>Triángulo</h2>
+      <p class="formula">Área = (base × altura) / 2</p>
+      <img src="img/triangulo.svg" alt="Triángulo con su base y su altura" />
+      <div class="campo">
+        <label for="base_triangulo">Base</label>
+        <input type="number" id="base_triangulo" min="0" step="any" placeholder="Ej: 6" />
+      </div>
+      <div class="campo">
+        <label for="altura_triangulo">Altura</label>
+        <input type="number" id="altura_triangulo" min="0" step="any" placeholder="Ej: 4" />
+      </div>
+      <button type="button" onclick="calcular_triangulo()">Calcular</button>
+      <p id="resultado_triangulo" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ ROMBO ============ -->
+    <section id="rombo" class="figura">
+      <h2>Rombo</h2>
+      <p class="formula">Área = (diagonal mayor × diagonal menor) / 2</p>
+      <img src="img/rombo.svg" alt="Rombo con su diagonal mayor y su diagonal menor" />
+      <div class="campo">
+        <label for="diagonal_mayor_rombo">Diagonal mayor</label>
+        <input type="number" id="diagonal_mayor_rombo" min="0" step="any" placeholder="Ej: 8" />
+      </div>
+      <div class="campo">
+        <label for="diagonal_menor_rombo">Diagonal menor</label>
+        <input type="number" id="diagonal_menor_rombo" min="0" step="any" placeholder="Ej: 5" />
+      </div>
+      <button type="button" onclick="calcular_rombo()">Calcular</button>
+      <p id="resultado_rombo" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ CUADRADO ============ -->
+    <section id="cuadrado" class="figura">
+      <h2>Cuadrado</h2>
+      <p class="formula">Área = lado × lado</p>
+      <img src="img/cuadrado.svg" alt="Cuadrado con la medida de su lado" />
+      <div class="campo">
+        <label for="lado_cuadrado">Lado</label>
+        <input type="number" id="lado_cuadrado" min="0" step="any" placeholder="Ej: 4" />
+      </div>
+      <button type="button" onclick="calcular_cuadrado()">Calcular</button>
+      <p id="resultado_cuadrado" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ PARALELOGRAMO ============ -->
+    <section id="paralelogramo" class="figura">
+      <h2>Paralelogramo</h2>
+      <p class="formula">Área = base × altura</p>
+      <img src="img/paralelogramo.svg" alt="Paralelogramo con su base y su altura" />
+      <div class="campo">
+        <label for="base_paralelogramo">Base</label>
+        <input type="number" id="base_paralelogramo" min="0" step="any" placeholder="Ej: 7" />
+      </div>
+      <div class="campo">
+        <label for="altura_paralelogramo">Altura</label>
+        <input type="number" id="altura_paralelogramo" min="0" step="any" placeholder="Ej: 3" />
+      </div>
+      <button type="button" onclick="calcular_paralelogramo()">Calcular</button>
+      <p id="resultado_paralelogramo" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ TRAPECIO ============ -->
+    <section id="trapecio" class="figura">
+      <h2>Trapecio</h2>
+      <p class="formula">Área = ((base mayor + base menor) × altura) / 2</p>
+      <img src="img/trapecio.svg" alt="Trapecio con su base mayor, su base menor y su altura" />
+      <div class="campo">
+        <label for="base_mayor_trapecio">Base mayor</label>
+        <input type="number" id="base_mayor_trapecio" min="0" step="any" placeholder="Ej: 10" />
+      </div>
+      <div class="campo">
+        <label for="base_menor_trapecio">Base menor</label>
+        <input type="number" id="base_menor_trapecio" min="0" step="any" placeholder="Ej: 6" />
+      </div>
+      <div class="campo">
+        <label for="altura_trapecio">Altura</label>
+        <input type="number" id="altura_trapecio" min="0" step="any" placeholder="Ej: 4" />
+      </div>
+      <button type="button" onclick="calcular_trapecio()">Calcular</button>
+      <p id="resultado_trapecio" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ ROMBOIDE ============ -->
+    <section id="romboide" class="figura">
+      <h2>Romboide</h2>
+      <p class="formula">Área = base × altura</p>
+      <img src="img/romboide.svg" alt="Romboide con su base y su altura" />
+      <div class="campo">
+        <label for="base_romboide">Base</label>
+        <input type="number" id="base_romboide" min="0" step="any" placeholder="Ej: 6" />
+      </div>
+      <div class="campo">
+        <label for="altura_romboide">Altura</label>
+        <input type="number" id="altura_romboide" min="0" step="any" placeholder="Ej: 4" />
+      </div>
+      <button type="button" onclick="calcular_romboide()">Calcular</button>
+      <p id="resultado_romboide" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ POLÍGONO REGULAR ============ -->
+    <section id="poligono_regular" class="figura">
+      <h2>Polígono regular</h2>
+      <p class="formula">Área = (perímetro × apotema) / 2</p>
+      <img src="img/poligono-regular.svg" alt="Hexágono regular con su apotema" />
+      <div class="campo">
+        <label for="perimetro_poligono_regular">Perímetro</label>
+        <input type="number" id="perimetro_poligono_regular" min="0" step="any" placeholder="Ej: 30" />
+      </div>
+      <div class="campo">
+        <label for="apotema_poligono_regular">Apotema</label>
+        <input type="number" id="apotema_poligono_regular" min="0" step="any" placeholder="Ej: 4.33" />
+      </div>
+      <button type="button" onclick="calcular_poligono_regular()">Calcular</button>
+      <p id="resultado_poligono_regular" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+
+    <!-- ============ CÍRCULO ============ -->
+    <section id="circulo" class="figura">
+      <h2>Círculo</h2>
+      <p class="formula">Área = π × radio × radio</p>
+      <img src="img/circulo.svg" alt="Círculo con su radio" />
+      <div class="campo">
+        <label for="radio_circulo">Radio</label>
+        <input type="number" id="radio_circulo" min="0" step="any" placeholder="Ej: 2" />
+      </div>
+      <button type="button" onclick="calcular_circulo()">Calcular</button>
+      <p id="resultado_circulo" class="resultado"></p>
+      <a href="#indice" class="volver">↑ Volver al índice</a>
+    </section>
+  </body>
+</html>

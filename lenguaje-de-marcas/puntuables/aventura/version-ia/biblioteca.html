@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La biblioteca prohibida · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="biblioteca.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/biblioteca.png" alt="Una biblioteca enorme a la luz de una vela, con un diario abierto sobre un atril" width="1200" height="600" />
+        <figcaption class="etiqueta">Capítulo IV</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>La biblioteca prohibida</h1>
+        <p>«Una nube… ¡correcto!», gruñe el troll, tan sorprendido que se le cae el tronco de la boca. Cumple su palabra y se aparta. La entrada lateral te lleva a una biblioteca inmensa, con estanterías tan altas que se pierden en la oscuridad y escaleras con ruedas que se mueven solas.</p>
+        <p>Sobre un atril, a la luz de una vela, encuentras el diario de Morvath. En la última página ha escrito con letra nerviosa: <em>«El cristal se rompió y sus tres esquirlas se me escaparon. No importa: sin ellas nadie abrirá la puerta de mi trono. Y si algún necio lo consigue, mis dobles lo confundirán; nadie se fija en que la luz los atraviesa»</em>.</p>
+        <p>Debajo hay un dibujo de la torre: el salón está arriba del todo, y en el sótano aparece una mazmorra marcada con una sola palabra: <strong>guardianes</strong>. Por una trampilla del suelo te llegan voces que piden ayuda.</p>
+        <h2 class="pregunta">¿Hacia dónde vas?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1 o 2.</p>
+        <nav class="decisiones">
+          <a class="decision" href="salon.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Subir directamente al salón</strong><small>El cristal es lo primero</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="mazmorra.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Bajar por la trampilla</strong><small>Alguien necesita ayuda</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

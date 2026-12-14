@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zodiaco · El astrolabio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- El navegador solo descarga las fuentes que llega a usar -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Courier+Prime:wght@400;700&family=Tiro+Devanagari+Sanskrit&family=Mukta:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans:wght@400;500;700&family=Marcellus&family=Source+Sans+3:wght@400;500;700&family=Rubik:wght@400;500;800&family=Uncial+Antiqua&family=Alegreya:wght@400;500;700&family=Marcellus+SC&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
+  <link rel="stylesheet" href="comun/base.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Cada sistema cambia las variables de color y fuente de su lámina -->
+  <link rel="stylesheet" href="sistemas/astronomico.css">
+  <link rel="stylesheet" href="sistemas/sideral.css">
+  <link rel="stylesheet" href="sistemas/chino.css">
+  <link rel="stylesheet" href="sistemas/maya.css">
+  <link rel="stylesheet" href="sistemas/azteca.css">
+  <link rel="stylesheet" href="sistemas/celta.css">
+  <link rel="stylesheet" href="sistemas/egipcio.css">
+</head>
+<body>
+  <!-- ZODIACO V2: una sola página. Lo que hay detrás de # en la dirección dice qué se ve:
+         index.html            -> la portada (eliges un cielo)
+         index.html#maya/signo -> la lámina maya, sección "Tu signo" -->
+  <div class="app" data-vista="portada">
+
+    <!-- 1. BARRA SUPERIOR: siempre visible -->
+    <header class="barra-app">
+      <a class="marca" href="#inicio" aria-label="Volver a la portada"><span class="marca-flecha" id="marca-flecha"></span>Zodiaco</a>
+      <button class="chip-fecha" id="chip-fecha" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-fecha">
+        <span class="chip-etiqueta">Nacimiento</span>
+        <span id="chip-texto"></span>
+      </button>
+      <div class="barra-acciones">
+        <button class="boton boton--secundario boton--chico" id="abrir-pasaporte" type="button">Pasaporte</button>
+        <button class="boton-redondo" id="abrir-ayuda" type="button" aria-label="Ayuda y créditos">?</button>
+      </div>
+
+      <!-- Ventana emergente anclada al botón de la fecha -->
+      <div class="pop" id="pop-fecha" role="dialog" aria-label="Cambiar la fecha de nacimiento" hidden>
+        <form id="formulario-pop" class="pop-formulario" novalidate>
+          <div id="hueco-fecha-pop"></div>
+          <p class="error-fecha" id="error-pop" aria-live="polite"></p>
+          <button class="boton" type="submit">Mover la alidada</button>
+        </form>
+      </div>
+    </header>
+
+    <!-- 2. EL INSTRUMENTO: el astrolabio, en el mismo sitio en las dos vistas -->
+    <section class="instrumento" aria-label="Astrolabio">
+      <div class="rueda" id="rueda">
+        <div class="rueda-centro" aria-hidden="true">
+          <span id="centro-icono"></span>
+          <span class="nombre" id="centro-nombre"></span>
+        </div>
+      </div>
+      <p class="lectura" id="lectura" aria-live="polite"></p>
+    </section>
+
+    <!-- 3a. VISTA PORTADA: tu fecha y los ocho cielos para elegir -->
+    <section class="vista portada" id="portada" aria-labelledby="titulo-portada">
+      <header class="portada-cabeza">
+        <h1 id="titulo-portada">Zodiaco</h1>
+        <p class="lema">Un astrolabio y ocho cielos. Pon tu fecha y elige en qué cielo quieres leerla.</p>
+      </header>
+
+      <form class="portada-fecha" id="formulario-portada" novalidate>
+        <div id="hueco-fecha-portada"></div>
+        <button class="boton" type="submit">Mover la alidada</button>
+        <p class="error-fecha" id="error-portada" aria-live="polite"></p>
+      </form>
+
+      <div class="portada-cielos">
+        <h2 class="portada-subtitulo">Elige un cielo</h2>
+        <ul class="cielos" id="cielos"></ul>
+      </div>
+
+      <p class="portada-pie">Entretenimiento: la astrología no tiene base científica. Los datos de astronomía y de calendarios sí son reales.</p>
+    </section>
+
+    <!-- 3b. VISTA LÁMINA: cabecera + 7 pestañas + una sección -->
+    <main class="vista lamina lamina--app" id="lamina" hidden>
+      <button class="asa" id="asa" type="button" aria-expanded="false" aria-label="Agrandar la lámina">
+        <span aria-hidden="true"></span>
+      </button>
+
+      <header class="lamina-cabeza" id="cabeza"></header>
+
+      <nav class="secciones" aria-label="Secciones">
+        <div class="secciones-pista" role="tablist" id="pestanas"></div>
+      </nav>
+
+      <div class="escena">
+        <section class="seccion" id="seccion" role="tabpanel" tabindex="0"></section>
+      </div>
+
+      <footer class="lamina-pie">
+        <span>Entretenimiento: la astrología no es una ciencia.</span>
+        <span>Pronósticos: <a href="https://freehoroscopeapi.com" target="_blank" rel="noopener">Powered by FreeHoroscopeAPI</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 4. HOJA LATERAL (derecha en escritorio, desde abajo en el móvil) -->
+  <dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+    <div class="hoja-dentro">
+      <header class="hoja-cabeza">
+        <h2 id="hoja-titulo"></h2>
+        <button class="boton-redondo" type="button" data-cerrar aria-label="Cerrar"></button>
+      </header>
+      <div id="hoja-cuerpo"></div>
+    </div>
+  </dialog>
+
+  <!-- 5. VENTANA MODAL: pasaporte y ayuda -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <header class="hoja-cabeza">
+      <h2 id="modal-titulo"></h2>
+      <button class="boton-redondo" type="button" data-cerrar aria-label="Cerrar"></button>
+    </header>
+    <div id="modal-cuerpo"></div>
+  </dialog>
+
+  <!-- 6. BOCADILLO DEL GLOSARIO y 7. AVISOS -->
+  <div class="bocadillo" id="bocadillo" role="tooltip" hidden></div>
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <!-- Orden: primero lo común, luego cada sistema y al final la app que lo une todo -->
+  <script src="comun/sistemas.js"></script>
+  <script src="comun/iconos.js"></script>
+  <script src="comun/fecha.js"></script>
+  <script src="comun/rueda.js"></script>
+  <script src="comun/emergentes.js"></script>
+  <script src="comun/piezas.js"></script>
+  <script src="comun/campo-fecha.js"></script>
+  <script src="comun/traducciones-locales.js"></script>
+  <script src="comun/internet.js"></script>
+  <script src="comun/cielo.js"></script>
+  <script src="comun/lamina-kit.js"></script>
+  <script src="sistemas/occidental-datos.js"></script>
+  <script src="sistemas/occidental-pronostico.js"></script>
+  <script src="sistemas/occidental.js"></script>
+  <script src="sistemas/astronomico.js"></script>
+  <script src="sistemas/sideral.js"></script>
+  <script src="sistemas/chino-anio-nuevo.js"></script>
+  <script src="sistemas/chino.js"></script>
+  <script src="sistemas/maya.js"></script>
+  <script src="sistemas/azteca.js"></script>
+  <script src="sistemas/celta.js"></script>
+  <script src="sistemas/egipcio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

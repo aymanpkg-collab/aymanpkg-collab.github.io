@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" width="260" height="110">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6fc4"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+    <radialGradient id="s"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+    <clipPath id="r"><rect width="260" height="110" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="260" height="110" fill="url(#c)"/>
+    <path d="M130 72V0M130 72L60 0M130 72L200 0M130 72L0 30M130 72L260 30" stroke="#fff3b8" stroke-width="3" stroke-opacity=".6"/>
+    <circle cx="130" cy="72" r="62" fill="url(#s)"/><circle cx="130" cy="72" r="20" fill="#fffbe6"/>
+    <path d="M-5 90L40 50L80 86L108 64L140 92Z" fill="#8fa0cf"/><path d="M120 92L165 60L195 82L225 48L270 92Z" fill="#6f80b8"/>
+    <path d="M40 50L53 62L42 60L31 59ZM225 48L238 60L226 58L213 60Z" fill="#fff"/>
+    <path d="M0 86Q70 72 130 86T260 82V110H0Z" fill="#79b35c"/><path d="M0 98Q90 84 260 100V110H0Z" fill="#4f8f4c"/>
+    <path d="M20 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM240 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff3b8"/>
+    <text x="130" y="36" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-weight="700" font-size="26" fill="#fff6cc" stroke="#3a1d78" stroke-width="4" paint-order="stroke">¡Enhorabuena!</text>
+  </g>
+  <rect x="1.5" y="1.5" width="257" height="107" rx="11" fill="none" stroke="#ffd36b" stroke-width="3"/>
+</svg>

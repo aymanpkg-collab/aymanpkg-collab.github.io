@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Areas figuras planas - botones</title>
+    <script>
+      function calcularT() {
+        let base = document.getElementById("baseT").value;
+        let altura = document.getElementById("alturaT").value;
+        let area = (base * altura) / 2;
+        document.getElementById("resultadoT").innerHTML = area;
+      }
+      function calculartrapecio() {
+        let basemenor = Number(document.getElementById("basetrame").value);
+        let basemayor = Number(document.getElementById("basetrama").value);
+        let altura = Number(document.getElementById("alturaTra").value);
+        let calcular = ((basemayor + basemenor) * altura) / 2;
+        document.getElementById("resultadoTra").innerHTML = calcular;
+      }
+      function calcularromboide() {
+        let base = Number(document.getElementById("baseromb").value);
+        let altura = Number(document.getElementById("alturaromb").value);
+        let calcular = base * altura;
+        document.getElementById("resultadoromboide").innerHTML = calcular;
+      }
+      function calcular_rombo() {
+        let diagonalm = Number(document.getElementById("diagonal_menor").value);
+        let diagonalM = Number(document.getElementById("diagonal_mayor").value);
+        let calcular = (diagonalM * diagonalm) / 2;
+        document.getElementById("resultado_rombo").innerHTML = calcular;
+      }
+      function calcular_rectangulo() {
+        let base = Number(document.getElementById("base_rectangulo").value);
+        let altura = Number(document.getElementById("altura_rectangulo").value);
+        let calcular = base * altura;
+        document.getElementById("resultado_rectangulo").innerHTML = calcular;
+      }
+      function calcular_poligono_regular() {
+        let perimetro = Number(
+          document.getElementById("Perimetro_poligono_regular").value,
+        );
+        let apotema = Number(
+          document.getElementById("apotema_poligono_regular").value,
+        );
+        let calcular = (perimetro * apotema) / 2;
+        document.getElementById("resultado_poligono_regular").innerHTML =
+          calcular;
+      }
+      function calcular_paralelogramo() {
+        let base = Number(document.getElementById("base_paralelogramo").value);
+        let altura = Number(
+          document.getElementById("altura_paralelogramo").value,
+        );
+        let calcular = base * altura;
+        document.getElementById("resultado_paralelogramo").innerHTML = calcular;
+      }
+      function calcular_cuadrado() {
+        let lado = Number(document.getElementById("lado").value);
+        let calcular = lado * lado;
+        document.getElementById("resultado_cuadrado").innerHTML = calcular;
+      }
+      function calcular_circulo() {
+        let radio = Number(document.getElementById("radio").value);
+        let calcular = Math.PI * radio * radio;
+        document.getElementById("resultado_circulo").innerHTML = calcular;
+      }
+
+      function mostrar_triangulo() {
+        document.getElementById("contenedor").innerHTML = `<div id="triangulo">
+        <h2>Triangulo</h2>
+        <img src="img/triangulo.png" alt="triangulo" />
+        <p></p>
+        <input type="number" id="baseT" placeholder="base" />
+        <input type="number" id="alturaT" placeholder="altura" />
+
+        <input type="button" onclick="calcularT()" value="calcular" />
+        <p id="resultadoT" aria-placeholder="Aqui aparecera el resultado"></p>
+      </div>`;
+      }
+      function mostrar_trapecio() {
+        document.getElementById("contenedor").innerHTML = `<div id="trapecio">
+        <h2>trapecio</h2>
+        <img src="img/trapecio.png" alt="trapecio" />
+        <p></p>
+        <input type="number" id="basetrame" placeholder="base menor" />
+        <input type="number" id="basetrama" placeholder="base mayor" />
+        <input type="number" id="alturaTra" placeholder="altura" />
+
+        <input type="button" onclick="calculartrapecio()" value="calcular" />
+        <p id="resultadoTra" aria-placeholder="Aqui aparecera el resultado"></p>
+      </div>`;
+      }
+      function mostrar_romboide() {
+        document.getElementById("contenedor").innerHTML = `<div id="romboide">
+        <h2>romboide</h2>
+        <img src="img/romboide.png" alt="romboide" />
+        <p></p>
+        <input type="number" id="baseromb" placeholder="base" />
+        <input type="number" id="alturaromb" placeholder="altura" />
+
+        <input type="button" onclick="calcularromboide()" value="calcular" />
+        <p
+          id="resultadoromboide"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div>`;
+      }
+      function mostrar_rombo() {
+        document.getElementById("contenedor").innerHTML = `<div id="rombo">
+        <h2>rombo</h2>
+        <img src="img/rombo.png" alt="rombo" />
+        <p></p>
+        <input type="number" id="diagonal_mayor" placeholder="diagonal mayor" />
+        <input type="number" id="diagonal_menor" placeholder="diagonal menor" />
+
+        <input type="button" onclick="calcular_rombo()" value="calcular" />
+        <p
+          id="resultado_rombo"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div>`;
+      }
+      function mostrar_rectangulo() {
+        document.getElementById("contenedor").innerHTML = `<div id="rectangulo">
+        <h2>rectangulo</h2>
+        <img src="img/rectangulo.png" alt="rectangulo" />
+        <p></p>
+        <input type="number" id="base_rectangulo" placeholder="base" />
+        <input type="number" id="altura_rectangulo" placeholder="altura" />
+
+        <input type="button" onclick="calcular_rectangulo()" value="calcular" />
+        <p
+          id="resultado_rectangulo"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div> `;
+      }
+      function mostrar_poligono() {
+        document.getElementById("contenedor").innerHTML =
+          `<div id="poligono_regular">
+        <h2>Poligono regular</h2>
+        <img src="img/poligono-regular.png" alt="poligono regular" />
+        <p></p>
+        <input
+          type="number"
+          id="Perimetro_poligono_regular"
+          placeholder="perimetro"
+        />
+        <input
+          type="number"
+          id="apotema_poligono_regular"
+          placeholder="apotema"
+        />
+
+        <input
+          type="button"
+          onclick="calcular_poligono_regular()"
+          value="calcular"
+        />
+        <p
+          id="resultado_poligono_regular"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div> `;
+      }
+      function mostrar_paralelogramo() {
+        document.getElementById("contenedor").innerHTML =
+          `<div id="paralelogramo">
+        <h2>paralelogramo</h2>
+        <img src="img/paralelogramo.png" alt="paralelogramo" />
+        <p></p>
+        <input type="number" id="base_paralelogramo" placeholder="base" />
+        <input type="number" id="altura_paralelogramo" placeholder="altura" />
+
+        <input
+          type="button"
+          onclick="calcular_paralelogramo()"
+          value="calcular"
+        />
+        <p
+          id="resultado_paralelogramo"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div>
+      `;
+      }
+      function mostrar_cuadrado() {
+        document.getElementById("contenedor").innerHTML = `<div id="cuadrado">
+        <h2>cuadrado</h2>
+        <img src="img/cuadrado.png" alt="cuadrado" />
+        <p></p>
+        <input type="number" id="lado" placeholder="lado" />
+
+        <input type="button" onclick="calcular_cuadrado()" value="calcular" />
+        <p
+          id="resultado_cuadrado"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div> `;
+      }
+      function mostrar_circulo() {
+        document.getElementById("contenedor").innerHTML = `<div id="circulo">
+        <h2>circulo</h2>
+        <img src="img/circulo.png" alt="circulo" />
+        <p></p>
+        <input type="number" id="radio" placeholder="radio" />
+
+        <input type="button" onclick="calcular_circulo()" value="calcular" />
+        <p
+          id="resultado_circulo"
+          aria-placeholder="Aqui aparecera el resultado"
+        ></p>
+      </div> `;
+      }
+      function borrar() {
+        document.getElementById("contenedor").innerHTML = ``;
+      }
+    </script>
+  </head>
+  <body>
+    <input
+      type="button"
+      value="mostrar triangulo"
+      onclick="mostrar_triangulo()"
+    />
+    <input
+      type="button"
+      value="mostrar trapecio"
+      onclick="mostrar_trapecio()"
+    />
+    <input
+      type="button"
+      value="mostrar romboide"
+      onclick="mostrar_romboide()"
+    />
+    <input type="button" value="mostrar rombo" onclick="mostrar_rombo()" />
+    <input
+      type="button"
+      value="mostrar rectangulo"
+      onclick="mostrar_rectangulo()"
+    />
+    <input
+      type="button"
+      value="mostrar poligono regular"
+      onclick="mostrar_poligono()"
+    />
+    <input
+      type="button"
+      value="mostrar paralelogramo"
+      onclick="mostrar_paralelogramo()"
+    />
+    <input
+      type="button"
+      value="mostrar cuadrado"
+      onclick="mostrar_cuadrado()"
+    />
+    <input type="button" value="mostrar circulo" onclick="mostrar_circulo()" />
+
+    <input type="button" value="esconder figura" onclick="borrar()" />
+
+    <div id="contenedor"></div>
+  </body>
+</html>

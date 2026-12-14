@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de muebles</title>
+    <link rel="icon" href="img/favicon/indice.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <h1>Catálogo de muebles</h1>
+    <p>
+      Bienvenido a nuestro catálogo de muebles para el hogar. Aquí encontrarás
+      doce artículos organizados por estancias: salón, dormitorio, cocina y
+      baño. Elige una estancia para ver todos sus muebles o entra directamente
+      en el artículo que te interese.
+    </p>
+    <p>
+      <a href="paginas/salon.html"><img src="img/productos/salon-sofa.jpg" width="200" alt="Ir a la página del salón" /></a>
+      <a href="paginas/dormitorio.html"><img src="img/productos/dormitorio-cama.jpg" width="200" alt="Ir a la página del dormitorio" /></a>
+      <a href="paginas/cocina.html"><img src="img/productos/cocina-isla.jpg" width="200" alt="Ir a la página de la cocina" /></a>
+      <a href="paginas/bano.html"><img src="img/productos/bano-mueble-lavabo.jpg" width="200" alt="Ir a la página del baño" /></a>
+    </p>
+    <p>También puedes pulsar una estancia en el plano de la casa:</p>
+    <p>
+      <img src="img/plano-casa.svg" width="600" height="400" alt="Plano de la casa con salón, dormitorio, cocina y baño" usemap="#mapa-casa" />
+    </p>
+    <map name="mapa-casa">
+      <area shape="rect" coords="10,10,250,200" href="paginas/dormitorio.html" alt="Dormitorio" />
+      <area shape="circle" coords="130,295,80" href="paginas/bano.html" alt="Baño" />
+      <area shape="rect" coords="420,10,590,170" href="paginas/cocina.html" alt="Cocina" />
+      <area shape="poly" coords="250,10,420,10,420,170,590,170,590,390,250,390" href="paginas/salon.html" alt="Salón" />
+    </map>
+    <ul>
+      <li>
+        <a href="paginas/salon.html">Salón</a>
+        <ul>
+          <li><a href="paginas/salon.html#salon-sofa">Sofá Nube de tres plazas</a></li>
+          <li><a href="paginas/salon.html#salon-mueble-tv">Mueble de TV Nórdico</a></li>
+          <li><a href="paginas/salon.html#salon-mesa-centro">Mesa de centro Elevable</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="paginas/dormitorio.html">Dormitorio</a>
+        <ul>
+          <li><a href="paginas/dormitorio.html#dormitorio-armario">Armario Roble de dos puertas</a></li>
+          <li><a href="paginas/dormitorio.html#dormitorio-cama">Cama Terciopelo de matrimonio</a></li>
+          <li><a href="paginas/dormitorio.html#dormitorio-mesita">Mesita de noche Roble</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="paginas/cocina.html">Cocina</a>
+        <ul>
+          <li><a href="paginas/cocina.html#cocina-alacena">Alacena Campestre con vitrina</a></li>
+          <li><a href="paginas/cocina.html#cocina-isla">Isla de cocina Mármol</a></li>
+          <li><a href="paginas/cocina.html#cocina-taburete">Taburete Industrial alto</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="paginas/bano.html">Baño</a>
+        <ul>
+          <li><a href="paginas/bano.html#bano-espejo">Espejo Roble de pared</a></li>
+          <li><a href="paginas/bano.html#bano-estanteria">Estantería Rinconera de tres baldas</a></li>
+          <li><a href="paginas/bano.html#bano-mueble-lavabo">Mueble de lavabo Roble</a></li>
+        </ul>
+      </li>
+    </ul>
+  </body>
+</html>

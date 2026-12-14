@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de habilidad videojuegos</title>
+    <style>
+      body {
+        font-family: Consolas, monospace;
+        background-color: black;
+        color: #33ff66;
+        margin: 30px;
+      }
+
+      input {
+        margin: 5px;
+        padding: 6px;
+        font-family: Consolas, monospace;
+        background-color: black;
+        color: #33ff66;
+        border: 1px solid #33ff66;
+      }
+
+      table {
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #33ff66;
+        padding: 8px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #33ff66;
+        color: black;
+      }
+    </style>
+    <script>
+      let total_puntuaciones = 0;
+      let numero_puntuaciones = 0;
+      let ultima_puntuacion = 0;
+      let filas = "";
+      let resultado = "";
+      let puede_eliminar = false;
+      let total_ponderado = 0;
+      let suma_pesos = 0;
+      let ultimo_peso = 0;
+      function juegos() {
+        let juego = document.getElementById("juego").value;
+        let puntuacion = Number(document.getElementById("puntuacion").value);
+        let peso_texto = document.getElementById("peso").value;
+        let peso = 1;
+        if (peso_texto != "") {
+          peso = Number(peso_texto);
+        }
+        if (puntuacion < 0 || puntuacion > 100) {
+          alert("la puntuacion tiene que estar entre 0 y 100");
+          return;
+        }
+        if (filas.includes("<td>" + juego + "</td>")) {
+          alert("ese juego ya esta en la tabla");
+          return;
+        }
+        ultima_puntuacion = puntuacion;
+        puede_eliminar = true;
+        let imagen;
+
+        switch (juego) {
+          case "project zomboid":
+            imagen = "imagenes/zomboid.svg";
+            break;
+          case "dark souls":
+            imagen = "imagenes/darksouls.svg";
+            break;
+          case "fortnite":
+            imagen = "imagenes/fortnite.svg";
+            break;
+          case "minecraft":
+            imagen = "imagenes/minecraft.svg";
+            break;
+          case "tetris":
+            imagen = "imagenes/tetris.svg";
+            break;
+          default:
+            imagen = "imagenes/generica.svg";
+        }
+
+        filas =
+          filas +
+          "<tr>" +
+          "<td><img src='" +
+          imagen +
+          "' width='50' /></td>" +
+          "<td>" +
+          juego +
+          "</td>" +
+          "<td>" +
+          puntuacion +
+          "</td>" +
+          "</tr>";
+
+        total_puntuaciones = total_puntuaciones + puntuacion;
+        numero_puntuaciones = numero_puntuaciones + 1;
+        ultimo_peso = peso;
+        total_ponderado = total_ponderado + puntuacion * peso;
+        suma_pesos = suma_pesos + peso;
+        calcular_resumen();
+        tabla();
+      }
+      function calcular_resumen() {
+        if (numero_puntuaciones == 0) {
+          resultado = "";
+          return;
+        }
+
+        let media = division();
+        let media_ponderada = total_ponderado / suma_pesos;
+        let imagen_nivel;
+        let texto_nivel;
+
+        if (media >= 80) {
+          imagen_nivel = "imagenes/alto.svg";
+          texto_nivel = "nivel alto";
+        } else if (media >= 50) {
+          imagen_nivel = "imagenes/medio.svg";
+          texto_nivel = "nivel medio";
+        } else {
+          imagen_nivel = "imagenes/bajo.svg";
+          texto_nivel = "nivel bajo";
+        }
+        resultado =
+          "<tr>" +
+          "<td><img src='" +
+          imagen_nivel +
+          "' width='50' /></td>" +
+          "<td>" +
+          texto_nivel +
+          "</td>" +
+          "<td>" +
+          media.toFixed(2) +
+          " (ponderada: " +
+          media_ponderada.toFixed(2) +
+          ")</td>" +
+          "</tr>";
+      }
+      function tabla() {
+        document.getElementById("resultado").innerHTML =
+          "<table>" +
+          "<tr>" +
+          "<th>Imagen</th>" +
+          "<th>Juego</th>" +
+          "<th>Puntuación</th>" +
+          "</tr>" +
+          filas +
+          resultado +
+          "</table>";
+      }
+      function reiniciar() {
+        total_puntuaciones = 0;
+        numero_puntuaciones = 0;
+        ultima_puntuacion = 0;
+        filas = "";
+        resultado = "";
+        puede_eliminar = false;
+        total_ponderado = 0;
+        suma_pesos = 0;
+        ultimo_peso = 0;
+
+        document.getElementById("resultado").innerHTML = "";
+
+        document.getElementById("juego").value = "";
+        document.getElementById("puntuacion").value = "";
+        document.getElementById("peso").value = "";
+      }
+      function eliminar() {
+        if (puede_eliminar == false) {
+          alert("Solo se puede eliminar la ultima puntuacion añadida");
+          return;
+        }
+        puede_eliminar = false;
+        filas = filas.substring(0, filas.lastIndexOf("<tr>"));
+        total_puntuaciones = total_puntuaciones - ultima_puntuacion;
+        numero_puntuaciones = numero_puntuaciones - 1;
+        total_ponderado = total_ponderado - ultima_puntuacion * ultimo_peso;
+        suma_pesos = suma_pesos - ultimo_peso;
+        calcular_resumen();
+        tabla();
+      }
+      function division() {
+        let dividir = total_puntuaciones / numero_puntuaciones;
+        return dividir;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Calculadora de habilidad en videojuegos</h1>
+    <input
+      type="text"
+      placeholder="escribe el juego que deseas calcular"
+      id="juego"
+    />
+    <br />
+    <input type="number" placeholder="Escribe tu puntuacion" id="puntuacion" />
+    <br />
+    <input type="number" placeholder="Peso (vacio = 1)" id="peso" step="0.1" />
+    <br />
+    <input type="button" value="valorar puntuacion" onclick="juegos()" />
+    <input
+      type="button"
+      value="eliminar ultima puntuacion"
+      onclick="eliminar()"
+    />
+    <input type="button" value="Reiniciar tabla" onclick="reiniciar()" />
+    <div id="resultado"></div>
+  </body>
+</html>

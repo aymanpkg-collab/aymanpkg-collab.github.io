@@ -1,0 +1,24 @@
+/* CELTA: bosque. Corteza, verdes y madera grabada. */
+[data-sistema="celta"] {
+  --fondo: #dbe2cd; --superficie: #e7ecdc; --texto: #1b2818; --tenue: #4d5c48;
+  --laton: #3f6b2f; --laton-disco: #a98a5c; --laton-brillo: #c8ae83; --grabado: #20160a;
+  --patina: #2f6b3a; --sobre-patina: #f2f6ea;
+  --fuente-grabado: "Alegreya", Georgia, serif;
+  --fuente-texto: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="celta"] {
+    --fondo: #0e160f; --superficie: #141f15; --texto: #e4ebd8; --tenue: #a3b199;
+    --laton: #a6cf83; --laton-disco: #b89a6b; --laton-brillo: #d2b98e; --grabado: #1c1408;
+    --patina: #a6cf83; --sobre-patina: #132013;
+  }
+}
+/* La letra uncial se reserva para el título: en tamaños pequeños cuesta leerla */
+[data-sistema="celta"] .lamina-titulo { font-family: "Uncial Antiqua", Georgia, serif; font-weight: 400; }
+
+.vara-ogham { display: block; width: 100%; height: auto; }
+@media (max-height: 700px) and (min-width: 761px) { .vara-ogham { max-height: 64px; } }
+.vara-ogham line { stroke: var(--patina); stroke-width: 3; stroke-linecap: round; }
+.vara-ogham .vara-linea { stroke: var(--texto); stroke-width: 2.4; }
+.parte-nombre { max-width: 20rem; }
+.parte-nombre input { font-family: var(--fuente-texto); }

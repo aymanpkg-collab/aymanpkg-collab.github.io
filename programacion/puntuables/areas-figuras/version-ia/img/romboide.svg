@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Romboide con sus medidas: base y altura (imagen generada con IA) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- La figura: lados opuestos iguales y paralelos, más inclinada -->
+  <polygon points="30,150 190,150 290,40 130,40" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+
+  <!-- Altura -->
+  <line x1="130" y1="40" x2="130" y2="150" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M130,140 h10 v10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="138" y="100" fill="#dc2626">altura</text>
+
+  <!-- Medida: base -->
+  <line x1="30" y1="170" x2="190" y2="170" stroke="#dc2626" stroke-width="2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="110" y="192" text-anchor="middle" fill="#dc2626">base</text>
+</svg>

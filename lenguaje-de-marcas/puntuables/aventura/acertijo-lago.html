@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Cristal del Alba - El enigma de la Dama</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function responder() {
+        let respuesta = document.getElementById("respuesta").value.trim().toLowerCase();
+
+        switch (respuesta) {
+          case "reloj":
+            location.href = "espada-lago.html";
+            break;
+          case "veleta":
+            location.href = "fallo-lago.html";
+            break;
+          case "calendario":
+            location.href = "final-lago.html";
+            break;
+          default:
+            document.getElementById("aviso").innerHTML =
+              "La Dama espera una de estas tres palabras: <b>reloj</b>, <b>veleta</b> o <b>calendario</b>.";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>El Cristal del Alba</h1>
+    <h2>Acertijo: El enigma de la Dama</h2>
+
+    <p><img src="img/lago.png" alt="La Dama del Lago esperando tu respuesta" width="640" height="360" /></p>
+
+    <p>
+      La Dama del Lago extiende la mano y sobre el agua aparecen tres imágenes
+      hechas de luz: un <b>reloj</b>, una <b>veleta</b> y un
+      <b>calendario</b>. Luego recita su enigma muy despacio:
+    </p>
+    <p>
+      <i>«Tengo agujas y no sé coser, tengo números y no sé leer. ¿Qué soy?»</i>
+    </p>
+    <p>
+      Las tres imágenes giran a tu alrededor. Solo una es la correcta.
+    </p>
+
+    <h3>Escribe tu respuesta: reloj, veleta o calendario</h3>
+    <p>
+      <input type="text" id="respuesta" size="20" />
+      <input type="button" value="Responder a la Dama"
+        onclick="responder()"
+        onmouseover="this.style.backgroundColor='gold'"
+        onmouseout="this.style.backgroundColor=''" />
+    </p>
+    <p id="aviso"></p>
+  </body>
+</html>

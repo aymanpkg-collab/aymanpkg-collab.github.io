@@ -1,0 +1,28 @@
+/* EGIPCIO: papiro. Ocre y lapislázuli. */
+[data-sistema="egipcio"] {
+  --fondo: #e7d7b0; --superficie: #f0e3c2; --texto: #241c0e; --tenue: #61543a;
+  --laton: #1f3f8a; --laton-disco: #d1a44a; --laton-brillo: #e6c681; --grabado: #2a1c07;
+  --patina: #a8551e; --sobre-patina: #fff7e8;
+  --fuente-grabado: "Marcellus SC", Georgia, serif;
+  --fuente-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="egipcio"] {
+    --fondo: #101222; --superficie: #181a2c; --texto: #f0e3c2; --tenue: #b9ae96;
+    --laton: #e3bd6a; --laton-disco: #d1a44a; --laton-brillo: #e6c681; --grabado: #2a1c07;
+    --patina: #8fa8ef; --sobre-patina: #0c1430;
+  }
+}
+[data-sistema="egipcio"] { font-synthesis-weight: none; }
+/* Las fibras del papiro */
+.lamina--app[data-sistema="egipcio"] {
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tenue) 7%, transparent) 0 1px, transparent 1px 5px);
+}
+
+/* El óvalo del cartucho, cerrado por una barra a un lado, como la cuerda anudada */
+.cartucho {
+  display: inline-block; padding: 18px 40px 18px 30px; max-width: 100%;
+  border: 3px solid var(--laton); border-right-width: 12px; border-radius: 999px;
+  font: 3rem/1.2 "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", serif;
+  color: var(--texto); overflow-wrap: anywhere;
+}

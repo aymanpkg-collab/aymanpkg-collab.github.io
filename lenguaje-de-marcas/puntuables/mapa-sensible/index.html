@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa sensible del sistema solar</title>
+    <script>
+      function mostrar(zona) {
+        let texto = "";
+
+        switch (zona) {
+          case "Sol":
+            texto = `
+              <h2>El Sol</h2>
+              <h3 id="descripcion">Descripción</h3>
+              <p>
+                El Sol es la estrella que ocupa el centro del sistema solar. Es una enorme esfera
+                de gas muy caliente, formada sobre todo por hidrógeno y helio, que brilla gracias a
+                la fusión nuclear: en su núcleo, los átomos de hidrógeno se unen para formar helio y
+                liberan una cantidad gigantesca de energía en forma de luz y calor.
+              </p>
+              <p>
+                Se formó hace unos 4.600 millones de años y es una estrella de tipo «enana amarilla».
+                Su gravedad mantiene unidos a todos los planetas, lunas, asteroides y cometas que
+                giran a su alrededor, y su luz hace posible la vida en la Tierra.
+              </p>
+              <h3 id="datos">Datos principales</h3>
+              <p>
+                Mide unos 1.392.000 km de diámetro, 109 veces más que la Tierra, y concentra
+                el 99,8 % de toda la masa del sistema solar. Su superficie está a unos 5.500 °C,
+                mientras que en el núcleo se alcanzan unos 15 millones de grados.
+              </p>
+              <p>
+                Está a unos 150 millones de km de la Tierra, una distancia tan grande que su luz
+                tarda unos 8 minutos y 20 segundos en llegar hasta nosotros. Gira sobre sí mismo,
+                pero no a la misma velocidad en todas partes: unos 25 días en el ecuador y unos
+                35 días cerca de los polos.
+              </p>
+              <h3 id="curiosidades">Curiosidades</h3>
+              <p>
+                Dentro del Sol cabrían alrededor de 1,3 millones de planetas como la Tierra. Su
+                actividad sigue un ciclo de unos 11 años en el que aumentan y disminuyen las
+                manchas solares, zonas algo más frías que se ven oscuras.
+              </p>
+              <p>
+                El Sol lanza constantemente partículas al espacio, el llamado viento solar. Cuando
+                esas partículas chocan con la atmósfera de la Tierra cerca de los polos, producen las
+                auroras boreales y australes. Como toda estrella, el Sol pasa por varias etapas a lo
+                largo de su vida:
+              </p>
+              <ol>
+                <li>Nació hace unos 4.600 millones de años de una nube de gas y polvo.</li>
+                <li>Ahora es una enana amarilla, y lo seguirá siendo unos 5.000 millones de años más.</li>
+                <li>Después se hinchará hasta convertirse en una gigante roja.</li>
+                <li>Al final quedará una enana blanca, pequeña y muy densa, que se irá enfriando.</li>
+              </ol>
+            `;
+            break;
+
+          case "Tierra":
+            texto = `
+              <h2>La Tierra</h2>
+              <h3 id="descripcion">Descripción</h3>
+              <p>
+                La Tierra es el tercer planeta desde el Sol y el único lugar del universo en el que,
+                por ahora, sabemos que existe vida. Es un planeta rocoso con agua líquida en su
+                superficie, una atmósfera que nos protege y un clima que permite la vida.
+              </p>
+              <p>
+                Su atmósfera está formada sobre todo por nitrógeno (78 %) y oxígeno (21 %), y su
+                campo magnético la protege del viento solar. La acompaña un único satélite natural,
+                la Luna, que influye en las mareas y estabiliza la inclinación del eje terrestre.
+              </p>
+              <h3 id="datos">Datos principales</h3>
+              <p>
+                Tiene un diámetro de unos 12.742 km y está a una distancia media del Sol de 149,6
+                millones de km. Tarda 365,25 días en dar una vuelta completa al Sol, y por eso
+                cada cuatro años añadimos un día al calendario: el 29 de febrero de los años bisiestos.
+              </p>
+              <p>
+                Gira sobre sí misma en unas 24 horas, lo que produce el día y la noche. El agua cubre
+                alrededor del 71 % de su superficie y la temperatura media del planeta ronda los 15 °C.
+              </p>
+              <h3 id="curiosidades">Curiosidades</h3>
+              <p>
+                La Tierra no es una esfera perfecta: está un poco achatada por los polos y
+                ensanchada por el ecuador debido a su giro. Además, es el planeta más denso
+                del sistema solar.
+              </p>
+              <p>
+                La Luna se aleja de nosotros unos 3,8 cm cada año, y la rotación de la Tierra se va
+                frenando muy poco a poco. Por eso los días eran más cortos hace millones de años:
+                en la época de los dinosaurios, un día duraba menos de 24 horas.
+              </p>
+              <p>Así se vería la Tierra desde la superficie de la Luna:</p>
+              <img src="img/tierra-desde-la-luna.png" width="480" height="300" alt="La Tierra asomando por el horizonte de la Luna" />
+            `;
+            break;
+
+          case "Júpiter":
+            texto = `
+              <h2>Júpiter</h2>
+              <h3 id="descripcion">Descripción</h3>
+              <p>
+                Júpiter es el quinto planeta desde el Sol y el más grande del sistema solar. Es un
+                gigante gaseoso: está formado casi por completo por hidrógeno y helio y no tiene una
+                superficie sólida sobre la que se pueda pisar.
+              </p>
+              <p>
+                Su aspecto de franjas se debe a las bandas de nubes que recorren su atmósfera,
+                movidas por vientos muy fuertes. Su rasgo más famoso es la Gran Mancha Roja, una
+                tormenta gigantesca que lleva siglos activa.
+              </p>
+              <h3 id="datos">Datos principales</h3>
+              <p>
+                Mide unos 139.820 km de diámetro, unas 11 veces el de la Tierra, y tiene más del
+                doble de masa que todos los demás planetas juntos. Está a unos 778 millones de km
+                del Sol y tarda casi 12 años terrestres en completar una vuelta a su alrededor.
+              </p>
+              <p>
+                Es el planeta que gira más rápido: su día dura menos de 10 horas. En lo alto de sus
+                nubes la temperatura ronda los -110 °C, y tiene más de 90 lunas conocidas.
+              </p>
+              <h3 id="curiosidades">Curiosidades</h3>
+              <p>
+                La Gran Mancha Roja es tan grande que dentro cabría la Tierra entera. Su luna
+                Ganímedes es la más grande del sistema solar, incluso mayor que el planeta Mercurio.
+              </p>
+              <p>
+                En 1610, Galileo Galilei descubrió con su telescopio las cuatro lunas mayores de
+                Júpiter (Ío, Europa, Ganímedes y Calisto). Fue la primera prueba de que no todo en
+                el cielo gira alrededor de la Tierra. Júpiter también tiene anillos, aunque son tan
+                finos y oscuros que casi no se ven.
+              </p>
+              <table border="1">
+                <tr>
+                  <th>Luna de Galileo</th>
+                  <th>Diámetro</th>
+                </tr>
+                <tr>
+                  <td>Ío</td>
+                  <td>3.643 km</td>
+                </tr>
+                <tr>
+                  <td>Europa</td>
+                  <td>3.122 km</td>
+                </tr>
+                <tr>
+                  <td>Ganímedes</td>
+                  <td>5.268 km</td>
+                </tr>
+                <tr>
+                  <td>Calisto</td>
+                  <td>4.821 km</td>
+                </tr>
+              </table>
+            `;
+            break;
+
+          case "Saturno":
+            texto = `
+              <h2>Saturno</h2>
+              <h3 id="descripcion">Descripción</h3>
+              <p>
+                Saturno es el sexto planeta desde el Sol y el segundo más grande, después de
+                Júpiter. Igual que este, es un gigante gaseoso formado sobre todo por hidrógeno y
+                helio, sin una superficie sólida.
+              </p>
+              <p>
+                Es famoso por sus anillos, los más grandes y brillantes del sistema solar. Están
+                formados por millones de trozos de hielo y roca, desde granos de polvo hasta bloques
+                del tamaño de una casa, que giran alrededor del planeta.
+              </p>
+              <h3 id="datos">Datos principales</h3>
+              <p>
+                Tiene unos 116.460 km de diámetro y está a unos 1.430 millones de km del Sol. Tarda
+                unos 29 años y medio terrestres en dar una vuelta al Sol, pero su día es muy corto:
+                dura unas 10 horas y media.
+              </p>
+              <p>
+                Sus anillos se extienden cientos de miles de kilómetros, pero en la mayor parte son
+                finísimos: suelen medir menos de un kilómetro de grosor. Es el planeta con más lunas
+                conocidas. Estas son algunas de las más famosas:
+              </p>
+              <ul>
+                <li>Titán, la más grande, con una atmósfera densa.</li>
+                <li>Encélado, que lanza chorros de agua desde un océano escondido bajo su hielo.</li>
+                <li>Mimas, con un cráter enorme que ocupa casi un tercio de su tamaño.</li>
+                <li>Jápeto, que tiene una cara muy clara y otra muy oscura.</li>
+              </ul>
+              <h3 id="curiosidades">Curiosidades</h3>
+              <p>
+                Saturno es menos denso que el agua: si existiera una bañera lo bastante grande,
+                flotaría. En su polo norte hay una tormenta con una curiosa forma de hexágono, más
+                ancha que la Tierra.
+              </p>
+              <p>
+                Titán es la única luna del sistema solar con una atmósfera densa y tiene lagos, pero
+                no de agua, sino de metano líquido. La sonda Cassini estudió Saturno de 2004 a 2017 y
+                terminó su misión lanzándose contra el planeta.
+              </p>
+            `;
+            break;
+
+          case "Sonda Voyager":
+            texto = `
+              <h2>La sonda Voyager</h2>
+              <h3 id="descripcion">Descripción</h3>
+              <p>
+                Las Voyager 1 y Voyager 2 son dos sondas espaciales gemelas que la NASA lanzó en 1977.
+                Aprovecharon una alineación de los planetas exteriores que solo ocurre cada 175 años
+                para visitar varios de ellos en un solo viaje.
+              </p>
+              <p>
+                Entre las dos estudiaron Júpiter, Saturno, Urano y Neptuno, y siguen funcionando hoy.
+                La Voyager 1 es el objeto fabricado por el ser humano que más lejos ha llegado: en
+                2012 salió de la zona dominada por el Sol y entró en el espacio interestelar.
+              </p>
+              <p>Cada una hizo su propio recorrido:</p>
+              <dl>
+                <dt>Voyager 1</dt>
+                <dd>Se lanzó el 5 de septiembre de 1977. Visitó Júpiter y Saturno y después puso rumbo fuera del sistema solar.</dd>
+                <dt>Voyager 2</dt>
+                <dd>Se lanzó el 20 de agosto de 1977, unos días antes que su gemela. Es la única nave que ha visitado Urano y Neptuno, y llegó al espacio interestelar en 2018.</dd>
+              </dl>
+              <h3 id="datos">Datos principales</h3>
+              <p>
+                La Voyager 1 se lanzó el 5 de septiembre de 1977 y pesa unos 722 kg. Su gran antena
+                parabólica mide 3,7 metros y le sirve para enviar sus datos a la Tierra. No usa placas
+                solares, porque está demasiado lejos del Sol: funciona con generadores de plutonio.
+              </p>
+              <p>
+                Viaja a unos 17 km por segundo y está a más de 25.000 millones de km de nosotros. Sus
+                señales, que viajan a la velocidad de la luz, tardan casi un día entero en llegar a
+                la Tierra.
+              </p>
+              <h3 id="curiosidades">Curiosidades</h3>
+              <p>
+                Cada Voyager lleva un Disco de Oro con sonidos e imágenes de la Tierra: saludos en
+                55 idiomas, música de distintas culturas y sonidos de la naturaleza, por si algún
+                día lo encuentra una civilización extraterrestre.
+              </p>
+              <p>
+                En 1990, la Voyager 1 se giró para hacer una foto de la Tierra desde unos 6.000
+                millones de km. En ella, nuestro planeta aparece como un diminuto punto de luz, y
+                por eso se conoce como «Un punto azul pálido».
+              </p>
+            `;
+            break;
+        }
+
+        document.getElementById("informacion").innerHTML = texto;
+        document.getElementById("indice").hidden = false;
+        document.getElementById("zona").value = zona;
+        document.getElementById("resultado-valoracion").innerHTML = "";
+      }
+
+      function valorar() {
+        let zona = document.getElementById("zona").value;
+        let texto = document.getElementById("valoracion").value;
+        document.getElementById("resultado-valoracion").innerHTML = "<b>" + zona + "</b>: <i>" + texto + "</i>";
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Explora el sistema solar</h1>
+    <p>
+      Pulsa sobre el Sol, la Tierra, Júpiter, Saturno o la sonda Voyager para descubrir su
+      información.
+    </p>
+
+    <img id="mapa" src="img/sistema-solar.png" width="1000" height="600" alt="Ilustración del sistema solar" usemap="#mapa-solar" />
+
+    <map name="mapa-solar">
+      <area shape="circle" coords="150,300,110" href="#indice" alt="Sol" title="Sol"
+        onclick="mostrar('Sol')"
+        onmouseover="document.getElementById('mapa').src = 'img/sol.png'"
+        onmouseout="document.getElementById('mapa').src = 'img/sistema-solar.png'" />
+      <area shape="circle" coords="390,330,34" href="#indice" alt="Tierra" title="Tierra"
+        onclick="mostrar('Tierra')"
+        onmouseover="document.getElementById('mapa').src = 'img/tierra.png'"
+        onmouseout="document.getElementById('mapa').src = 'img/sistema-solar.png'" />
+      <area shape="circle" coords="580,260,70" href="#indice" alt="Júpiter" title="Júpiter"
+        onclick="mostrar('Júpiter')"
+        onmouseover="document.getElementById('mapa').src = 'img/jupiter.png'"
+        onmouseout="document.getElementById('mapa').src = 'img/sistema-solar.png'" />
+      <area shape="poly" coords="705,396,790,312,910,306,935,328,845,412,722,411" href="#indice" alt="Saturno" title="Saturno"
+        onclick="mostrar('Saturno')"
+        onmouseover="document.getElementById('mapa').src = 'img/saturno.png'"
+        onmouseout="document.getElementById('mapa').src = 'img/sistema-solar.png'" />
+      <area shape="rect" coords="785,62,960,165" href="#indice" alt="Sonda Voyager" title="Sonda Voyager"
+        onclick="mostrar('Sonda Voyager')"
+        onmouseover="document.getElementById('mapa').src = 'img/voyager.png'"
+        onmouseout="document.getElementById('mapa').src = 'img/sistema-solar.png'" />
+    </map>
+
+    <div id="indice" hidden>
+      <b>Índice:</b>
+      <a href="#descripcion">Descripción</a>
+      <a href="#datos">Datos principales</a>
+      <a href="#curiosidades">Curiosidades</a>
+    </div>
+
+    <form>
+      Zona: <input type="text" id="zona" readonly />
+      Tu valoración: <input type="text" id="valoracion" />
+      <input type="button" value="Mostrar valoración" onclick="valorar()" />
+    </form>
+    <div id="resultado-valoracion"></div>
+
+    <div id="informacion">
+      <p>Todavía no has elegido ninguna zona.</p>
+    </div>
+  </body>
+</html>

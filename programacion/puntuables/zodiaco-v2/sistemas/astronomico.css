@@ -1,0 +1,48 @@
+/* ASTRONÓMICO: cuaderno de astrónomo. Papel milimetrado, tinta azul y lápiz rojo. */
+[data-sistema="astronomico"] {
+  --fondo: #f1efe5; --superficie: #fbfaf3; --texto: #1c2230; --tenue: #505867;
+  --laton: #27467a; --laton-disco: #c8d4e8; --laton-brillo: #dfe7f3; --grabado: #14233f;
+  --patina: #b3261e; --sobre-patina: #ffffff;
+  --fuente-grabado: "Courier Prime", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="astronomico"] {
+    --fondo: #0e131c; --superficie: #141a24; --texto: #e7eaf0; --tenue: #a3adbb;
+    --laton: #9fbbe8; --laton-disco: #9fbbe8; --laton-brillo: #c4d6f2; --grabado: #0e1a30;
+    --patina: #ff8f7f; --sobre-patina: #2a0f0b;
+  }
+}
+.lamina--app[data-sistema="astronomico"] {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--laton) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--laton) 9%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Tu signo frente a tu constelación */
+.frente { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.frente > div { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--laton) 50%, transparent); }
+.frente strong { font: 700 1.3rem var(--fuente-grabado); color: var(--laton); }
+.frente-dato { font-size: 0.8rem; color: var(--tenue); }
+
+/* Regla de la eclíptica: el ancho de cada tramo son sus días */
+.regla-caja { position: relative; padding-top: 26px; }
+.regla { display: flex; height: 150px; border: 1px solid var(--laton); }
+.tramo {
+  flex: var(--dias) 1 0; min-width: 0; padding: 4px 0; border: 0; border-right: 1px solid color-mix(in srgb, var(--laton) 50%, transparent);
+  background: none; color: var(--texto); cursor: pointer; font: 500 0.78rem var(--fuente-grabado);
+  transition: background-color 160ms ease;
+}
+.tramo:last-child { border-right: 0; }
+.tramo span { writing-mode: vertical-rl; }
+.tramo--tuyo { background: color-mix(in srgb, var(--patina) 22%, transparent); font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .tramo:hover { background: color-mix(in srgb, var(--laton) 16%, transparent); } }
+/* En el móvil, Escorpio mide 5 px: su nombre sube y el de Ofiuco baja para no pisarse */
+@media (max-width: 760px) {
+  .tramo { font-size: 0.7rem; }
+  .tramo:nth-child(11) span, .tramo:nth-child(12) span { display: inline-block; }
+  .tramo:nth-child(11) span { translate: 0 -30px; }
+  .tramo:nth-child(12) span { translate: 0 30px; }
+}
+.regla-marca { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--patina); pointer-events: none; }
+.regla-marca b { position: absolute; top: 0; left: 4px; font: 700 0.8rem var(--fuente-grabado); color: var(--patina); }

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa sensible 3D del sistema solar</title>
+  <!-- Icono vacío: evita que el navegador pida /favicon.ico y dé un 404 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="importmap">{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body data-escala="comprimida">
+  <h1 class="solo-lectores">Mapa sensible 3D del sistema solar</h1>
+  <canvas id="lienzo" aria-label="Vista 3D del sistema solar: el Sol, los ocho planetas, sus lunas principales, Plutón, Ceres, el cometa Halley, tres sondas y el cinturón de asteroides. Arrastra para girar la cámara, usa la rueda para acercarte, haz clic en un astro para abrir su ficha y doble clic para centrarlo."></canvas>
+
+  <!-- Aviso de carga: se quita cuando cargan las texturas y el cinturón (main.js) -->
+  <p class="carga" id="carga" role="status">Cargando…</p>
+
+  <!-- Nombres de los astros sobre la escena (los coloca main.js) -->
+  <div class="rotulos" data-rotulos aria-hidden="true"></div>
+
+  <!-- Marcador del objetivo de la nave (lo coloca cabina.js) -->
+  <div class="marcadores" aria-hidden="true">
+    <div class="marcador" id="marcador-objetivo" hidden><span class="esquinas"><i></i><i></i><i></i><i></i></span><span class="flecha"></span><span class="texto"><b></b><span data-dist>—</span></span></div>
+  </div>
+
+  <!-- Efecto del salto: estelas que salen del centro -->
+  <div class="salto" id="efecto-salto" aria-hidden="true"></div>
+
+  <!-- Marco del instrumento -->
+  <div class="marco" data-panel="explorar ficha-explorar" aria-hidden="true">
+    <span class="regla regla-sup"></span><span class="regla regla-izq"></span>
+    <span class="esq esq-1"></span><span class="esq esq-2"></span><span class="esq esq-3"></span><span class="esq esq-4"></span>
+  </div>
+
+  <!-- Marco de la cabina (nave): borde del parabrisas, montantes y consola (del A2) -->
+  <svg class="cabina" data-panel="nave ficha-nave" aria-hidden="true" viewBox="0 0 1280 720" preserveAspectRatio="none">
+    <g class="chapa">
+      <path d="M0 0H1280V76L1150 70Q640 30 130 70L0 76Z"/>
+      <path d="M118 71L166 66L262 566L214 566Z"/>
+      <path d="M1162 71L1114 66L1018 566L1066 566Z"/>
+      <path d="M0 500H196L214 566H1066L1084 500H1280V720H0Z"/>
+    </g>
+    <g class="filo">
+      <path d="M0 76L130 70Q640 30 1150 70L1280 76"/>
+      <path d="M118 71L214 566M166 66L262 566"/>
+      <path d="M1162 71L1066 566M1114 66L1018 566"/>
+      <path d="M0 500H196L214 566H1066L1084 500H1280"/>
+    </g>
+    <g class="acento">
+      <path d="M560 52H720"/>
+      <path d="M262 578H1018"/>
+      <path d="M12 512H184M1096 512H1268"/>
+    </g>
+  </svg>
+
+  <header class="cabecera">
+    <p class="marca"><span class="ambar">OBS</span> / Mapa sensible 3D <span class="tenue">· escala <span data-texto-escala>comprimida</span></span></p>
+    <p class="lectura" data-lectura="explorar" aria-label="Posición de la cámara">
+      <span>AZ <b id="az">000.0</b>°</span>
+      <span>EL <b id="el">00.0</b>°</span>
+      <span>R <b id="dist">00.0</b> u</span>
+      <span>FOCO <b id="foco">GENERAL</b></span>
+      <span>NIVEL <b id="nivel" data-nivel>SISTEMA SOLAR</b></span>
+    </p>
+    <p class="lectura" data-lectura="nave" aria-label="Posición de la nave">
+      <span>X <b data-i="x">+000.0</b></span>
+      <span>Y <b data-i="y">+000.0</b></span>
+      <span>Z <b data-i="z">+000.0</b></span>
+      <span>NIVEL <b data-nivel>SISTEMA SOLAR</b></span>
+    </p>
+  </header>
+
+  <!-- Control del tiempo -->
+  <section class="tiempo" aria-label="Control del tiempo">
+    <p class="rotulo" id="modo-tiempo">AHORA · tiempo real</p>
+    <p class="aviso-rango" id="aviso-rango" hidden>fuera de 1800-2050: posiciones aproximadas</p>
+    <p class="momento"><output id="fecha" aria-live="off">--/--/----</output> <output id="hora" aria-live="off">--:--</output></p>
+    <div class="botones-tiempo" role="group" aria-label="Velocidad del tiempo">
+      <button type="button" class="ctrl mini" id="tiempo-visual" data-velocidad="visual" aria-pressed="false" title="Cada astro por su órbita real, a un ritmo pensado para verse (no real)">Visual</button>
+      <button type="button" class="ctrl mini" id="tiempo-ahora" data-velocidad="ahora" aria-pressed="true">Ahora</button>
+      <button type="button" class="ctrl mini" id="tiempo-dia" data-velocidad="dia" aria-pressed="false">1 día/s</button>
+      <button type="button" class="ctrl mini" id="tiempo-mes" data-velocidad="mes" aria-pressed="false">1 mes/s</button>
+      <button type="button" class="ctrl mini" id="tiempo-anio" data-velocidad="anio" aria-pressed="false">1 año/s</button>
+      <button type="button" class="ctrl mini" id="tiempo-pausa" data-velocidad="pausa" aria-pressed="false">Pausa</button>
+    </div>
+  </section>
+
+  <nav class="momentos" aria-label="Modos">
+    <button type="button" data-ir="explorar"><span class="num">01</span>Explorar</button>
+    <button type="button" data-ir="ficha"><span class="num">02</span>Ficha</button>
+    <button type="button" data-ir="nave"><span class="num">03</span>Nave</button>
+  </nav>
+
+  <!-- 1 · Explorar -->
+  <div class="panel barra" data-panel="explorar" aria-hidden="true">
+    <button type="button" class="ctrl" id="boton-escala" data-foco data-accion="escala" aria-pressed="false">
+      <span class="tenue">Escala</span> <span class="valor" data-texto-escala>Comprimida</span>
+    </button>
+    <button type="button" class="ctrl" id="vista-general" data-accion="vista-general">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor"/></svg>
+      Vista general
+    </button>
+    <button type="button" class="ctrl sistema" id="entrar-sistema" data-accion="entrar-sistema" hidden>Entrar en su sistema <span class="tenue">· <span data-planeta></span></span></button>
+    <button type="button" class="ctrl sistema" id="salir-sistema" data-accion="salir-sistema" hidden>Salir del sistema</button>
+    <button type="button" class="ctrl principal" id="boton-pilotar" data-ir="nave">Pilotar <span aria-hidden="true">→</span></button>
+    <p class="ayuda">Arrastra · girar &nbsp; Rueda · zoom &nbsp; Clic · ficha &nbsp; Doble clic · centrar</p>
+  </div>
+
+  <div id="resalte" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="etiqueta" aria-hidden="true"><span class="linea"></span><span data-nombre></span><span class="pista" data-pista></span></div>
+
+  <!-- 2 · Ficha (el contenido lo pone main.js según el astro) -->
+  <article class="panel ficha" id="ficha" data-panel="ficha" aria-hidden="true" aria-labelledby="ficha-titulo">
+    <header class="ficha-cab">
+      <p class="tenue mono" data-ficha="tipo">OBJ · Planeta rocoso</p>
+      <h2 id="ficha-titulo" tabindex="-1" data-foco data-ficha="nombre">Tierra</h2>
+      <button type="button" class="ctrl cerrar" data-accion="cerrar-ficha">Volver <kbd>Esc</kbd></button>
+      <button type="button" class="ctrl mini sistema" id="ficha-entrar-sistema" data-accion="entrar-sistema" hidden>Entrar en su sistema <span class="tenue">· <span data-planeta></span></span></button>
+    </header>
+    <nav class="indice" aria-label="Índice de la ficha">
+      <ol>
+        <li><a href="#ficha-descripcion"><span class="num">01</span>Descripción</a></li>
+        <li><a href="#ficha-datos"><span class="num">02</span>Datos principales</a></li>
+        <li><a href="#ficha-curiosidades"><span class="num">03</span>Curiosidades</a></li>
+      </ol>
+    </nav>
+    <div class="ficha-cuerpo">
+      <section id="ficha-descripcion" aria-labelledby="ficha-h-descripcion">
+        <h3 id="ficha-h-descripcion"><span class="num">01</span>Descripción</h3>
+        <p data-ficha="descripcion"></p>
+        <p class="nota" data-ficha="nota"></p>
+      </section>
+      <section id="ficha-datos" aria-labelledby="ficha-h-datos">
+        <h3 id="ficha-h-datos"><span class="num">02</span>Datos principales</h3>
+        <table class="datos">
+          <caption data-ficha="caption"></caption>
+          <thead><tr><th scope="col">Dato</th><th scope="col">Valor</th><th scope="col">Unidad</th></tr></thead>
+          <tbody data-ficha="filas"></tbody>
+        </table>
+        <p class="comparado" data-ficha="comparado"></p>
+      </section>
+      <section id="ficha-curiosidades" aria-labelledby="ficha-h-curiosidades">
+        <h3 id="ficha-h-curiosidades"><span class="num">03</span>Curiosidades</h3>
+        <ul data-ficha="curiosidades"></ul>
+      </section>
+      <footer class="ficha-pie">
+        <dl>
+          <dt>Tipo</dt><dd data-ficha="tipo-pie"></dd>
+          <dt>Fuente</dt><dd data-ficha="fuentes"></dd>
+        </dl>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 3 · Nave (cabina del A2; en tercera persona queda un panel reducido) -->
+  <div class="panel hud" data-panel="nave" aria-hidden="true">
+    <h2 class="solo-lectores" tabindex="-1" data-foco>Cabina de la nave</h2>
+
+    <div class="mira" aria-hidden="true"><span class="anillo"></span><span class="cruz-h"></span><span class="cruz-v"></span><span class="punto"></span></div>
+
+    <section class="objetivo" data-objetivo-panel aria-label="Objetivo">
+      <p class="rotulo">OBJETIVO <span class="tenue" data-objetivo="estado"></span></p>
+      <p class="nombre" data-objetivo="nombre" aria-live="polite">Sin objetivo</p>
+      <dl>
+        <div><dt>Tipo</dt><dd data-objetivo="tipo">—</dd></div>
+        <div><dt>Distancia</dt><dd data-objetivo="distancia">—</dd></div>
+        <div><dt>Radio medio</dt><dd data-objetivo="radio">—</dd></div>
+      </dl>
+      <p class="aviso" data-objetivo="aviso">Apunta a un astro con la mira</p>
+    </section>
+
+    <p class="proximidad" data-proximidad role="alert"></p>
+
+    <aside class="teclas" aria-label="Ayuda de teclas">
+      <button type="button" class="ctrl mini" data-accion="teclas" aria-expanded="true" aria-controls="lista-teclas"><span data-texto>Ocultar teclas</span></button>
+      <ul id="lista-teclas">
+        <li><kbd>W</kbd><kbd>S</kbd> empuje</li>
+        <li><kbd>A</kbd><kbd>D</kbd> lados</li>
+        <li><kbd>Espacio</kbd><kbd>C</kbd> subir · bajar</li>
+        <li><kbd>Ratón</kbd> orientar <span class="tenue">(clic para capturarlo)</span></li>
+        <li><kbd>Shift</kbd> turbo</li>
+        <li><kbd>X</kbd> crucero</li>
+        <li><kbd>J</kbd> salto</li>
+        <li><kbd>V</kbd> vista</li>
+        <li><kbd>F</kbd> ficha</li>
+        <li><kbd>Esc</kbd> soltar ratón · salir</li>
+      </ul>
+    </aside>
+
+    <div class="consola" aria-label="Instrumentos">
+      <section class="inst inst-vel" aria-label="Velocidad">
+        <p class="rotulo">VEL</p>
+        <p class="lect"><b data-i="vel">0</b> <span class="unidad" data-i="vel-unidad">u/s</span></p>
+        <span class="tira" aria-hidden="true"><i data-i="vel-tira"></i></span>
+      </section>
+      <section class="inst inst-empuje" aria-label="Empuje">
+        <p class="rotulo">EMPUJE</p>
+        <p class="lect"><b data-i="empuje">0</b> <span class="unidad">%</span></p>
+        <span class="tira centrada" aria-hidden="true"><i data-i="empuje-tira"></i></span>
+      </section>
+      <section class="inst inst-modo" aria-label="Turbo y crucero">
+        <p class="rotulo">MODO</p>
+        <p class="lampara" data-i="turbo">turbo</p>
+        <p class="lampara" data-i="crucero">crucero</p>
+      </section>
+      <section class="inst inst-actitud" aria-label="Actitud">
+        <p class="rotulo">ACTITUD</p>
+        <div class="horizonte" aria-hidden="true">
+          <div class="cielo" data-i="horizonte"><span class="linea-h"></span><span class="marca-h m1"></span><span class="marca-h m2"></span></div>
+          <span class="avion"></span>
+        </div>
+        <p class="lect mini"><span class="tenue">CAB</span> <b data-i="cabeceo">+00</b>°</p>
+      </section>
+      <section class="inst inst-rumbo" aria-label="Rumbo">
+        <p class="rotulo">RUMBO</p>
+        <div class="cinta" aria-hidden="true"><div class="cinta-dentro" data-i="cinta"></div><span class="indice-cinta"></span></div>
+        <p class="lect"><b data-i="rumbo">000</b>°</p>
+      </section>
+      <section class="inst inst-obj" aria-label="Distancia al objetivo">
+        <p class="rotulo">DIST. OBJETIVO</p>
+        <p class="lect"><b data-i="dist-obj">—</b></p>
+        <p class="lect mini tenue" data-i="nombre-obj">sin objetivo</p>
+      </section>
+    </div>
+
+    <section class="mandos" aria-label="Mandos de la nave">
+      <p class="rotulo">MANDOS</p>
+      <button type="button" class="ctrl mini" id="boton-crucero" data-accion="crucero" aria-pressed="false">Crucero <kbd>X</kbd></button>
+      <button type="button" class="ctrl mini" id="boton-salto" data-accion="salto" disabled>Salto al objetivo <kbd>J</kbd></button>
+      <button type="button" class="ctrl mini" id="boton-vista" data-accion="vista" aria-pressed="false">Tercera persona <kbd>V</kbd></button>
+      <button type="button" class="ctrl mini salir" id="salir-nave" data-ir="explorar">Salir de la nave <kbd>Esc</kbd></button>
+    </section>
+
+    <section class="caja-radar" aria-label="Radar: elige un astro para orientar la nave">
+      <p class="rotulo">RADAR <span class="tenue">· cenital</span></p>
+      <div class="radar" data-radar>
+        <svg class="radar-fondo" data-radar-fondo viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+          <circle cx="80" cy="80" r="74" class="borde-radar"/>
+          <path d="M80 6V154M6 80H154" class="cruz-radar"/>
+        </svg>
+        <span class="nave-radar" data-radar-nave aria-hidden="true"></span>
+        <span class="marca-radar" data-radar-marca aria-hidden="true" hidden></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Créditos -->
+  <button type="button" class="ctrl mini boton-creditos" id="boton-creditos" data-accion="creditos" aria-haspopup="dialog">Créditos</button>
+  <dialog class="creditos" id="creditos" aria-labelledby="creditos-titulo">
+    <h2 id="creditos-titulo" class="rotulo">CRÉDITOS</h2>
+    <ul>
+      <li><b>Texturas:</b> <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+      <li><b>Motor 3D:</b> <a href="https://threejs.org/">Three.js</a> (licencia MIT)</li>
+      <li><b>Fuentes:</b> IBM Plex Sans e IBM Plex Mono (licencia OFL)</li>
+      <li><b>Posiciones:</b> JPL/NASA, E. M. Standish, <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">«Approximate Positions of the Planets»</a>; Plutón, Ceres, Halley y sondas: <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a></li>
+      <li><b>Cinturón:</b> 63 977 asteroides reales (<a href="https://ssd.jpl.nasa.gov/tools/sbdb_query.html">NASA/JPL Small-Body Database</a>, H &lt; 15). Posiciones con sus elementos orbitales, sin perturbaciones</li>
+      <li><b>Lunas, planetas enanos y sondas:</b> sin texturas; sus tonos están hechos con código y no son mapas reales</li>
+    </ul>
+    <form method="dialog"><button type="submit" class="ctrl mini">Cerrar <kbd>Esc</kbd></button></form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Cáncer">
+  <rect width="300" height="300" rx="28" fill="#e0ebf6"/>
+  <circle cx="150" cy="120" r="88" fill="#3a6ea5"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 40 A12 12 0 1 1 18 40 A12 12 0 1 1 42 40"/>
+    <path d="M30 28 C55 10 85 18 92 36"/>
+    <path d="M82 60 A12 12 0 1 1 58 60 A12 12 0 1 1 82 60"/>
+    <path d="M70 72 C45 90 15 82 8 64"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#3a6ea5">Cáncer</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">21 jun – 22 jul · Agua</text>
+</svg>

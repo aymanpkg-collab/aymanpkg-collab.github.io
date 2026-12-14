@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El enigma de la Dama · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-texto" data-archivo="acertijo-lago.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/lago.png" alt="La Dama del Lago esperando tu respuesta" width="1200" height="600" />
+        <figcaption class="etiqueta">Acertijo</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>El enigma de la Dama</h1>
+        <p>La Dama extiende la mano y sobre el agua aparecen tres imágenes hechas de luz: un <strong>reloj</strong>, una <strong>veleta</strong> y un <strong>calendario</strong>. Giran despacio a tu alrededor mientras ella recita su enigma:</p>
+        <blockquote class="enigma">«Tengo agujas y no sé coser, tengo números y no sé leer. ¿Qué soy?»</blockquote>
+        <h2 class="pregunta">Escribe tu respuesta</h2>
+        <p class="palabras">Opciones: <span class="palabra">reloj</span> <span class="palabra">veleta</span> <span class="palabra">calendario</span></p>
+        <form class="respuesta" data-respuestas='{"reloj":"espada-lago.html","veleta":"fallo-lago.html","calendario":"final-lago.html"}' autocomplete="off">
+          <label for="respuesta" class="oculto">Tu respuesta</label>
+          <input type="text" id="respuesta" name="respuesta" placeholder="Escribe aquí…" spellcheck="false" />
+          <button type="submit" class="boton">Responder a la Dama</button>
+        </form>
+        <p class="aviso" role="status" data-aviso="La Dama espera una de estas tres palabras: <strong>reloj</strong>, <strong>veleta</strong> o <strong>calendario</strong>."></p>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

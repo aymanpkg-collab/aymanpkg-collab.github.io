@@ -1,0 +1,188 @@
+/* Intro, cinemática de victoria, mundo vivo y derrota */
+
+/* Durante las escenas se esconde la interfaz y queda solo el escenario */
+.barra, .dock, .lado, #panel-estado, .pistas, .linea-aviso, #probar { transition: opacity .6s, visibility 0s; }
+.sin-interfaz :is(.barra, .dock, .lado, #panel-estado, .pistas, .linea-aviso, #probar) {
+  opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s;
+}
+body.sin-interfaz { overflow: hidden; }
+
+/* ---------- intro ---------- */
+#intro {
+  position: fixed; inset: 0; z-index: 50; overflow: auto;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px;
+  padding: 40px 6vw 40px 42vw;
+  background: linear-gradient(90deg, #0c042400 18%, #0c0424cc 52%, #0c0424ee);
+}
+#intro h2 {
+  margin: 0; font: 700 clamp(34px, 5vw, 64px) "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  letter-spacing: .06em;
+  background: linear-gradient(#fff6cc, #ffd36b 55%, #c98a1e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#intro p { margin: 0; max-width: 34em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; animation: aparece 1s both; }
+#intro p:nth-of-type(2) { animation-delay: 1.3s; }
+#intro p:nth-of-type(3) { animation-delay: 2.6s; }
+#intro b { color: #ffd36b; }
+.intro-botones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px; }
+@keyframes aparece { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+.en-intro :is(.cofre, .pedestal) { opacity: 0; }
+.en-intro .mago { left: 13%; scale: 1.5; }
+
+/* ---------- escenario de la cinemática ---------- */
+#cine { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.banda { position: absolute; left: 0; right: 0; height: 9vh; background: #060212; animation: banda .7s both; }
+.banda.arriba { top: 0; transform-origin: top; }
+.banda.abajo { bottom: 0; transform-origin: bottom; }
+@keyframes banda { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+#cine-texto {
+  position: absolute; left: 4vw; right: 4vw; bottom: 12.5vh; text-align: center;
+  font: 700 clamp(21px, 2.6vw, 36px) "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  letter-spacing: .04em; color: #fff3cf;
+  text-shadow: 0 0 4px #1c0f45, 0 2px 8px #1c0f45, 0 0 22px #1c0f45;
+}
+#saltar { position: absolute; right: 24px; bottom: calc(4.5vh - 17px); pointer-events: auto; }
+#destello {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at 50% 42%, #fffdf0, #ffe9b0 45%, #ffce7a);
+}
+
+/* La cámara: se acerca al cofre y después sube para enseñar el valle */
+#mundo {
+  transform-origin: 50% 60%;
+  transition: scale 2.6s cubic-bezier(.4, 0, .2, 1), translate 3s cubic-bezier(.4, 0, .2, 1);
+}
+#torre {
+  transform-origin: 50% 60%;
+  transition: transform .25s ease-out, scale 2.6s cubic-bezier(.4, 0, .2, 1), translate 3s cubic-bezier(.4, 0, .2, 1);
+}
+.cofre, .pedestal { transition: translate 2.4s cubic-bezier(.5, 0, .4, 1), opacity 1s; }
+.cine-cerca :is(#mundo, #torre) { scale: 1.07; }
+.en-cine .parte { transition: none; }
+.en-cine .parte:is(.nubes, #niebla) { transition: filter 1.2s; }
+.cine-alto #mundo { translate: 0 10vh; } /* el hueco de arriba lo tapa la banda */
+.cine-alto #torre { translate: 0 46vh; }
+.cine-alto :is(.cofre, .pedestal) { translate: 0 72vh; opacity: 0; }
+/* En la subida el mago va por delante del cofre */
+.mago { transition: translate 2.2s cubic-bezier(.4, 0, .2, 1), scale 2.2s, filter 2s, opacity 2s; }
+.cine-ascenso .mago { translate: var(--ida); scale: var(--tam); z-index: 3; }
+
+#sombra-mago { transition: opacity .8s; }
+.cine-ascenso #sombra-mago { opacity: 0; }
+
+/* Luz de amanecer: tenue al acabar y más intensa en los fuegos, para que resalten */
+#alba {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.6s;
+  background: linear-gradient(#4a33a8 8%, #8d55b4 28%, #e88aa0 46%, #ffc890 70%);
+  mix-blend-mode: multiply; /* tiñe el paisaje sin lavar sus colores */
+}
+.mundo-vivo #alba { opacity: .16; }
+.cine-final #alba { opacity: .95; }
+
+/* ---------- cofre que se abre ---------- */
+#tapa { transform-origin: 230px 108px; transition: transform .35s ease-in; }
+#tapa-abierta { transform-origin: 230px 106px; transform: scaleY(0); transition: transform .3s ease-in; }
+.cofre-abierto #tapa { transform: scaleY(0); }
+.cofre-abierto #tapa-abierta { transform: scaleY(1); transition: transform .5s cubic-bezier(.2, 1.4, .5, 1) .33s; }
+#columna {
+  position: absolute; left: 13%; right: 13%; bottom: 65%; height: 110vh; pointer-events: none;
+  transform-origin: bottom; transform: scale(.3, 0); opacity: 0;
+  background: linear-gradient(to top, #fff6d0 0, #ffd98acc 14%, #ffd36b77 55%, #ffd36b00);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 28% 72%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 28% 72%, #0000);
+  transition: transform 1.3s cubic-bezier(.2, .8, .2, 1) .4s, opacity 1.2s;
+}
+.cofre-abierto #columna { transform: none; opacity: 1; }
+.mundo-vivo #columna { opacity: .4; transform: scale(1, .4); }
+
+/* ---------- círculos de runas alrededor del mago ---------- */
+#aureola { position: fixed; z-index: 2; width: 0; height: 0; pointer-events: none; }
+.circulo {
+  --lado: min(76vh, 108vw);
+  position: absolute; left: calc(var(--lado) / -2); top: calc(var(--lado) / -2);
+  width: var(--lado); height: var(--lado); overflow: visible;
+  fill: none; stroke: #ffe08a; stroke-width: 1.6; stroke-linecap: round;
+  animation: gira 16s linear infinite, circulo-entra 1.4s cubic-bezier(.2, .8, .3, 1) calc(.9s + var(--n) * .45s) both;
+}
+.circulo.al-reves { stroke: #e2c8ff; animation-direction: reverse, normal; animation-duration: 22s, 1.4s; }
+@keyframes gira { to { rotate: 360deg; } }
+@keyframes circulo-entra { from { opacity: 0; scale: 2; } to { opacity: .95; scale: 1; } }
+
+/* ---------- vida del mundo restaurado ---------- */
+#flores, #vida, #arcoiris, #rayos-sol { opacity: 0; transition: transform .25s ease-out, opacity 1s; }
+.con-flores #flores, .con-vida #vida { opacity: 1; }
+.con-vida #rayos-sol { opacity: 1; transition-duration: .25s, 3s; }
+.con-vida #nubes { opacity: .6; }
+.con-arcoiris #arcoiris { opacity: .45; transition: opacity 2.5s .5s; }
+.brote { transform: scale(0); transition: transform .7s cubic-bezier(.2, 1.6, .5, 1) calc(.3s + var(--n) * .07s); }
+.con-flores .brote { transform: scale(1); }
+.humo { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.con-vida .humo { animation: humo 4.5s linear calc(var(--n) * 1.5s) infinite; }
+@keyframes humo {
+  0% { opacity: 0; transform: none; }
+  20% { opacity: .65; }
+  100% { opacity: 0; transform: translate(14px, -42px) scale(2.6); }
+}
+.ave { fill: none; stroke: #2b2350; stroke-width: 2.4; stroke-linecap: round; }
+.con-vida .ave { animation: vuela 22s linear calc(var(--n) * -.7s) infinite; }
+@keyframes vuela {
+  from { transform: translate(-260px, 30px); }
+  50% { transform: translate(560px, -34px); }
+  to { transform: translate(1460px, 12px); }
+}
+.mundo-vivo #estado img { animation: premio .9s cubic-bezier(.2, 1.5, .5, 1) both; }
+@keyframes premio { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+
+/* Ventana baja: que el panel del resultado no tape el sombrero */
+@media (max-height: 700px) and (min-width: 1101px) { .mundo-vivo .mago { height: 205px; } }
+
+/* ---------- derrota ---------- */
+#halo, #gema-vara { transition: opacity 1.4s; }
+.derrota #halo { animation: none; opacity: 0; }
+.derrota #gema-vara { opacity: .25; }
+.derrota #cabeza { animation: none; transform: rotate(5deg) translateY(7px); transition: transform 1.6s; }
+.motas { transition: opacity 1.5s; }
+.derrota .motas { opacity: 0; }
+/* Cinemática de derrota: el mago se vuelve piedra y el mundo se apaga */
+#grietas { opacity: 0; transition: opacity 2s; }
+.mago-piedra .mago { filter: grayscale(1) brightness(.8); }
+.mago-piedra #grietas { opacity: .8; }
+.mago-piedra #tunica { animation-play-state: paused; }
+.cine-caida .parte { transition: filter 1.3s; }
+.parte.apagada { filter: grayscale(1) brightness(.2); }
+.cine-caida.cine-alto .mago { translate: 0 72vh; opacity: 0; }
+#noche {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s;
+  background: radial-gradient(circle at 50% 46%, #120a2c, #030108 55%);
+}
+.cine-noche #noche { opacity: 1; }
+#chispa {
+  position: absolute; left: 50%; top: 46%; width: 180px; height: 180px; margin: -90px; opacity: 0; scale: .2;
+  background: radial-gradient(#fff, #ffe08a 8%, #ffb02e66 25%, #ffb02e00 65%);
+  transition: opacity 1.5s 1.6s, scale 2.6s 1.6s;
+}
+.cine-noche #chispa { opacity: 1; scale: 1; }
+
+/* ---------- móvil: el altar se fija a la pantalla durante las escenas ---------- */
+@media (max-width: 1100px) {
+  .sin-interfaz .altar { position: fixed; z-index: 2; left: 0; right: 0; bottom: 17vh; margin: auto; padding: 0 10px; }
+  #intro {
+    justify-content: flex-start; align-items: center; text-align: center; padding: 64px 24px 24px;
+    background: linear-gradient(#0c0424ee 45%, #0c042433);
+  }
+  .intro-botones { justify-content: center; }
+  .en-intro .altar { bottom: 8vh; }
+  .en-intro .mago { left: calc(50% - 36px); scale: 1.8; bottom: 40px; }
+  #saltar { right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mundo, #torre, .cofre, .pedestal, .mago, #tapa, #tapa-abierta, .brote, .derrota #cabeza { transition: none !important; }
+  .en-cine .parte, #noche { transition: filter 1.2s, opacity 1.2s; }
+  #chispa, #grietas { transition: none; }
+  .con-vida .ave, .con-vida .humo, .banda, #intro p, .mundo-vivo #estado img { animation: none !important; }
+  .con-vida .humo { opacity: .3; transform: translate(4px, -10px); }
+  .con-vida .ave { transform: translate(calc(var(--n) * 90px), 0); }
+  #columna { transition: opacity 1.2s; }
+  #flores, #vida, #arcoiris, #rayos-sol { transition: opacity 1s; }
+}

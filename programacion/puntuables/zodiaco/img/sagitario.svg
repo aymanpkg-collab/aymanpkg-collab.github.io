@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Sagitario">
+  <rect width="300" height="300" rx="28" fill="#fde8e1"/>
+  <circle cx="150" cy="120" r="88" fill="#e4572e"/>
+  <g transform="translate(96 66) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 85 L85 15"/>
+    <path d="M55 15 L85 15 L85 45"/>
+    <path d="M30 50 L50 70"/>
+  </g>
+  <text x="150" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e4572e">Sagitario</text>
+  <text x="150" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#444">22 nov – 21 dic · Fuego</text>
+</svg>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La ventisca · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="ventisca.html" data-total-finales="12" data-dano="1" data-motivo="La ventisca de Vyrnax">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/montanas.png" alt="Las montañas nevadas azotadas por la ventisca" width="1200" height="600" />
+        <figcaption class="etiqueta">Tropiezo</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>La ventisca</h1>
+        <p>«¿Un zafiro? ¡Azul como el hielo que tanto odio!», ruge Vyrnax. No te ataca, pero bate las alas con tanta fuerza que una ventisca te saca de la cueva y te arrastra montaña abajo entre remolinos de nieve.</p>
+        <p>Cuando el viento por fin se calma, no sabes dónde estás. Tienes los dedos helados y la capa cubierta de escarcha. Entre la niebla blanca distingues, muy cerca, el brillo plateado de un lago. En tu bolsillo sigue el mapa de Maela, arrugado y húmedo, pero todavía legible.</p>
+        <h2 class="pregunta">¿Qué haces?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1 o 2.</p>
+        <nav class="decisiones">
+          <a class="decision" href="lago.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Caminar hacia el brillo del lago</strong><small>Está muy cerca</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="mapa.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Sacar el mapa y elegir otro camino</strong><small>Volver a orientarte</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

@@ -1,0 +1,415 @@
+/* Web principal: diseño A2 · Observatorio (viene de pruebas-diseno/a2-observatorio/estilo.css, sin la nave) */
+
+/* Fuentes libres (OFL) de assets/fuentes */
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fuentes/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fuentes/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fuentes/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fuentes/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --negro: #000;
+  --tinta: #d9dee4;
+  --tenue: #8a949e;      /* 6,4:1 sobre negro */
+  --ambar: #ffb547;
+  --cian: #5fd7e8;
+  --linea: rgba(95, 215, 232, 0.35);
+  --fondo-panel: rgba(0, 0, 0, 0.82);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* Base: lienzo a pantalla completa */
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--negro); }
+body { color: var(--tinta); font: 400 14px/1.45 var(--sans); }
+#lienzo { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; touch-action: none; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#etiqueta, #resalte { position: fixed; left: 0; top: 0; pointer-events: none; }
+.mono, .num, kbd, .lectura, .rotulo, td, output { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tenue { color: var(--tenue); }
+.ambar { color: var(--ambar); }
+b { font-weight: 600; }
+a { color: var(--cian); }
+
+/* Marco con reglas */
+.marco { position: fixed; inset: 0; pointer-events: none; }
+.regla { position: absolute; opacity: 0.6; }
+.regla-sup { left: 24px; right: 24px; top: 0; height: 8px;
+  background: repeating-linear-gradient(90deg, var(--linea) 0 1px, transparent 1px 10px),
+              repeating-linear-gradient(90deg, var(--cian) 0 1px, transparent 1px 50px);
+  background-size: 100% 4px, 100% 8px; background-repeat: no-repeat; }
+.regla-izq { top: 24px; bottom: 24px; left: 0; width: 8px;
+  background: repeating-linear-gradient(180deg, var(--linea) 0 1px, transparent 1px 10px),
+              repeating-linear-gradient(180deg, var(--cian) 0 1px, transparent 1px 50px);
+  background-size: 4px 100%, 8px 100%; background-repeat: no-repeat; }
+.esq { position: absolute; width: 14px; height: 14px; border: 0 solid var(--ambar); }
+.esq-1 { left: 14px; top: 14px; border-width: 1px 0 0 1px; }
+.esq-2 { right: 14px; top: 14px; border-width: 1px 1px 0 0; }
+.esq-3 { left: 14px; bottom: 14px; border-width: 0 0 1px 1px; }
+.esq-4 { right: 14px; bottom: 14px; border-width: 0 1px 1px 0; }
+
+/* Cabecera y lecturas */
+.cabecera { position: fixed; left: 32px; top: 22px; pointer-events: none; z-index: 2; }
+.marca { margin: 0; font: 600 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.marca .tenue { font-weight: 400; }
+.lectura { margin: 8px 0 0; display: flex; gap: 18px; font-size: 12px; color: var(--tenue); }
+.lectura b { color: var(--cian); font-weight: 400; }
+
+/* Botones: rectángulos de 1 px, sin redondeo */
+button, .ctrl { font: inherit; color: inherit; background: none; cursor: pointer; }
+.ctrl { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--linea); background: var(--fondo-panel);
+  font: 400 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  transition: border-color 120ms ease, color 120ms ease, transform 120ms var(--ease-out); }
+.ctrl:active { transform: scale(0.97); }
+.ctrl .valor { color: var(--ambar); }
+.ctrl.mini { height: 24px; padding: 0 8px; font-size: 11px; white-space: nowrap; }
+.ctrl[aria-pressed="true"] { border-color: var(--cian); color: var(--cian); }
+.ctrl:disabled { opacity: 0.45; cursor: default; }
+.ctrl:disabled:active { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ctrl:not(:disabled):hover { border-color: var(--cian); }
+}
+:focus-visible { outline: 1px solid var(--ambar); outline-offset: 3px; }
+kbd { font-size: 11px; padding: 1px 4px; border: 1px solid currentColor; color: var(--tenue); }
+
+/* Selector de modos */
+.momentos { position: fixed; top: 22px; right: 32px; display: flex; z-index: 2; }
+.momentos button { height: 30px; padding: 0 12px; border: 1px solid var(--linea); margin-left: -1px;
+  background: var(--fondo-panel); font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+  transition: color 120ms ease, background-color 120ms ease; }
+.momentos .num { color: var(--tenue); margin-right: 6px; }
+.momentos [aria-current="true"] { background: var(--ambar); color: #000; border-color: var(--ambar); position: relative; }
+.momentos [aria-current="true"] .num { color: #000; }
+.momentos button:disabled { color: var(--tenue); cursor: default; }
+.momentos button:disabled .tenue { font-size: 10px; }
+
+/* Control del tiempo, arriba en el centro */
+.tiempo { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 4px 0 10px;
+  border: 1px solid var(--linea); background: var(--fondo-panel); }
+/* El modo («AHORA · tiempo real») cuelga debajo de la caja, para que la caja no crezca */
+.tiempo .rotulo { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; }
+.tiempo .momento { margin: 0; display: flex; gap: 6px; }
+.tiempo output { font-size: 14px; color: var(--ambar); font-variant-numeric: tabular-nums; }
+/* En «Ahora» el rótulo se destaca: es la posición real de este momento */
+.tiempo[data-modo="ahora"] .rotulo { color: var(--ambar); }
+/* Aviso fuera del rango de la tabla de JPL, debajo del modo */
+.tiempo .aviso-rango { position: absolute; top: calc(100% + 22px); left: 50%; transform: translateX(-50%); margin: 0;
+  white-space: nowrap; font: 400 10px/1 var(--mono); letter-spacing: 0.04em; color: var(--ambar); opacity: 0.8; }
+.tiempo .aviso-rango[hidden] { display: none; }
+.botones-tiempo { display: flex; gap: 3px; }
+/* Con seis botones la barra no cabe centrada entre la cabecera y los modos: se pega a los modos y se compacta */
+@media (min-width: 1100px) {
+  .tiempo { left: auto; right: 318px; transform: none; gap: 8px; }
+  /* La lectura no se mete debajo de la barra del tiempo (unos 550 px): si no cabe, pasa a dos líneas */
+  .lectura { flex-wrap: wrap; row-gap: 6px; max-width: calc(100vw - 920px); }
+}
+.botones-tiempo .ctrl.mini { padding: 0 6px; letter-spacing: 0.03em; }
+.tiempo output { font-size: 13px; }
+
+/* Paneles: aparecen con un barrido (clip-path) */
+.panel, .marco { transition: opacity 180ms var(--ease-out), clip-path 260ms var(--ease-out), visibility 0s; }
+[data-panel][aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 140ms ease, clip-path 140ms ease, visibility 0s 140ms; }
+
+/* 1 · Barra de exploración */
+.barra { position: fixed; left: 32px; bottom: 28px; display: flex; gap: 8px; align-items: center; clip-path: inset(0); }
+.barra[aria-hidden="true"] { clip-path: inset(0 100% 0 0); }
+.ayuda { margin: 0 0 0 12px; font: 400 11px/1 var(--mono); color: var(--tenue); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Resalte: cuatro corchetes de retícula alrededor del astro */
+#resalte { width: 0; height: 0; opacity: 0; transition: opacity 120ms ease; z-index: 1; }
+#resalte.visible { opacity: 1; }
+#resalte i { position: absolute; width: 8px; height: 8px; border: 0 solid var(--ambar); }
+#resalte i:nth-child(1) { left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); border-width: 1px 0 0 1px; }
+#resalte i:nth-child(2) { left: calc(var(--r) - 8px); top: calc(-1 * var(--r)); border-width: 1px 1px 0 0; }
+#resalte i:nth-child(3) { left: calc(-1 * var(--r)); top: calc(var(--r) - 8px); border-width: 0 0 1px 1px; }
+#resalte i:nth-child(4) { left: calc(var(--r) - 8px); top: calc(var(--r) - 8px); border-width: 0 1px 1px 0; }
+#etiqueta { opacity: 0; transition: opacity 120ms ease; font: 400 12px/1.3 var(--mono); white-space: nowrap; z-index: 1; }
+#etiqueta.visible { opacity: 1; }
+#etiqueta > * { position: absolute; left: 0; }
+#etiqueta .linea { width: 1px; height: 22px; bottom: 0; background: var(--ambar); }
+#etiqueta [data-nombre] { bottom: 30px; left: 8px; color: var(--ambar); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+#etiqueta .pista { bottom: 14px; left: 8px; color: var(--tenue); font-size: 11px; }
+
+/* Rótulos de los astros: un aro fino y el nombre al lado */
+.rotulos { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.rotulo-astro { position: absolute; left: 0; top: 0; width: 0; height: 0; color: var(--cian); font: 400 10px/1 var(--mono);
+  letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.rotulo-astro.oculto { display: none; }
+.rotulo-astro .aro { position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r));
+  border: 1px solid var(--linea); border-radius: 50%; box-sizing: border-box; }
+.rotulo-astro .nombre { position: absolute; left: calc(var(--r) + 4px); top: calc(-5px + var(--desp, 0px)); padding: 1px 3px; background: rgba(0, 0, 0, 0.55); }
+.rotulo-astro[data-astro="sol"] { color: var(--ambar); }
+body[data-escala="real"] .rotulo-astro .aro { border-color: var(--cian); }
+.rotulo-astro .lunas { color: var(--tenue); }
+.rotulo-astro.en-sistema .lunas { display: none; }
+.rotulo-astro[data-clase="luna"] { color: var(--tinta); }
+.rotulo-astro[data-clase="sonda"], .rotulo-astro[data-clase="cometa"] { color: var(--ambar); }
+
+/* Zoom por niveles: entrar y salir del sistema de un planeta */
+.ctrl[hidden] { display: none; }
+.ctrl.sistema { border-color: var(--ambar); }
+.ficha-cab .sistema { margin-top: 10px; }
+body[data-estado="ficha"] .rotulos { opacity: 0.5; }
+
+/* 2 · Ficha: hoja de datos a la derecha */
+.ficha { position: fixed; top: 70px; right: 32px; bottom: 28px; width: 380px; display: flex; flex-direction: column;
+  border: 1px solid var(--linea); background: var(--fondo-panel); clip-path: inset(0); z-index: 3; }
+.ficha[aria-hidden="true"] { clip-path: inset(0 0 0 100%); }
+body[data-anterior="explorar"] .ficha:not([aria-hidden="true"]) { transition-delay: 700ms; } /* espera a que la cámara llegue */
+.ficha.cambio .ficha-cab, .ficha.cambio .ficha-cuerpo { animation: lectura 260ms steps(4, end); }
+@keyframes lectura { from { opacity: 0.2; } }
+.ficha-cab { position: relative; padding: 16px 18px 14px; border-bottom: 1px solid var(--linea); }
+.ficha-cab p { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.ficha h2 { margin: 4px 0 0; font: 600 30px/1.1 var(--sans); letter-spacing: -0.01em; color: #fff; }
+.ficha h2:focus { outline: none; }
+.ficha h2:focus-visible { outline: 1px solid var(--ambar); }
+.cerrar { position: absolute; top: 14px; right: 14px; height: 28px; }
+.indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--linea); }
+.indice li + li { border-left: 1px solid var(--linea); }
+.indice li[hidden] { display: none; }
+.indice a { display: block; padding: 10px 12px; color: var(--tinta); text-decoration: none; font-size: 12px; transition: color 120ms ease; }
+.indice a:hover { color: var(--ambar); }
+.indice .num, h3 .num { display: block; color: var(--cian); font-size: 11px; margin-bottom: 2px; }
+.ficha-cuerpo { overflow: auto; padding: 4px 18px 18px; scroll-behavior: smooth; }
+.ficha section { padding: 14px 0; border-bottom: 1px dashed rgba(138, 148, 158, 0.35); }
+.ficha section:last-child, .ficha section:has(+ section[hidden]) { border-bottom: 0; }
+.ficha h3 { margin: 0 0 8px; font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ambar); }
+.ficha h3 .num { display: inline; margin-right: 8px; }
+.ficha p, .ficha li { margin: 0; color: var(--tinta); }
+.ficha .nota { margin-top: 10px; padding-left: 10px; border-left: 1px solid var(--ambar); color: var(--tenue); font-size: 13px; }
+.ficha .nota:empty { display: none; }
+.ficha-cuerpo ul { margin: 0; padding-left: 16px; }
+.ficha-cuerpo li + li { margin-top: 6px; }
+.ficha-cuerpo li::marker { content: "— "; color: var(--tenue); }
+.datos { width: 100%; border-collapse: collapse; font-size: 13px; }
+.datos th { text-align: left; font-weight: 400; color: var(--tenue); padding: 5px 0; }
+.datos td { text-align: right; padding: 5px 0 5px 10px; color: #fff; white-space: nowrap; }
+.datos td:last-child { text-align: left; color: var(--tenue); width: 1%; font-size: 12px; }
+.datos th { vertical-align: top; }
+.datos td { vertical-align: top; }
+.datos tr + tr { border-top: 1px solid rgba(95, 215, 232, 0.15); }
+.datos caption { caption-side: top; text-align: left; padding-bottom: 6px; color: var(--tenue); font: 400 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.datos thead th { padding: 0 0 4px; font: 400 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--linea); }
+.datos thead th:nth-child(2) { text-align: right; }
+.datos td:last-child, .datos thead th:last-child { padding-left: 6px; }
+.datos .aclara { display: block; font-size: 11px; line-height: 1.25; color: var(--tenue); opacity: 0.85; }
+.datos .aclara::before { content: "· "; }
+.ficha .comparado { margin-top: 10px; font-size: 13px; }
+.ficha .comparado:empty { display: none; }
+.ficha .comparado b { color: var(--cian); font-weight: 600; }
+
+/* Pie de la ficha: tipo y fuente, en pequeño */
+.ficha-pie { padding-top: 12px; }
+.ficha-pie dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 11px; line-height: 1.4; color: var(--tenue); }
+.ficha-pie dt { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.ficha-pie dt::after { content: ":"; }
+.ficha-pie dd { margin: 0; }
+
+/* Créditos */
+.rotulo { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.1em; color: var(--cian); }
+.boton-creditos { position: fixed; right: 32px; bottom: 28px; transition: opacity 140ms ease, visibility 0s; }
+/* Con la ficha abierta, el botón quedaría debajo de ella */
+body[data-estado="ficha"] .boton-creditos { opacity: 0; visibility: hidden; }
+.creditos { position: fixed; inset: auto 32px 62px auto; margin: 0; width: 360px; padding: 14px 16px;
+  border: 1px solid var(--linea); background: rgba(0, 0, 0, 0.92); color: var(--tinta); font-size: 13px; }
+.creditos[open] { animation: barrido 220ms var(--ease-out); }
+@keyframes barrido { from { clip-path: inset(100% 0 0 0); opacity: 0.4; } to { clip-path: inset(0); opacity: 1; } }
+.creditos::backdrop { background: rgba(0, 0, 0, 0.25); }
+.creditos h2 { font-weight: 400; }
+.creditos ul { margin: 0 0 12px; padding-left: 16px; }
+.creditos li + li { margin-top: 6px; }
+.creditos li::marker { content: "— "; color: var(--tenue); }
+.creditos b { color: var(--ambar); font-weight: 400; font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+.creditos form { display: flex; justify-content: flex-end; }
+
+/* ---------- 3 · Nave (del A2: pruebas-diseno/a2-observatorio/estilo.css) ---------- */
+.ctrl.principal { border-color: var(--ambar); color: var(--ambar); }
+@media (hover: hover) and (pointer: fine) { .ctrl.principal:hover { background: rgba(255, 181, 71, 0.1); } }
+.lectura[data-lectura="nave"] { display: none; }
+body[data-estado="nave"] .lectura[data-lectura="explorar"], body[data-origen="nave"] .lectura[data-lectura="explorar"] { display: none; }
+body[data-estado="nave"] .lectura[data-lectura="nave"], body[data-origen="nave"] .lectura[data-lectura="nave"] { display: flex; }
+body[data-estado="nave"] .boton-creditos, body[data-origen="nave"] .boton-creditos { opacity: 0; visibility: hidden; }
+body[data-origen="nave"] .ficha { top: 84px; bottom: 170px; }
+body[data-anterior="nave"] .ficha:not([aria-hidden="true"]) { transition-delay: 0s; }
+
+/* Cabina: chapa oscura con filos de 1 px que no se deforman al estirar el SVG */
+.cabina { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  transition: opacity 180ms var(--ease-out), visibility 0s; }
+.cabina .chapa path { fill: rgba(4, 7, 10, 0.9); }
+.cabina .filo path { fill: none; stroke: var(--linea); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cabina .acento path { fill: none; stroke: var(--ambar); stroke-opacity: 0.55; stroke-width: 1; vector-effect: non-scaling-stroke; }
+body[data-origen="nave"] .cabina { opacity: 0.7; }
+
+/* Marcador del objetivo: corchetes sobre el astro o flecha en el borde si está fuera */
+.marcadores { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+body:not([data-estado="nave"]) .marcadores { display: none; }
+.marcador { position: absolute; left: 0; top: 0; width: 0; height: 0; color: var(--ambar); font: 400 11px/1.2 var(--mono); white-space: nowrap; }
+.marcador[hidden] { display: none; }
+.marcador .esquinas i { position: absolute; width: 7px; height: 7px; border: 0 solid currentColor; }
+.marcador .esquinas i:nth-child(1) { left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); border-width: 1px 0 0 1px; }
+.marcador .esquinas i:nth-child(2) { left: calc(var(--r) - 7px); top: calc(-1 * var(--r)); border-width: 1px 1px 0 0; }
+.marcador .esquinas i:nth-child(3) { left: calc(-1 * var(--r)); top: calc(var(--r) - 7px); border-width: 0 0 1px 1px; }
+.marcador .esquinas i:nth-child(4) { left: calc(var(--r) - 7px); top: calc(var(--r) - 7px); border-width: 0 1px 1px 0; }
+.marcador .texto { display: none; position: absolute; left: -40px; top: 12px; width: 80px; text-align: center; letter-spacing: 0.06em; padding: 2px 4px; background: rgba(0, 0, 0, 0.7); }
+.marcador .texto b { font-weight: 600; text-transform: uppercase; }
+.marcador .texto span { display: block; color: var(--tinta); }
+.marcador .flecha { display: none; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; }
+.marcador .flecha::before { content: ""; position: absolute; left: 3px; top: 1px; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
+.marcador.fuera .esquinas { display: none; }
+.marcador.fuera .flecha, .marcador.fuera .texto { display: block; }
+
+/* Efecto del salto: estelas radiales (la opacidad la pone main.js) */
+.salto { position: fixed; inset: 0; pointer-events: none; opacity: 0; visibility: hidden;
+  background: repeating-conic-gradient(from 0deg, rgba(217, 222, 228, 0.55) 0 0.35deg, transparent 0.35deg 4.7deg);
+  mask: radial-gradient(circle, transparent 12%, #000 55%); }
+.salto.activo { visibility: visible; }
+
+/* HUD */
+.hud { position: fixed; inset: 0; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hud .mira, .hud .proximidad { pointer-events: none; }
+.mira { position: fixed; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; }
+.mira .anillo { position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(var(--ambar) 0 0.6deg, transparent 0.6deg 10deg);
+  mask: radial-gradient(circle, transparent 54px, #000 55px, #000 60px, transparent 60px); opacity: 0.7; }
+.mira .cruz-h, .mira .cruz-v { position: absolute; background: var(--ambar); }
+.mira .cruz-h { left: -30px; right: -30px; top: 59.5px; height: 1px; mask: linear-gradient(90deg, #000 0 35%, transparent 35% 65%, #000 65%); }
+.mira .cruz-v { top: -30px; bottom: -30px; left: 59.5px; width: 1px; mask: linear-gradient(180deg, #000 0 35%, transparent 35% 65%, #000 65%); }
+.mira .punto { position: absolute; left: 58px; top: 58px; width: 3px; height: 3px; background: var(--ambar); }
+body[data-apunta] .mira .anillo { opacity: 1; }
+
+.objetivo { position: fixed; left: calc(50% + 110px); top: calc(50% - 110px); width: 230px; padding: 12px 14px;
+  border: 1px solid var(--linea); background: var(--fondo-panel); transition: border-color 120ms ease; }
+.objetivo::before { content: ""; position: absolute; left: -50px; top: 100px; width: 50px; height: 1px; background: var(--linea); transform-origin: right; transform: rotate(-35deg); }
+.objetivo[data-astro] { border-color: var(--ambar); }
+.objetivo[data-astro]::before { background: var(--ambar); }
+.objetivo .rotulo { color: var(--ambar); }
+.objetivo .nombre { margin: 0 0 8px; font: 600 22px/1 var(--sans); color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+.objetivo:not([data-astro]) .nombre { color: var(--tenue); font-size: 16px; }
+.objetivo dl { margin: 0; font-size: 12px; }
+.objetivo dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid rgba(255, 181, 71, 0.2); }
+.objetivo dt { color: var(--tenue); }
+.objetivo dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.aviso { margin: 10px 0 0; font: 400 12px/1.2 var(--mono); color: var(--tenue); }
+.objetivo[data-astro] .aviso { color: var(--ambar); }
+.aviso kbd { color: var(--ambar); }
+.objetivo.cambio .nombre, .objetivo.cambio dd { animation: lectura 260ms steps(4, end); }
+
+/* Aviso de proximidad, justo encima de la consola */
+.proximidad { position: fixed; left: 50%; top: 470px; transform: translateX(-50%); margin: 0; padding: 6px 14px;
+  border: 1px solid #ff6b5a; background: rgba(40, 6, 4, 0.85); color: #ff6b5a;
+  font: 600 12px/1 var(--mono); letter-spacing: 0.12em; white-space: nowrap; }
+.proximidad:empty { display: none; }
+.proximidad.parpadeo { animation: parpadeo 900ms steps(2, jump-none) infinite; }
+@keyframes parpadeo { 50% { border-color: transparent; } }
+
+/* Ayuda de teclas: tira bajo el borde superior del parabrisas (debajo del control del tiempo) */
+.teclas { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; }
+.teclas ul { display: flex; gap: 12px; margin: 0; padding: 4px 10px; list-style: none; border: 1px solid var(--linea); background: var(--fondo-panel);
+  font: 400 11px/1.4 var(--mono); color: var(--tinta); white-space: nowrap; }
+.teclas li { display: flex; gap: 3px; align-items: center; }
+.teclas kbd { padding: 0 3px; }
+.teclas [aria-expanded="false"] + ul { display: none; }
+
+/* Consola inferior con instrumentos */
+.consola { position: fixed; left: calc(50% - 410px); bottom: 14px; width: 820px; height: 122px;
+  display: grid; grid-template-columns: 150px 120px 92px 110px 1fr 150px; }
+.inst { padding: 8px 12px; border-left: 1px solid var(--linea); min-width: 0; }
+.inst:last-child { border-right: 1px solid var(--linea); }
+.inst p { margin: 0; }
+.lect { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--tenue); white-space: nowrap; }
+.lect b { color: var(--ambar); font-size: 24px; font-weight: 400; }
+.lect.mini b { font-size: 13px; }
+.inst-obj .lect b { font-size: 16px; }
+.inst-obj .lect.mini { margin-top: 6px; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+.unidad { font-size: 12px; }
+.tira { position: relative; display: block; height: 8px; margin-top: 10px; border: 1px solid var(--linea);
+  background: repeating-linear-gradient(90deg, transparent 0 11px, var(--linea) 11px 12px); }
+.tira i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--cian); transform-origin: left; transform: scaleX(0); }
+.tira.centrada::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--tinta); }
+.tira.centrada i { left: 50%; width: 50%; }
+.lampara { display: block; margin-top: 8px !important; padding: 5px 4px; border: 1px solid var(--linea); color: var(--tenue);
+  font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-align: center; text-transform: uppercase; }
+.lampara.encendida { border-color: var(--ambar); background: var(--ambar); color: #000; }
+.inst-actitud { display: grid; justify-items: center; }
+.inst-actitud .rotulo { justify-self: start; }
+.horizonte { position: relative; width: 66px; height: 66px; border-radius: 50%; border: 1px solid var(--linea); overflow: hidden; background: #000; }
+.cielo { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; }
+.cielo::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; bottom: 0; background: rgba(255, 181, 71, 0.16); }
+.linea-h { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ambar); }
+.marca-h { position: absolute; left: 42%; right: 42%; height: 1px; background: var(--linea); }
+.marca-h.m1 { top: calc(50% - 12px); } .marca-h.m2 { top: calc(50% + 12px); }
+.avion { position: absolute; left: 50%; top: 50%; width: 30px; height: 6px; margin: -1px 0 0 -15px; border: 1px solid var(--cian); border-bottom: 0; }
+.inst-actitud .lect { margin-top: 2px; }
+.cinta { position: relative; height: 34px; margin-top: 4px; overflow: hidden; border: 1px solid var(--linea);
+  mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+.cinta-dentro { position: absolute; left: 50%; top: 0; height: 100%; }
+.cinta-dentro span { position: absolute; top: 0; height: 100%; font: 400 10px/1 var(--mono); color: var(--tinta); }
+.cinta-dentro span::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 8px; background: var(--cian); }
+.cinta-dentro span.menor::before { height: 4px; background: var(--linea); }
+.cinta-dentro span b { position: absolute; left: -12px; top: 14px; width: 24px; text-align: center; font-weight: 400; }
+.indice-cinta { position: absolute; left: 50%; bottom: 0; margin-left: -5px; border: 5px solid transparent; border-bottom: 6px solid var(--ambar); }
+.inst-rumbo .lect { margin-top: 2px; }
+.inst-rumbo .lect b { font-size: 16px; }
+
+/* Mandos, en la esquina izquierda de la consola (donde el A2 tenía la bitácora) */
+.mandos { position: fixed; left: 20px; bottom: 14px; width: 176px; display: flex; flex-direction: column; gap: 6px; }
+.mandos .rotulo { margin: 0; }
+.mandos .ctrl { justify-content: space-between; height: 28px; }
+.mandos .ctrl kbd { padding: 0 3px; }
+.mandos .ctrl[aria-pressed="true"] kbd { color: var(--cian); }
+.mandos .salir { border-color: var(--ambar); }
+
+/* Radar en la esquina derecha */
+.caja-radar { position: fixed; right: 24px; bottom: 14px; padding: 6px 8px 8px; }
+.caja-radar .rotulo { margin-bottom: 4px; }
+.radar { position: relative; width: 160px; height: 160px; background: #000; }
+.radar-fondo { display: block; fill: none; stroke: var(--cian); }
+.radar-fondo .borde-radar { stroke-opacity: 0.55; }
+.radar-fondo .cruz-radar { stroke-opacity: 0.15; }
+.radar-fondo .orbita-radar { stroke-opacity: 0.4; stroke-dasharray: 2 3; }
+.punto-radar { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; padding: 0; border: 0; background: none; z-index: 1; --t: 2px; }
+.punto-radar::before { content: ""; position: absolute; left: calc(7px - var(--t)); top: calc(7px - var(--t)); width: calc(2 * var(--t)); height: calc(2 * var(--t)); border-radius: 50%; background: var(--tinta); }
+.punto-radar[data-astro="sol"] { --t: 5px; z-index: 0; } .punto-radar[data-astro="sol"]::before { background: var(--ambar); }
+.punto-radar[data-clase="planeta"] { --t: 3px; }
+.punto-radar[data-astro="tierra"]::before { background: var(--cian); }
+.punto-radar[data-astro="saturno"]::before { background: #e3d3ad; }
+.punto-radar[data-clase="sonda"]::before, .punto-radar[data-clase="cometa"]::before { background: var(--ambar); border-radius: 0; }
+.punto-radar:focus-visible { outline-offset: 0; }
+.nave-radar, .marca-radar { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; }
+.nave-radar::before { content: ""; position: absolute; left: -4px; top: -6px; border: 4px solid transparent; border-bottom: 10px solid var(--ambar); border-top: 0; }
+.marca-radar::before { content: ""; position: absolute; left: -8px; top: -8px; width: 14px; height: 14px; border: 1px solid var(--ambar); }
+.marca-radar[hidden] { display: none; }
+
+/* Tercera persona: sin cabina; panel reducido con velocidad, objetivo y radar */
+body[data-vista="tercera"] .cabina { opacity: 0; visibility: hidden; }
+body[data-vista="tercera"] .teclas,
+body[data-vista="tercera"] .consola .inst:not(.inst-vel) { display: none; }
+body[data-vista="tercera"] .consola { left: 50%; width: 180px; height: auto; transform: translateX(-50%); display: block; background: var(--fondo-panel); border: 1px solid var(--linea); }
+body[data-vista="tercera"] .consola .inst { border: 0; }
+body[data-vista="tercera"] .mira { transform: scale(0.6); }
+body[data-vista="tercera"] .caja-radar, body[data-vista="tercera"] .mandos { background: var(--fondo-panel); border: 1px solid var(--linea); }
+body[data-vista="tercera"] .mandos { padding: 6px 8px 8px; }
+
+/* Aviso de carga (bloque 08): texto pequeño en el centro, sin tapar la escena */
+.carga { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; z-index: 5;
+  pointer-events: none; font: 400 12px/1.4 var(--mono); letter-spacing: 0.08em; color: var(--tenue);
+  transition: opacity 300ms ease, visibility 0s; }
+.carga.fallo { color: var(--ambar); padding: 8px 12px; border: 1px solid var(--linea); background: var(--fondo-panel); }
+.carga.oculto { opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
+
+/* Contador de fps (solo con ?fps=1) */
+#contador-fps { position: fixed; left: 8px; bottom: 6px; margin: 0; z-index: 5; pointer-events: none;
+  padding: 2px 6px; font: 400 11px/1.3 var(--mono); color: var(--cian); background: var(--fondo-panel);
+  font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carga, .carga.oculto { transition: none; }
+  .panel, [data-panel][aria-hidden="true"], .marco, .cabina { transition-property: opacity, visibility; transition-delay: 0s !important; }
+  .panel { clip-path: none !important; }
+  .ficha.cambio .ficha-cab, .ficha.cambio .ficha-cuerpo, .creditos[open] { animation: none; }
+  .objetivo.cambio .nombre, .objetivo.cambio dd, .proximidad.parpadeo { animation: none; }
+  .ficha-cuerpo { scroll-behavior: auto; }
+}

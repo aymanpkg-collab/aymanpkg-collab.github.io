@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Torre Negra · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="torre.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/torre.png" alt="La Torre Negra bajo la luna, con la puerta brillando con runas moradas" width="1200" height="600" />
+        <figcaption class="etiqueta">Capítulo II</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>La Torre Negra</h1>
+        <p>Caminas un día entero, hasta que la hierba se vuelve ceniza y los árboles se quedan sin hojas. Entonces la ves: la Torre Negra, tan alta que su punta se pierde entre nubes moradas. Sus piedras parecen tragarse la luz de la luna y, en las almenas, los cuervos de ojos rojos giran la cabeza para seguir cada uno de tus pasos.</p>
+        <p>La puerta principal es de hierro y está cubierta de runas que laten como un corazón. Al acercar la mano, las runas se ordenan solas y forman una frase: <em>«Solo quien resuelva el enigma de la torre podrá cruzar»</em>.</p>
+        <p>A un lado, sobre un abismo sin fondo, un puente de cuerda lleva a una entrada lateral. Al otro extremo, una figura enorme mastica algo que cruje.</p>
+        <h2 class="pregunta">¿Qué haces?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1 o 2.</p>
+        <nav class="decisiones">
+          <a class="decision" href="acertijo-runas.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Leer el enigma de la puerta</strong><small>Las runas esperan una respuesta</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="puente.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Rodear la torre hacia el puente</strong><small>Quizá la entrada lateral esté menos vigilada</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

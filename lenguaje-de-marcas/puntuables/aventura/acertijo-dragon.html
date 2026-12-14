@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Cristal del Alba - La gema del dragón</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script>
+      function responder() {
+        let respuesta = document.getElementById("respuesta").value.trim().toLowerCase();
+
+        switch (respuesta) {
+          case "esmeralda":
+            location.href = "dragon-amigo.html";
+            break;
+          case "zafiro":
+            location.href = "ventisca.html";
+            break;
+          case "diamante":
+            location.href = "final-dragon.html";
+            break;
+          default:
+            document.getElementById("aviso").innerHTML =
+              "El dragón no entiende esa palabra. Escribe una de estas tres: <b>zafiro</b>, <b>esmeralda</b> o <b>diamante</b>.";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>El Cristal del Alba</h1>
+    <h2>Acertijo: La gema del dragón</h2>
+
+    <p><img src="img/dragon.png" alt="El dragón Vyrnax sobre su tesoro con tres gemas: una azul, una verde y una blanca" width="640" height="360" /></p>
+
+    <p>
+      Entras en la cueva con la espada baja, para que el dragón vea que no
+      vienes a luchar. Vyrnax está tumbado sobre una montaña de monedas de oro.
+      Levanta la cabeza despacio y una nube de humo sale de su nariz.
+    </p>
+    <p>
+      «Hace siglos que nadie se atreve a entrar aquí», dice con una voz que hace
+      temblar las paredes. «Si quieres que te ayude, demuestra que eres sabio.
+      Delante de mí hay tres gemas: un <b>zafiro</b>, una <b>esmeralda</b> y un
+      <b>diamante</b>. Dime cuál es mi favorita»:
+    </p>
+    <p>
+      <i>«Tiene el color de las hojas del bosque en primavera, y los antiguos
+      decían que quien la miraba recuperaba la esperanza.»</i>
+    </p>
+
+    <h3>Escribe tu respuesta: zafiro, esmeralda o diamante</h3>
+    <p>
+      <input type="text" id="respuesta" size="20" />
+      <input type="button" value="Responder al dragón"
+        onclick="responder()"
+        onmouseover="this.style.backgroundColor='gold'"
+        onmouseout="this.style.backgroundColor=''" />
+    </p>
+    <p id="aviso"></p>
+  </body>
+</html>

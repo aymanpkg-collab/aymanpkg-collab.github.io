@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Círculo con su medida: radio (imagen generada con IA) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- La figura -->
+  <circle cx="150" cy="100" r="80" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+
+  <!-- Centro -->
+  <circle cx="150" cy="100" r="3" fill="#dc2626"/>
+
+  <!-- Radio: del centro hasta el borde -->
+  <line x1="150" y1="100" x2="230" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+  <text x="190" y="92" text-anchor="middle" fill="#dc2626">radio</text>
+</svg>

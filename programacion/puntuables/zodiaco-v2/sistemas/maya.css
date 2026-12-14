@@ -1,0 +1,40 @@
+/* MAYA: estela de piedra. Caliza y jade. */
+[data-sistema="maya"] {
+  --fondo: #e0ddd0; --superficie: #eceae0; --texto: #20261f; --tenue: #56604f;
+  --laton: #2f6b52; --laton-disco: #c6c3ac; --laton-brillo: #dedbc8; --grabado: #1f2a1f;
+  --patina: #1f7a5c; --sobre-patina: #f1f5ec;
+  --fuente-grabado: "Marcellus", Georgia, serif;
+  --fuente-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-sistema="maya"] {
+    --fondo: #101711; --superficie: #172019; --texto: #e6e8da; --tenue: #a6b0a0;
+    --laton: #7fcdaa; --laton-disco: #a8b593; --laton-brillo: #c7d2b4; --grabado: #141c14;
+    --patina: #7fcdaa; --sobre-patina: #0e1a13;
+  }
+}
+[data-sistema="maya"] { font-synthesis-weight: none; }  /* Marcellus solo tiene un grosor: que no se invente la negrita */
+
+/* Números con puntos y barras */
+.fila-numero { display: flex; align-items: center; gap: 14px; }
+.fila-numero p { margin: 0; }
+.numero-maya { width: 44px; flex: none; }
+.numero-maya .punto { fill: var(--patina); }
+.numero-maya ellipse, .numero-maya path { fill: none; stroke: var(--patina); stroke-width: 2; }
+
+/* Dos ruedas dentadas: cambiar el giro por CSS hace que se vean engranar */
+.ruedas { width: min(420px, 100%); display: block; }
+.hueco-ruedas { flex: 1 1 15rem; min-width: 0; }
+.rueda-giro { transition: transform var(--duracion-giro) var(--curva-giro); }
+.ruedas .disco { fill: color-mix(in srgb, var(--laton) 12%, transparent); stroke: var(--laton); stroke-width: 1.5; }
+.ruedas .diente { fill: var(--laton); }
+.etiqueta-rueda { fill: var(--tenue); font: 500 9.5px var(--fuente-texto); }
+.etiqueta-rueda.activa { fill: var(--patina); font-weight: 700; font-size: 11.5px; }
+@media (prefers-reduced-motion: reduce) { .rueda-giro { transition: none; } }
+
+.cuenta-larga { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cuenta-larga li { display: grid; justify-items: center; align-content: end; gap: 2px; min-width: 0; }
+.cuenta-larga .numero-maya { width: 34px; }
+.cuenta-larga span { font: 700 0.95rem var(--fuente-datos); }
+.cuenta-larga small { font-size: 0.72rem; color: var(--tenue); }
+.kin-ruedas strong { font-family: var(--fuente-grabado); color: var(--laton); }

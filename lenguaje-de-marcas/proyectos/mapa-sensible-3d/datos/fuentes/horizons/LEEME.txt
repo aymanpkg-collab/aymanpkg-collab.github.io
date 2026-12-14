@@ -1,0 +1,3 @@
+Origen: JPL Horizons API, descargado el 14/11/2026 por Claude del portátil. Eclíptica J2000, centro del Sol, UA y días.
+elementos-2026-11-14.csv: elementos orbitales osculadores el 14/11/2026 (EC excentricidad, QR perihelio, IN inclinación, OM nodo, W argumento del perihelio, Tp paso por el perihelio, N movimiento medio en °/día, MA anomalía media, A semieje mayor, AD afelio, PR periodo en días).
+vectores-sondas.csv: posición de las sondas el 14/11/2026 y el 14/11/2027 (para interpolar: se alejan casi en línea recta).

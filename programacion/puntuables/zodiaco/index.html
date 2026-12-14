@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signos del zodiaco</title>
+    <script>
+      function ver_compatibilidades() {
+        document.getElementById("resultadocomp").hidden = false;
+      }
+
+      function zodiaco() {
+        document.getElementById("resultadocomp").hidden = true;
+        let signo = document.getElementById("user").value;
+        let comp = document.getElementById("comp");
+        document.getElementById("comp").hidden = false;
+        switch (signo) {
+          case "aries":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/aries.svg'> <b>Aries (21 mar – 19 abr · Fuego)</b><br>Primer signo del zodiaco. Se asocia con personas valientes, impulsivas y llenas de energía. Les gusta liderar y empezar proyectos nuevos, aunque a veces les cuesta tener paciencia.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Leo y Sagitario";
+            break;
+          case "tauro":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/tauro.svg'> <b>Tauro (20 abr – 20 may · Tierra)</b><br>Signo de la estabilidad. Se relaciona con personas tranquilas, constantes y leales, que disfrutan de la comodidad y los pequeños placeres. Pueden ser bastante tercas cuando toman una decisión.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Virgo y Capricornio";
+            break;
+          case "geminis":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/geminis.svg'> <b>Géminis (21 may – 20 jun · Aire)</b><br>Representado por los gemelos, se asocia con la curiosidad y la comunicación. Son personas sociables, ingeniosas y versátiles a las que les encanta aprender cosas nuevas, aunque pueden parecer indecisas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Libra y Acuario";
+            break;
+
+          case "cancer":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/cancer.svg'> <b>Cáncer (21 jun – 22 jul · Agua)</b><br>Signo muy ligado a la familia y al hogar. Se describe a sus nativos como sensibles, protectores y empáticos, con una gran memoria emocional. A veces se refugian en su caparazón cuando algo les afecta.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Escorpio y Piscis";
+            break;
+
+          case "leo":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/leo.svg'> <b>Leo (23 jul – 22 ago · Fuego)</b><br>Regido por el Sol, se asocia con personas seguras, generosas y carismáticas. Les gusta brillar y ser el centro de atención, y suelen ser muy leales con los suyos, aunque pueden pecar de orgullosos.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Aries y Sagitario";
+            break;
+
+          case "virgo":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/virgo.svg'> <b>Virgo (23 ago – 22 sep · Tierra)</b><br>Signo del orden y el detalle. Se relaciona con personas analíticas, trabajadoras y prácticas, siempre dispuestas a ayudar. Su perfeccionismo puede hacer que sean muy exigentes consigo mismas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Tauro y Capricornio";
+            break;
+
+          case "libra":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/libra.svg'> <b>Libra (23 sep – 22 oct · Aire)</b><br>Representado por la balanza, simboliza el equilibrio y la justicia. Se asocia con personas diplomáticas, amables y con buen gusto estético, que evitan los conflictos. Les cuesta tomar decisiones rápidas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Géminis y Acuario";
+            break;
+
+          case "escorpio":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/escorpio.svg'> <b>Escorpio (23 oct – 21 nov · Agua)</b><br>Uno de los signos más intensos del zodiaco. Se describe a sus nativos como apasionados, decididos y muy intuitivos. Son reservados con su vida personal y difíciles de engañar.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Cáncer y Piscis";
+            break;
+
+          case "sagitario":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/sagitario.svg'> <b>Sagitario (22 nov – 21 dic · Fuego)</b><br>Representado por el arquero, se asocia con la aventura y la libertad. Son personas optimistas, sinceras y con muchas ganas de viajar y conocer otras culturas. A veces su franqueza resulta demasiado directa.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Aries y Leo";
+            break;
+          case "capricornio":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/capricornio.svg'> <b>Capricornio (22 dic – 19 ene · Tierra)</b><br>Signo de la ambición y la disciplina. Se relaciona con personas responsables, pacientes y muy centradas en sus objetivos a largo plazo. Pueden parecer serias, pero tienen un sentido del humor muy particular.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Tauro y Virgo";
+            break;
+
+          case "acuario":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/acuario.svg'> <b>Acuario (20 ene – 18 feb · Aire)</b><br>Se asocia con la originalidad y la innovación. Son personas independientes, creativas y con ideas adelantadas a su tiempo, muy preocupadas por las causas sociales. A veces pueden parecer algo distantes.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Géminis y Libra";
+            break;
+
+          case "piscis":
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/piscis.svg'> <b>Piscis (19 feb – 20 mar · Agua)</b><br>Último signo del zodiaco, representado por dos peces. Se describe a sus nativos como soñadores, compasivos y muy creativos, con una gran sensibilidad artística. Pueden despistarse con facilidad.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Cáncer y Escorpio";
+            break;
+
+          default:
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/error.svg'> <b>Signo no encontrado</b><br>El signo introducido no existe o está mal escrito. Escribe uno de los 12 signos del zodiaco en minúsculas, por ejemplo: aries, tauro o piscis.";
+            document.getElementById("comp").hidden = true;
+            break;
+        }
+      }
+
+      function calcular() {
+        document.getElementById("resultadocomp").hidden = true;
+        let dia = Number(document.getElementById("dia").value);
+        let mes = Number(document.getElementById("mes").value);
+        let comp = document.getElementById("comp");
+        document.getElementById("comp").hidden = false;
+        if (dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12) {
+          if ((mes == 3 && dia >= 21) || (mes == 4 && dia <= 19)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/aries.svg'> <b>Aries (21 mar – 19 abr · Fuego)</b><br>Primer signo del zodiaco. Se asocia con personas valientes, impulsivas y llenas de energía. Les gusta liderar y empezar proyectos nuevos, aunque a veces les cuesta tener paciencia.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Leo y Sagitario";
+          } else if ((mes == 4 && dia >= 20) || (mes == 5 && dia <= 20)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/tauro.svg'> <b>Tauro (20 abr – 20 may · Tierra)</b><br>Signo de la estabilidad. Se relaciona con personas tranquilas, constantes y leales, que disfrutan de la comodidad y los pequeños placeres. Pueden ser bastante tercas cuando toman una decisión.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Virgo y Capricornio";
+          } else if ((mes == 5 && dia >= 21) || (mes == 6 && dia <= 20)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/geminis.svg'> <b>Géminis (21 may – 20 jun · Aire)</b><br>Representado por los gemelos, se asocia con la curiosidad y la comunicación. Son personas sociables, ingeniosas y versátiles a las que les encanta aprender cosas nuevas, aunque pueden parecer indecisas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Libra y Acuario";
+          } else if ((mes == 6 && dia >= 21) || (mes == 7 && dia <= 22)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/cancer.svg'> <b>Cáncer (21 jun – 22 jul · Agua)</b><br>Signo muy ligado a la familia y al hogar. Se describe a sus nativos como sensibles, protectores y empáticos, con una gran memoria emocional. A veces se refugian en su caparazón cuando algo les afecta.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Escorpio y Piscis";
+          } else if ((mes == 7 && dia >= 23) || (mes == 8 && dia <= 22)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/leo.svg'> <b>Leo (23 jul – 22 ago · Fuego)</b><br>Regido por el Sol, se asocia con personas seguras, generosas y carismáticas. Les gusta brillar y ser el centro de atención, y suelen ser muy leales con los suyos, aunque pueden pecar de orgullosos.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Aries y Sagitario";
+          } else if ((mes == 8 && dia >= 23) || (mes == 9 && dia <= 22)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/virgo.svg'> <b>Virgo (23 ago – 22 sep · Tierra)</b><br>Signo del orden y el detalle. Se relaciona con personas analíticas, trabajadoras y prácticas, siempre dispuestas a ayudar. Su perfeccionismo puede hacer que sean muy exigentes consigo mismas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Tauro y Capricornio";
+          } else if ((mes == 9 && dia >= 23) || (mes == 10 && dia <= 22)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/libra.svg'> <b>Libra (23 sep – 22 oct · Aire)</b><br>Representado por la balanza, simboliza el equilibrio y la justicia. Se asocia con personas diplomáticas, amables y con buen gusto estético, que evitan los conflictos. Les cuesta tomar decisiones rápidas.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Géminis y Acuario";
+          } else if ((mes == 10 && dia >= 23) || (mes == 11 && dia <= 21)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/escorpio.svg'> <b>Escorpio (23 oct – 21 nov · Agua)</b><br>Uno de los signos más intensos del zodiaco. Se describe a sus nativos como apasionados, decididos y muy intuitivos. Son reservados con su vida personal y difíciles de engañar.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Cáncer y Piscis";
+          } else if ((mes == 11 && dia >= 22) || (mes == 12 && dia <= 21)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/sagitario.svg'> <b>Sagitario (22 nov – 21 dic · Fuego)</b><br>Representado por el arquero, se asocia con la aventura y la libertad. Son personas optimistas, sinceras y con muchas ganas de viajar y conocer otras culturas. A veces su franqueza resulta demasiado directa.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Aries y Leo";
+          } else if ((mes == 12 && dia >= 22) || (mes == 1 && dia <= 19)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/capricornio.svg'> <b>Capricornio (22 dic – 19 ene · Tierra)</b><br>Signo de la ambición y la disciplina. Se relaciona con personas responsables, pacientes y muy centradas en sus objetivos a largo plazo. Pueden parecer serias, pero tienen un sentido del humor muy particular.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Tauro y Virgo";
+          } else if ((mes == 1 && dia >= 20) || (mes == 2 && dia <= 18)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/acuario.svg'> <b>Acuario (20 ene – 18 feb · Aire)</b><br>Se asocia con la originalidad y la innovación. Son personas independientes, creativas y con ideas adelantadas a su tiempo, muy preocupadas por las causas sociales. A veces pueden parecer algo distantes.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Géminis y Libra";
+          } else if ((mes == 2 && dia >= 19) || (mes == 3 && dia <= 20)) {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/piscis.svg'> <b>Piscis (19 feb – 20 mar · Agua)</b><br>Último signo del zodiaco, representado por dos peces. Se describe a sus nativos como soñadores, compasivos y muy creativos, con una gran sensibilidad artística. Pueden despistarse con facilidad.";
+            document.getElementById("resultadocomp").innerHTML =
+              "<b>Signos más compatibles:</b> Cáncer y Escorpio";
+          } else {
+            document.getElementById("resultado").innerHTML =
+              "<img src='img/error.svg'> <b>Solo se admiten números</b><br>Has escrito letras u otros caracteres. Introduce el día y el mes usando números, por ejemplo: 25 y 3.";
+            document.getElementById("comp").hidden = true;
+          }
+        } else {
+          document.getElementById("resultado").innerHTML =
+            "<img src='img/error.svg'> <b>Fecha no válida</b><br>La fecha introducida no es correcta. Escribe el día en número (del 1 al 31) y el mes en número (del 1 al 12), por ejemplo: 25 y 3.";
+          document.getElementById("comp").hidden = true;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Signos del zodiaco</h1>
+    <h2>Encuentra tu signo del zodiaco</h2>
+    <input type="text" id="user" placeholder="Escribe un signo del zodiaco" />
+    <input type="button" value="enviar" onclick="zodiaco()" />
+
+    <br />
+    <h2>Encuentra tu signo del zodiaco</h2>
+    <p>Si no sabes cual es añade tu fecha de nacimiento</p>
+    <input type="text" id="dia" placeholder="Escribe tu dia de nacimiento" />
+    <input type="text" id="mes" placeholder="Escribe tu mes de nacimiento" />
+    <input type="button" value="enviar" onclick="calcular()" />
+    <br />
+    <div id="resultado"></div>
+    <input
+      type="button"
+      value="ver compatibilidades"
+      hidden
+      id="comp"
+      onclick="ver_compatibilidades()"
+    />
+    <div id="resultadocomp" hidden></div>
+  </body>
+</html>

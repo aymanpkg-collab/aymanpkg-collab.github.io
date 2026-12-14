@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El mapa de Eldoria · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-mapa" data-archivo="mapa.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+
+      <article class="pergamino">
+        <h1>El mapa de Eldoria</h1>
+        <p>Desenrollas el pergamino de Maela sobre una piedra plana. Es un mapa antiguo, dibujado a mano con tinta marrón, y cuando pasas el dedo por encima de cada lugar notas que el papel se calienta un poco, como si quisiera señalarte el camino. Alguien —seguramente Maela— ha rodeado con tinta dorada tres lugares: las <strong>Montañas de Escarcha</strong>, el <strong>Lago de Plata</strong> y el <strong>Bosque de Sauces</strong>. Debajo ha escrito: <em>«Las tres esquirlas, antes que la torre»</em>.</p>
+        <h2 class="pregunta">Toca un lugar del mapa para viajar allí</h2>
+        <div class="mapa">
+          <img src="img/mapa.png" alt="Mapa ilustrado del reino de Eldoria" width="1200" height="600" usemap="#eldoria" />
+          <svg class="resaltado" viewBox="0 0 1200 600" aria-hidden="true"></svg>
+        </div>
+        <map name="eldoria">
+          <area shape="poly" coords="90,250,220,80,330,210,440,70,580,250" href="montanas.html" alt="Montañas de Escarcha" data-nombre="Montañas de Escarcha" data-desc="Donde vive Vyrnax, el dragón más viejo de Eldoria" />
+          <area shape="circle" coords="230,425,120" href="bosque.html" alt="Bosque de Sauces" data-nombre="Bosque de Sauces" data-desc="Hogar del hada Lirien y de cosas más extrañas" />
+          <area shape="circle" coords="790,400,105" href="lago.html" alt="Lago de Plata" data-nombre="Lago de Plata" data-desc="La Dama del Lago guarda allí un arma antigua" />
+          <area shape="rect" coords="960,50,1060,340" href="torre.html" alt="Torre Negra" data-nombre="Torre Negra" data-desc="La guarida de Morvath" />
+          <area shape="rect" coords="470,470,700,585" href="index.html" alt="Valdeluz" data-nombre="Valdeluz" data-desc="Volver a la aldea" />
+        </map>
+        <p class="destino" aria-live="polite">Pasa el ratón por el mapa para ver cada lugar.</p>
+        <nav class="lugares">
+          <a class="lugar" href="montanas.html">Montañas de Escarcha</a>
+          <a class="lugar" href="bosque.html">Bosque de Sauces</a>
+          <a class="lugar" href="lago.html">Lago de Plata</a>
+          <a class="lugar" href="torre.html">Torre Negra</a>
+          <a class="lugar" href="index.html">Valdeluz</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

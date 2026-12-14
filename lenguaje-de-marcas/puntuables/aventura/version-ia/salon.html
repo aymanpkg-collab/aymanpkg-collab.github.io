@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El salón del hechicero · El Cristal del Alba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="tipo-escena" data-archivo="salon.html" data-total-finales="12">
+    <header class="barra">
+      <span class="marca">El Cristal del Alba</span>
+      <span class="finales" title="Finales que has descubierto">
+        <span class="finales-puntos" aria-hidden="true"></span>
+        <span class="finales-texto">Finales: 0/12</span>
+      </span>
+    </header>
+    <main class="escena">
+      <figure class="ilustracion">
+        <img src="img/salon.png" alt="El salón del hechicero con un cristal brillando sobre un pedestal y Morvath dormido en su sillón" width="1200" height="600" />
+        <figcaption class="etiqueta">Capítulo V</figcaption>
+      </figure>
+
+      <article class="pergamino">
+        <h1>El salón del hechicero</h1>
+        <p>La escalera de caracol sube tanto que pierdes la cuenta de los escalones. Al final, una puerta entreabierta deja escapar una luz dorada que conoces muy bien: es la luz de tu aldea.</p>
+        <p>El salón de Morvath es enorme. Hay libros que flotan pasando sus propias páginas y frascos que burbujean en colores imposibles. En el centro, sobre un pedestal de piedra, brilla un cristal precioso: <strong>perfecto, entero, sin una sola grieta</strong>. Junto a la chimenea, el hechicero duerme en un sillón de terciopelo. Su bastón sigue encendido, con una luz morada que parpadea cada vez que él respira, como si vigilara por su dueño.</p>
+        <p>Al fondo hay una <strong>puerta de hierro negro</strong>, más alta que dos hombres. En el centro tiene tres huecos tallados: uno con forma de <strong>escama</strong>, otro de <strong>hoja de espada</strong> y otro de <strong>pluma</strong>. Y en un rincón, una escalera estrecha baja hacia la oscuridad; en el primer escalón alguien grabó, hace muchísimo tiempo, un pequeño <strong>martillo</strong>.</p>
+        <h2 class="pregunta">Contén la respiración. ¿Qué haces?</h2>
+        <p class="ayuda">Pulsa una opción o usa las teclas 1, 2, 3 o 4.</p>
+        <nav class="decisiones">
+          <a class="decision" href="despertar.html">
+            <span class="runa">1</span>
+            <span class="texto"><strong>Coger el cristal del pedestal</strong><small>Está ahí mismo, a tres pasos</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="rechazo.html" data-puerta="trono.html">
+            <span class="runa">2</span>
+            <span class="texto"><strong>Apoyar las manos en la puerta negra</strong><small>Detrás, dicen, está el trono de Morvath</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="cripta.html">
+            <span class="runa">3</span>
+            <span class="texto"><strong>Bajar por la escalera del martillo</strong><small>Hacia las profundidades de la torre</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <a class="decision" href="mapa.html">
+            <span class="runa">4</span>
+            <span class="texto"><strong>Salir por la ventana y descolgarte por la hiedra</strong><small>Volver al mapa a buscar lo que te falta</small></span>
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+    <footer class="pie">Versión generada con IA · Lenguaje de Marcas</footer>
+  </body>
+</html>

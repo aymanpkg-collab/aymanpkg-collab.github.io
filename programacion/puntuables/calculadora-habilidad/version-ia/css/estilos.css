@@ -1,0 +1,704 @@
+/* =============================================================
+   ESTILOS · RETRO PIXEL ART (consola de 8/16 bits)
+   Sin fuentes descargadas: todo se consigue con CSS.
+   Truco principal: los bordes "pixelados" se hacen con box-shadow
+   desplazadas 4px arriba, abajo, izquierda y derecha. Así las
+   esquinas quedan recortadas, como en los juegos antiguos.
+   ============================================================= */
+
+/* Paleta limitada (tipo PICO-8) + el verde de la versión original */
+:root {
+  --negro: #000000;
+  --fondo: #0a0a14;
+  --azul-noche: #10162e;
+  --azul-oscuro: #1d2b53;
+  --morado: #7e2553;
+  --gris-oscuro: #5f574f;
+  --gris-claro: #c2c3c7;
+  --blanco: #fff1e8;
+  --rojo: #ff004d;
+  --naranja: #ffa300;
+  --amarillo: #ffec27;
+  --azul: #29adff;
+  --verde: #33ff66;
+
+  /* Marcos pixelados de 4px (se reutilizan en muchas cajas) */
+  --marco-verde: 0 -4px 0 0 var(--verde), 0 4px 0 0 var(--verde), -4px 0 0 0 var(--verde),
+    4px 0 0 0 var(--verde);
+  --marco-negro: 0 -4px 0 0 var(--negro), 0 4px 0 0 var(--negro), -4px 0 0 0 var(--negro),
+    4px 0 0 0 var(--negro);
+  --marco-gris: 0 -4px 0 0 var(--gris-oscuro), 0 4px 0 0 var(--gris-oscuro),
+    -4px 0 0 0 var(--gris-oscuro), 4px 0 0 0 var(--gris-oscuro);
+  --marco-amarillo: 0 -4px 0 0 var(--amarillo), 0 4px 0 0 var(--amarillo),
+    -4px 0 0 0 var(--amarillo), 4px 0 0 0 var(--amarillo);
+}
+
+* {
+  box-sizing: border-box; /* el borde y el relleno cuentan dentro del ancho */
+  border-radius: 0; /* nada de esquinas redondas en pixel art */
+}
+
+body {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  background-color: var(--fondo);
+  color: var(--verde);
+  margin: 0;
+  padding: 28px 32px 48px;
+}
+
+/* ---------- Efectos de tele antigua (CRT) ---------- */
+/* Fondo de estrellas: un canvas que ocupa toda la ventana, detrás de todo */
+#fondo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Viñeta: los bordes de la pantalla un poco más oscuros */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none; /* deja hacer clic "a través" */
+  z-index: 99;
+}
+
+/* Scanlines: rayas horizontales muy suaves por encima de todo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.2) 2px,
+    rgba(0, 0, 0, 0.2) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Las imágenes pequeñas se amplían sin difuminar: píxeles cuadrados */
+img,
+canvas {
+  image-rendering: pixelated;
+}
+
+/* Oculto a la vista pero lo leen los lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--amarillo);
+  text-shadow: 2px 2px 0 var(--negro);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  /* línea discontinua hecha con un degradado a trozos */
+  background: repeating-linear-gradient(90deg, var(--verde) 0 8px, transparent 8px 12px) bottom /
+    100% 4px no-repeat;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+}
+
+.cabecera h1 {
+  margin: 0 0 14px;
+}
+
+/* El logo mide 100x15 por dentro; aquí se amplía a 6 veces (600px) */
+#logo {
+  display: block;
+  width: min(600px, 100%);
+  height: auto;
+}
+
+.cabecera-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subtitulo {
+  color: var(--gris-claro);
+  margin: 0;
+}
+
+/* Cursor que parpadea, como en una terminal */
+.cursor {
+  color: var(--verde);
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Dos columnas ---------- */
+.contenido {
+  display: grid;
+  grid-template-columns: 1fr 300px; /* izquierda flexible, derecha fija */
+  gap: 40px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* En pantallas estrechas, una columna debajo de otra */
+@media (max-width: 860px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Cajas (formulario y panel) ---------- */
+.caja-formulario,
+.panel-juegos {
+  background-color: var(--azul-oscuro);
+  padding: 22px;
+  margin: 4px; /* hueco para el marco de box-shadow */
+  /* marco pixelado + sombra dura morada abajo a la derecha */
+  box-shadow: var(--marco-verde), 8px 8px 0 4px var(--morado);
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  color: var(--blanco);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  background-color: var(--negro);
+  color: var(--verde);
+  border: none;
+  padding: 9px 10px;
+  margin: 8px 4px 4px 4px;
+  box-shadow: var(--marco-verde);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: calc(100% - 8px);
+}
+
+input::placeholder {
+  color: var(--gris-oscuro);
+}
+
+/* El desplegable y la caja del nombre, uno al lado del otro */
+.fila-nombre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fila-nombre input {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Puntuación y peso, en dos columnas */
+.fila-numeros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Al tener el foco, el marco cambia a amarillo */
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: var(--marco-amarillo);
+}
+
+/* ---------- Botones tipo cartucho ---------- */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+input[type="button"] {
+  cursor: pointer;
+  margin: 4px;
+  padding: 10px 14px;
+  background-color: var(--gris-claro);
+  color: var(--negro);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  /* inset = relieve por dentro (luz arriba-izquierda, sombra abajo-derecha)
+     + marco negro + sombra dura que hace que "flote" */
+  box-shadow: inset -4px -4px 0 0 var(--gris-oscuro), inset 4px 4px 0 0 var(--blanco),
+    var(--marco-negro), 6px 6px 0 0 var(--negro);
+}
+
+input[type="button"]:hover {
+  background-color: var(--verde);
+}
+
+input[type="button"]:focus-visible {
+  outline: 3px dashed var(--amarillo);
+  outline-offset: 6px;
+}
+
+/* Al pulsar, el botón "se hunde": baja 4px y pierde la sombra */
+input[type="button"]:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 4px 4px 0 0 var(--gris-oscuro), inset -4px -4px 0 0 var(--blanco),
+    var(--marco-negro);
+}
+
+/* El botón de jugar es amarillo y más grande para que destaque */
+input[type="button"].boton-jugar {
+  background-color: var(--amarillo);
+  font-size: 1rem;
+  padding: 12px 22px;
+}
+
+input[type="button"].boton-jugar:hover {
+  background-color: var(--naranja);
+}
+
+/* Botón de sonido de la cabecera: más pequeño */
+input[type="button"].boton-sonido {
+  font-size: 0.75rem;
+  padding: 6px 10px;
+}
+
+/* Botones escondidos (los del final del minijuego) */
+input.oculto {
+  display: none;
+}
+
+/* ---------- Tabla ---------- */
+#resultado {
+  margin-top: 36px;
+}
+
+table {
+  border-collapse: collapse;
+  width: calc(100% - 8px);
+  margin: 4px;
+  background-color: var(--negro);
+  box-shadow: var(--marco-verde), 8px 8px 0 4px var(--morado);
+}
+
+th,
+td {
+  border: 2px solid var(--azul-oscuro);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+th {
+  background-color: var(--verde);
+  color: var(--negro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  border-color: var(--verde);
+}
+
+/* Filas alternas de distinto tono: se leen mejor */
+tbody tr:nth-child(even) td {
+  background-color: var(--azul-noche);
+}
+
+tbody tr:hover td {
+  background-color: var(--azul-oscuro);
+}
+
+td.nombre {
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+td img {
+  width: 48px; /* 3 veces la rejilla de 16: todos los píxeles iguales */
+  height: 48px;
+  display: block;
+  margin: 0 auto;
+}
+
+tfoot td {
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  text-shadow: 2px 2px 0 var(--negro);
+  border-top: 4px solid var(--verde);
+}
+
+.aviso-pesos {
+  color: var(--naranja);
+}
+
+/* Fila nueva: entra a saltos (steps), como en una consola antigua */
+.fila-nueva {
+  animation: aparecer 0.4s steps(4);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Barra de progreso por bloques ---------- */
+.barra {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  margin: 4px;
+  background-color: var(--negro);
+  box-shadow: var(--marco-negro);
+}
+
+.bloque {
+  flex: 1; /* los 20 bloques se reparten el ancho */
+  height: 18px;
+  background-color: var(--gris-oscuro);
+  opacity: 0.4;
+}
+
+.bloque.lleno {
+  opacity: 1;
+  /* se encienden uno a uno (el retraso lo pone JavaScript) */
+  animation: encender 0.2s steps(2) backwards;
+}
+
+@keyframes encender {
+  from {
+    background-color: var(--gris-oscuro);
+    opacity: 0.4;
+  }
+}
+
+.nivel-bajo {
+  background-color: var(--rojo);
+}
+
+.nivel-medio {
+  background-color: var(--naranja);
+}
+
+.nivel-alto {
+  background-color: var(--verde);
+}
+
+/* ---------- Panel de juegos: cartuchos ---------- */
+.pista {
+  color: var(--gris-claro);
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+}
+
+.lista-juegos {
+  list-style: none; /* sin puntos */
+  padding: 0;
+  margin: 0;
+}
+
+/* Cada juego es un "cartucho": tarjeta oscura con estrías a la izquierda */
+.lista-juegos li,
+.nota {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 18px;
+  margin: 0 4px 16px;
+  cursor: pointer;
+  background-color: var(--negro);
+  box-shadow: var(--marco-gris), 4px 4px 0 4px var(--azul-noche);
+  transition: transform 0.1s steps(2);
+}
+
+/* Estrías del cartucho, hechas con rayas repetidas */
+.lista-juegos li::before,
+.nota::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  background: repeating-linear-gradient(to bottom, var(--gris-oscuro) 0 2px, transparent 2px 4px);
+}
+
+.lista-juegos li span,
+.nota span {
+  display: flex;
+  flex-direction: column;
+}
+
+.lista-juegos b,
+.nota b {
+  color: var(--blanco);
+  letter-spacing: 2px;
+}
+
+.lista-juegos small,
+.nota small {
+  color: var(--gris-claro);
+  font-size: 0.75rem;
+}
+
+/* Al pasar el ratón el cartucho sube un poco */
+.lista-juegos li:hover,
+.nota:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--marco-verde), 6px 6px 0 4px var(--azul-noche);
+}
+
+/* Cartucho elegido: marco amarillo y flecha */
+.lista-juegos li.activo,
+.nota.activo {
+  background-color: var(--azul-oscuro);
+  box-shadow: var(--marco-amarillo), 4px 4px 0 4px var(--morado);
+}
+
+.lista-juegos li.activo::after,
+.nota.activo::after {
+  content: "◀";
+  color: var(--amarillo);
+  margin-left: auto;
+  animation: parpadeo 0.8s steps(1) infinite;
+}
+
+.lista-juegos img,
+.nota img {
+  width: 32px; /* 2 veces la rejilla de 16 */
+  height: 32px;
+}
+
+.nota {
+  margin-top: 24px;
+}
+
+/* ---------- Mensajes (toast) ---------- */
+#avisos {
+  position: fixed; /* se queda quieto aunque hagas scroll */
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 50;
+}
+
+.aviso {
+  padding: 10px 16px;
+  background-color: var(--negro);
+  text-transform: uppercase;
+  /* sombras sin color = usan el color del texto (currentColor) */
+  box-shadow: 0 -4px 0 0, 0 4px 0 0, -4px 0 0 0, 4px 0 0 0, 8px 8px 0 4px var(--negro);
+  /* entra a saltos y se apaga al final de sus 3 s */
+  animation: entrar 0.3s steps(3), salir 0.4s steps(2) 2.6s forwards;
+}
+
+.aviso.ok {
+  color: var(--verde);
+}
+
+.aviso.error {
+  color: var(--rojo);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes salir {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Ventana del minijuego (modal) ---------- */
+.modal {
+  position: fixed;
+  inset: 0; /* ocupa toda la pantalla */
+  background-color: rgba(10, 10, 20, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.oculto {
+  display: none;
+}
+
+.modal-ventana {
+  background-color: var(--azul-oscuro);
+  padding: 0 18px 18px 18px;
+  max-width: 95vw;
+  max-height: 95vh; /* en pantallas bajas, que no se salga... */
+  overflow-y: auto; /* ...y si no cabe, que se pueda desplazar */
+  text-align: center;
+  box-shadow: var(--marco-verde), 10px 10px 0 4px var(--morado);
+}
+
+/* El título hace de "barra de ventana" */
+.modal-ventana h2 {
+  background: var(--verde);
+  color: var(--negro);
+  text-shadow: none;
+  margin: 0 -18px 12px -18px;
+  padding: 8px;
+}
+
+.instrucciones {
+  margin: 0 auto 12px;
+  max-width: 640px;
+  color: var(--blanco);
+  font-size: 0.85rem;
+}
+
+/* El canvas se dibuja a 320x180 y aquí se muestra al doble (640x360).
+   Con pixelated cada píxel del juego se ve como un cuadrado nítido. */
+canvas#lienzo {
+  display: block;
+  width: 640px;
+  max-width: 100%;
+  height: auto;
+  margin: 4px auto;
+  background-color: var(--negro);
+  box-shadow: var(--marco-negro);
+}
+
+.resultado-minijuego {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 40px;
+  margin-top: 12px;
+}
+
+.puntuacion-final {
+  font-size: 1.4rem;
+  color: var(--amarillo);
+  text-shadow: 3px 3px 0 var(--negro);
+}
+
+.modal .botones {
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ---------- Estrellas pixeladas ----------
+   Cada estrella es un cuadradito de 3px y un montón de sombras
+   (box-shadow) colocadas como los píxeles de un dibujo de 7x8.
+   currentColor = las sombras usan el color del texto. */
+.estrellas {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.estrella {
+  position: relative;
+  display: inline-block;
+  width: 21px;
+  height: 24px;
+  color: var(--gris-oscuro);
+}
+
+.estrella::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  box-shadow:
+    9px 0 0 0 currentColor,
+    9px 3px 0 0 currentColor,
+    6px 6px 0 0 currentColor, 9px 6px 0 0 currentColor, 12px 6px 0 0 currentColor,
+    0 9px 0 0 currentColor, 3px 9px 0 0 currentColor, 6px 9px 0 0 currentColor,
+    9px 9px 0 0 currentColor, 12px 9px 0 0 currentColor, 15px 9px 0 0 currentColor,
+    18px 9px 0 0 currentColor,
+    3px 12px 0 0 currentColor, 6px 12px 0 0 currentColor, 9px 12px 0 0 currentColor,
+    12px 12px 0 0 currentColor, 15px 12px 0 0 currentColor,
+    6px 15px 0 0 currentColor, 9px 15px 0 0 currentColor, 12px 15px 0 0 currentColor,
+    3px 18px 0 0 currentColor, 6px 18px 0 0 currentColor, 12px 18px 0 0 currentColor,
+    15px 18px 0 0 currentColor,
+    0 21px 0 0 currentColor, 3px 21px 0 0 currentColor, 15px 21px 0 0 currentColor,
+    18px 21px 0 0 currentColor;
+}
+
+.estrella.llena {
+  color: var(--amarillo);
+  animation: estrella 0.4s steps(3) backwards;
+}
+
+.estrella.llena:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.estrella.llena:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes estrella {
+  from {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Si el usuario prefiere menos movimiento ----------
+   Las animaciones pasan a durar casi 0 (saltan al final al instante).
+   No tocamos animation-delay: así los avisos siguen viéndose sus 3 s
+   y se quitan al final, en vez de desaparecer nada más salir. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
