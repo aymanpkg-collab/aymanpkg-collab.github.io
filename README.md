@@ -14,7 +14,7 @@ Mis ejercicios puntuables y proyectos del primer curso de Desarrollo de Aplicaci
 | 9 nov 2026 | Programación | [Zodiaco v2 · «El astrolabio de los ocho cielos»](programacion/puntuables/zodiaco-v2) | Con IA |
 | 11 nov 2026 | Lenguaje de Marcas | [Mapa sensible del sistema solar](lenguaje-de-marcas/puntuables/mapa-sensible) | Hecho a mano (+ versión con IA) |
 | 14 nov 2026 | Proyecto personal | [Servidor casero en Raspberry Pi](proyectos/servidor-raspberry-pi) | Hecho a mano + IA integrada en el servidor |
-| 16 nov 2026 | Lenguaje de Marcas | [Mapa sensible 3D del sistema solar](lenguaje-de-marcas/proyectos/mapa-sensible-3d) | Con IA |
+| 16 nov 2026 | Proyecto personal | [Mapa sensible 3D del sistema solar](lenguaje-de-marcas/proyectos/mapa-sensible-3d) | Con IA |
 | 17 nov 2026 | Lenguaje de Marcas | [Elige tu propia aventura: «El Cristal del Alba»](lenguaje-de-marcas/puntuables/aventura) | Hecho a mano (+ versión con IA) |
 | 25 nov 2026 | Sistemas Informáticos | [Juego con Pygame programado con un agente de IA](sistemas/practicas/06-practica-6-juego-pygame-con-ia) | Con IA |
 | 27 nov 2026 | Programación | [Calculadora de habilidad de videojuego](programacion/puntuables/calculadora-habilidad) | Hecho a mano (+ versión con IA) |
