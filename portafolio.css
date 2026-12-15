@@ -1,44 +1,99 @@
+/* Portafolio · estilo «contraste» en negro con acento lima (tipo terminal)
+   La versión anterior (azul) está en .herramientas/copias/estilo-azul-2026-12-15/ */
+:root {
+  --fondo: #000;        /* fondo de la página */
+  --tarjeta: #121212;   /* fondo de las tarjetas y botones */
+  --tinta: #f5f5f5;     /* texto, bordes y sombras */
+  --gris: #a3a3a3;      /* textos secundarios */
+  --acento: #c6f135;    /* lima: solo para lo que tiene que resaltar */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: #f4f6fa; color: #1f2937; line-height: 1.5; }
-a { color: #2f5f96; }
-
-.portada { background: #13233f; color: #fff; padding: 48px 24px 36px; text-align: center; border-bottom: 4px solid #3b6aa0; }
-.portada h1 { font-size: 2.3rem; }
-.rol { color: #a9c4ea; font-weight: 600; margin-top: 4px; }
-.intro { max-width: 680px; margin: 16px auto 0; color: #dbe4f0; }
-.cifras { list-style: none; display: flex; justify-content: center; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
-.cifras b { display: block; font-size: 1.8rem; color: #ffd27a; }
-.contacto { margin-top: 18px; }
-.contacto a { color: #a9c4ea; }
-
-main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
-h2 { font-size: 1.15rem; color: #13233f; margin: 26px 0 12px; padding-left: 10px; border-left: 4px solid #3b6aa0; }
-.destacados h2 { border-color: #e0a526; }
-.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-
-.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 30px; position: sticky; top: 0; background: #f4f6fa; padding: 10px 0; z-index: 1; }
-.filtros button { border: 1px solid #c8d3e2; background: #fff; border-radius: 20px; padding: 6px 14px; cursor: pointer; font: inherit; }
-.filtros button.activo { background: #13233f; color: #fff; border-color: #13233f; }
-
-.tarjeta { background: #fff; border: 1px solid #dde4ee; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-.tarjeta h3 { font-size: 1rem; }
-.cab { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: #6b7280; }
-.asig { font-weight: 600; padding: 1px 8px; border-radius: 4px; }
-.asig.prog { background: #fff3cd; color: #7a5600; }
-.asig.lm { background: #ffe1d6; color: #8a3210; }
-.asig.sis { background: #dcefff; color: #134a7a; }
-.asig.java { background: #e8e2ff; color: #45279a; }
-.meta { font-size: .82rem; color: #6b7280; }
-.nota { font-size: .85rem; }
-.pie, .ia-fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .85rem; margin-top: auto; }
-.ia-fila { margin-top: 2px; padding-top: 8px; border-top: 1px dashed #dde4ee; }
-.etq { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-.etq.mano { background: #d9f2e3; color: #19603a; }
-.etq.ayuda { background: #fdf0d5; color: #7a4b00; }
-.etq.ia { background: #e3ebf6; color: #13233f; }
-
-footer { text-align: center; font-size: .85rem; color: #6b7280; padding: 24px; border-top: 1px solid #dde4ee; }
+body { font-family: var(--sans); background: var(--fondo); color: var(--tinta); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--tinta); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 [hidden] { display: none !important; }
-.asig.pi { background: #dff5e8; color: #1d5c3a; }
-.destacados .rejilla { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 700px) { .destacados .rejilla { grid-template-columns: 1fr; } }
+
+/* ---------- Portada ---------- */
+.portada { padding: 88px 24px 56px; border-bottom: 2px solid var(--tinta); }
+.portada > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.portada h1 { font-size: clamp(2.8rem, 8vw, 5.8rem); font-weight: 700; line-height: .95; letter-spacing: -0.04em; text-transform: uppercase; }
+.rol { margin-top: 18px; font-family: var(--mono); font-size: .85rem; }
+.rol::before { content: "> "; color: var(--acento); }
+.intro { margin-top: 22px; font-size: 1.08rem; color: #c7c7c7; }
+.intro b { color: #fff; }
+.cifras { list-style: none; display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+.cifras li { border: 2px solid var(--tinta); padding: 10px 18px; font-family: var(--mono); font-size: .78rem; text-transform: uppercase; }
+.cifras b { display: block; font-family: var(--sans); font-size: 2rem; line-height: 1.1; color: var(--acento); }
+.contacto { margin-top: 28px; font-family: var(--mono); }
+
+/* ---------- Estructura ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 80px; }
+h2 { display: inline-block; font-family: var(--mono); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  background: var(--tinta); color: var(--tarjeta); padding: 6px 12px; margin: 48px 0 20px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px 20px; }
+.destacados .rejilla { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .destacados .rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .destacados .rejilla { grid-template-columns: 1fr; } }
+
+/* ---------- Filtros ---------- */
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 56px; position: sticky; top: 0; z-index: 6; padding: 12px 0;
+  background: var(--fondo); border-bottom: 3px solid var(--tinta); }
+.filtros button { font-family: var(--mono); font-size: .8rem; font-weight: 700; text-transform: uppercase; padding: 7px 14px;
+  border: 2px solid var(--tinta); background: var(--tarjeta); color: var(--tinta); cursor: pointer; box-shadow: 3px 3px 0 var(--tinta);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), border-color 120ms ease; }
+.filtros button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinta); }
+.filtros button.activo { background: var(--acento); border-color: var(--acento); color: #000; }
+
+/* ---------- Tarjetas ----------
+   .tarjeta solo guarda el sitio en la rejilla (un script fija su altura).
+   .cuerpo es la caja visible: al pasar el ratón (o con el teclado) se despega,
+   crece hacia abajo y cambia la definición corta por la explicación entera. */
+.tarjeta { position: relative; }
+.cuerpo { height: 100%; background: var(--tarjeta); border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
+  padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.captura { display: block; margin: -10px -12px 4px; border-bottom: 2px solid var(--tinta); overflow: hidden; }
+.captura img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cab { display: flex; justify-content: space-between; align-items: center; gap: 4px 8px; flex-wrap: wrap; font-family: var(--mono); font-size: .72rem; color: var(--gris); }
+.asig { font-family: var(--mono); font-size: .7rem; font-weight: 700; text-transform: uppercase; padding: 1px 6px;
+  border: 2px solid var(--acento); color: var(--acento); }
+.tarjeta h3 { font-size: .98rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.meta { font-family: var(--mono); font-size: .72rem; color: var(--gris); }
+.resumen { font-size: .86rem; line-height: 1.4; }
+.nota { display: none; font-size: .82rem; line-height: 1.5; }
+.pie, .ia-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .76rem; margin-top: auto; padding-top: 6px; }
+.ia-fila { margin-top: 0; padding-top: 8px; border-top: 2px dashed var(--tinta); }
+
+/* Autoría: Hecho a mano en lima; Con IA en contorno; IA integrada en contorno discontinuo */
+.etq { font-family: var(--mono); font-size: .68rem; font-weight: 700; text-transform: uppercase; padding: 2px 6px; white-space: nowrap;
+  border: 2px solid var(--tinta); }
+.etq.mano { background: var(--acento); border-color: var(--acento); color: #000; }
+.etq.ia { background: var(--tarjeta); color: var(--tinta); }
+.etq.ayuda { background: var(--tarjeta); color: var(--tinta); border-style: dashed; }
+
+footer { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; border-top: 3px solid var(--tinta); font-size: .85rem;
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- Abrir tarjeta (con ratón; con el teclado solo si el foco es de teclado) ----------
+   :has(:focus-visible) = un enlace de la tarjeta tiene el foco del tabulador.
+   Con un clic normal no se queda abierta al volver. */
+@keyframes aparecer { from { opacity: 0; transform: translateY(-4px); } }
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo { position: absolute; top: 0; left: 0; right: 0; height: auto; min-height: 100%; z-index: 5;
+    transform: translate(-2px, -2px); border-color: var(--acento); box-shadow: 7px 7px 0 var(--acento); }
+  .tarjeta:hover .resumen, .tarjeta:has(:focus-visible) .resumen { display: none; }
+  .tarjeta:hover .nota, .tarjeta:has(:focus-visible) .nota { display: block; animation: aparecer 180ms var(--ease-out); }
+  .filtros button:not(.activo):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); border-color: var(--acento); }
+}
+/* Cualquier dispositivo SIN ratón normal (móvil, tableta, Android con ratón…): la explicación entera desde el principio */
+@media not all and (hover: hover) and (pointer: fine) {
+  .resumen { display: none; }
+  .nota { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuerpo, .filtros button { transition: none; }
+  .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo, .filtros button:hover, .filtros button:not(.activo):hover { transform: none; }
+  .nota { animation: none !important; }
+}
