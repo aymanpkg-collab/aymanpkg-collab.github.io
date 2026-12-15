@@ -12,8 +12,8 @@
 <body>
 <header class="portada">
   <h1>Ayman Padilla Khalloufi</h1>
-  <p class="rol">Estudiante de 1.º de Desarrollo de Aplicaciones Web · EIG Business School · Granada</p>
-  <p class="intro">Vengo del ámbito sanitario y empecé a programar desde cero en septiembre de 2026. Estudio 1.º de DAW en <b>EIG Business School</b>, donde el curso apuesta por la <b>inteligencia artificial como herramienta de trabajo sin dejar de lado los fundamentos</b>: primero aprendo a programar a mano y después uso la IA para llegar más lejos. Por eso cada trabajo indica si lo hice a mano o con IA. Aquí están mis ejercicios evaluados y proyectos en orden de fecha, para que se vea cómo he ido avanzando.</p>
+  <p class="rol">Estudiante de 1.º de Desarrollo de Aplicaciones Web · EIG Education (EIG Business School) · Granada</p>
+  <p class="intro">Vengo del ámbito sanitario y empecé a programar desde cero en septiembre de 2026. Estudio 1.º de DAW en <b>EIG Education</b> (EIG Business School), donde el curso apuesta por la <b>inteligencia artificial como herramienta de trabajo sin dejar de lado los fundamentos</b>: primero aprendo a programar a mano y después uso la IA para llegar más lejos. Por eso cada trabajo indica si lo hice a mano o con IA. Aquí están mis ejercicios evaluados y proyectos en orden de fecha, para que se vea cómo he ido avanzando. Ahora también estoy aprendiendo Java.</p>
   <ul class="cifras"><li><b>16</b> trabajos</li><li><b>11</b> hechos a mano</li><li><b>3</b> lenguajes</li></ul>
   <p class="contacto"><a href="https://github.com/aymanpkg-collab">GitHub</a> · <a href="https://linkedin.com/in/ayman-padilla-khalloufi">LinkedIn</a></p>
 </header>
@@ -34,7 +34,7 @@
       <h3>Servidor casero en Raspberry Pi</h3>
       <p class="meta">Proyecto propio</p>
       <p class="resumen">Mi propio servidor Linux en casa: nube, VPN y copias.</p>
-      <p class="nota">Servidor Linux que administro por SSH: nube propia (Nextcloud), bloqueador de anuncios (Pi-hole), Docker, VPN con Tailscale, copias automáticas, panel web en directo y Claude Code integrado con permisos limitados.</p>
+      <p class="nota">Lo monté y lo administro yo por SSH: nube propia (Nextcloud) y bloqueador de anuncios (Pi-hole) en Docker, VPN con Tailscale para entrar desde fuera sin abrir puertos y copias de seguridad automáticas. Dentro corre un asistente de IA con permisos limitados que cada domingo revisa el servidor y me deja un informe.</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><span class="etq ayuda">IA integrada en el servidor</span><a href="proyectos/servidor-raspberry-pi/">Ver detalles</a></div>
       
       
@@ -54,7 +54,7 @@
       <h3>Abre la caja fuerte</h3>
       <p class="meta">Ejercicio evaluado · Programación</p>
       <p class="resumen">Juego de adivinar la combinación de una caja fuerte.</p>
-      <p class="nota">JavaScript aplicado a un juego: combinación aleatoria con Math.random, unas 20 funciones con parámetros y return, condicionales if/else que comparan cada número con el secreto y dan pistas, eventos onclick en flechas y botones, y manejo del DOM (innerHTML, cambio de imágenes y estilos, botones desactivados e historial de intentos en una tabla). Tiene versión con IA: «El último sello».</p>
+      <p class="nota">Juego web para adivinar una combinación de 3 dígitos: genera la clave al azar, da pistas en cada intento, guarda el historial en una tabla y cambia imágenes y botones según cómo va la partida. 19 funciones de JavaScript con eventos y manejo del DOM. Tiene versión con IA: «El último sello».</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><a href="programacion/puntuables/caja-fuerte/">Ver funcionando</a><a href="https://github.com/aymanpkg-collab/aymanpkg-collab.github.io/tree/main/programacion/puntuables/caja-fuerte">Ver código</a></div>
       
       
@@ -89,7 +89,7 @@
       <h3>Catálogo de muebles</h3>
       <p class="meta">Ejercicio evaluado · Lenguaje de Marcas</p>
       <p class="resumen">Web de una tienda de muebles con plano interactivo.</p>
-      <p class="nota">Web de varias páginas de una tienda de muebles: un mapa de imagen en la portada lleva a cada habitación (salón, cocina, dormitorio y baño), con listas, imágenes y enlaces entre páginas.</p>
+      <p class="nota">Web de varias páginas de una tienda de muebles con 12 artículos: un mapa de imagen en la portada lleva a cada una de las 4 habitaciones (salón, cocina, dormitorio y baño), con listas, imágenes y enlaces entre páginas.</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><a href="lenguaje-de-marcas/puntuables/catalogo/">Ver funcionando</a><a href="https://github.com/aymanpkg-collab/aymanpkg-collab.github.io/tree/main/lenguaje-de-marcas/puntuables/catalogo">Ver código</a></div>
       
       <div class="ia-fila"><span class="etq ia">Versión con IA</span>
@@ -131,7 +131,7 @@
       <h3>«El astrolabio de los ocho cielos» · zodiaco de 8 culturas</h3>
       <p class="meta">Proyecto propio</p>
       <p class="resumen">Tu signo en 8 zodiacos de distintas culturas.</p>
-      <p class="nota">Tu signo en 8 zodiacos (occidental, astronómico, sideral, chino, maya, azteca, celta y egipcio) con un astrolabio que gira hasta tu fecha, horóscopo del día desde una API externa y más de 900 comprobaciones automáticas.</p>
+      <p class="nota">Tu signo en 8 zodiacos (occidental, astronómico, sideral, chino, maya, azteca, celta y egipcio) con un astrolabio que gira hasta tu fecha. Pide el horóscopo del día a una API REST externa (JSON con fetch). Antes de publicarlo se probó con pruebas automáticas en el navegador (Playwright), no incluidas en el repositorio.</p>
       <div class="pie"><span class="etq ia">Con IA</span><a href="programacion/puntuables/zodiaco-v2/">Ver funcionando</a><a href="https://github.com/aymanpkg-collab/aymanpkg-collab.github.io/tree/main/programacion/puntuables/zodiaco-v2">Ver código</a></div>
       
       
@@ -141,7 +141,7 @@
       <h3>Sistema solar interactivo</h3>
       <p class="meta">Ejercicio evaluado · Lenguaje de Marcas</p>
       <p class="resumen">El sistema solar interactivo, con una ficha por astro.</p>
-      <p class="nota">Mapa de imagen del sistema solar con zonas circulares, rectangulares y poligonales: al pulsar un astro, JavaScript muestra su ficha con índice de enlaces internos, y un formulario permite valorar cada zona.</p>
+      <p class="nota">Mapa de imagen del sistema solar con 5 zonas (Sol, Tierra, Júpiter, Saturno y la sonda Voyager) circulares, rectangulares y poligonales: al pulsar un astro, JavaScript muestra su ficha con índice de enlaces internos, y un formulario permite valorar cada zona.</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><a href="lenguaje-de-marcas/puntuables/mapa-sensible/">Ver funcionando</a><a href="https://github.com/aymanpkg-collab/aymanpkg-collab.github.io/tree/main/lenguaje-de-marcas/puntuables/mapa-sensible">Ver código</a></div>
       
       <div class="ia-fila"><span class="etq ia">Versión con IA</span>
@@ -152,7 +152,7 @@
       <h3>Servidor casero en Raspberry Pi</h3>
       <p class="meta">Proyecto propio</p>
       <p class="resumen">Mi propio servidor Linux en casa: nube, VPN y copias.</p>
-      <p class="nota">Servidor Linux que administro por SSH: nube propia (Nextcloud), bloqueador de anuncios (Pi-hole), Docker, VPN con Tailscale, copias automáticas, panel web en directo y Claude Code integrado con permisos limitados.</p>
+      <p class="nota">Lo monté y lo administro yo por SSH: nube propia (Nextcloud) y bloqueador de anuncios (Pi-hole) en Docker, VPN con Tailscale para entrar desde fuera sin abrir puertos y copias de seguridad automáticas. Dentro corre un asistente de IA con permisos limitados que cada domingo revisa el servidor y me deja un informe.</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><span class="etq ayuda">IA integrada en el servidor</span><a href="proyectos/servidor-raspberry-pi/">Ver detalles</a></div>
       
       
@@ -214,7 +214,7 @@
       <h3>Abre la caja fuerte</h3>
       <p class="meta">Ejercicio evaluado · Programación</p>
       <p class="resumen">Juego de adivinar la combinación de una caja fuerte.</p>
-      <p class="nota">JavaScript aplicado a un juego: combinación aleatoria con Math.random, unas 20 funciones con parámetros y return, condicionales if/else que comparan cada número con el secreto y dan pistas, eventos onclick en flechas y botones, y manejo del DOM (innerHTML, cambio de imágenes y estilos, botones desactivados e historial de intentos en una tabla). Tiene versión con IA: «El último sello».</p>
+      <p class="nota">Juego web para adivinar una combinación de 3 dígitos: genera la clave al azar, da pistas en cada intento, guarda el historial en una tabla y cambia imágenes y botones según cómo va la partida. 19 funciones de JavaScript con eventos y manejo del DOM. Tiene versión con IA: «El último sello».</p>
       <div class="pie"><span class="etq mano">Hecho a mano</span><a href="programacion/puntuables/caja-fuerte/">Ver funcionando</a><a href="https://github.com/aymanpkg-collab/aymanpkg-collab.github.io/tree/main/programacion/puntuables/caja-fuerte">Ver código</a></div>
       
       
