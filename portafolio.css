@@ -55,7 +55,13 @@ h2 { display: inline-block; font-family: var(--mono); font-size: .85rem; font-we
   padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px;
   transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 .captura { display: block; margin: -10px -12px 4px; border-bottom: 2px solid var(--tinta); overflow: hidden; }
+.captura { position: relative; }
 .captura img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+/* Vídeo encima de la imagen: invisible hasta abrir la tarjeta con el ratón */
+.captura video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms var(--ease-out); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tarjeta:hover .captura video { opacity: 1; }
+}
 .cab { display: flex; justify-content: space-between; align-items: center; gap: 4px 8px; flex-wrap: wrap; font-family: var(--mono); font-size: .72rem; color: var(--gris); }
 .asig { font-family: var(--mono); font-size: .7rem; font-weight: 700; text-transform: uppercase; padding: 1px 6px;
   border: 2px solid var(--acento); color: var(--acento); }
@@ -81,7 +87,7 @@ footer { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; border-top:
    Con un clic normal no se queda abierta al volver. */
 @keyframes aparecer { from { opacity: 0; transform: translateY(-4px); } }
 @media (hover: hover) and (pointer: fine) {
-  .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo { position: absolute; top: 0; left: 0; right: 0; height: auto; min-height: 100%; z-index: 5;
+  .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo { position: absolute; top: 0; left: 0; right: 0; height: auto; min-height: 100%; z-index: 10; /* por encima de la barra de filtros (6) */
     transform: translate(-2px, -2px); border-color: var(--acento); box-shadow: 7px 7px 0 var(--acento); }
   .tarjeta:hover .resumen, .tarjeta:has(:focus-visible) .resumen { display: none; }
   .tarjeta:hover .nota, .tarjeta:has(:focus-visible) .nota { display: block; animation: aparecer 180ms var(--ease-out); }
