@@ -26,7 +26,8 @@ a { color: var(--tinta); font-weight: 600; text-underline-offset: 3px; text-deco
 .cifras { list-style: none; display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .cifras li { border: 2px solid var(--tinta); padding: 10px 18px; font-family: var(--mono); font-size: .78rem; text-transform: uppercase; }
 .cifras b { display: block; font-family: var(--sans); font-size: 2rem; line-height: 1.1; color: var(--acento); }
-.contacto { margin-top: 28px; font-family: var(--mono); }
+.busco { margin-top: 22px; font-weight: 700; color: var(--acento); }
+.contacto { margin-top: 8px; font-family: var(--mono); }
 
 /* ---------- Estructura ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 80px; }
@@ -48,8 +49,8 @@ h2 { display: inline-block; font-family: var(--mono); font-size: .85rem; font-we
 
 /* ---------- Tarjetas ----------
    .tarjeta solo guarda el sitio en la rejilla (un script fija su altura).
-   .cuerpo es la caja visible: al pasar el ratón (o con el teclado) se despega,
-   crece hacia abajo y cambia la definición corta por la explicación entera. */
+   .cuerpo es la caja visible: al pasar el ratón (o con el teclado) se despega
+   y se resalta en lima (la explicación ya se ve siempre). */
 .tarjeta { position: relative; }
 .cuerpo { height: 100%; background: var(--tarjeta); border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
   padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px;
@@ -68,7 +69,10 @@ h2 { display: inline-block; font-family: var(--mono); font-size: .85rem; font-we
 .tarjeta h3 { font-size: .98rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .meta { font-family: var(--mono); font-size: .72rem; color: var(--gris); }
 .resumen { font-size: .86rem; line-height: 1.4; }
-.nota { display: none; font-size: .82rem; line-height: 1.5; }
+/* La explicación se ve siempre, también en reposo; la frase corta solo si no hay explicación */
+.nota { font-size: .82rem; line-height: 1.5; }
+.resumen:has(+ .nota) { display: none; }
+.privado { font-family: var(--mono); font-size: .7rem; color: var(--gris); }
 .pie, .ia-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .76rem; margin-top: auto; padding-top: 6px; }
 .ia-fila { margin-top: 0; padding-top: 8px; border-top: 2px dashed var(--tinta); }
 
@@ -85,21 +89,12 @@ footer { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; border-top:
 /* ---------- Abrir tarjeta (con ratón; con el teclado solo si el foco es de teclado) ----------
    :has(:focus-visible) = un enlace de la tarjeta tiene el foco del tabulador.
    Con un clic normal no se queda abierta al volver. */
-@keyframes aparecer { from { opacity: 0; transform: translateY(-4px); } }
 @media (hover: hover) and (pointer: fine) {
   .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo { position: absolute; top: 0; left: 0; right: 0; height: auto; min-height: 100%; z-index: 10; /* por encima de la barra de filtros (6) */
     transform: translate(-2px, -2px); border-color: var(--acento); box-shadow: 7px 7px 0 var(--acento); }
-  .tarjeta:hover .resumen, .tarjeta:has(:focus-visible) .resumen { display: none; }
-  .tarjeta:hover .nota, .tarjeta:has(:focus-visible) .nota { display: block; animation: aparecer 180ms var(--ease-out); }
   .filtros button:not(.activo):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); border-color: var(--acento); }
-}
-/* Cualquier dispositivo SIN ratón normal (móvil, tableta, Android con ratón…): la explicación entera desde el principio */
-@media not all and (hover: hover) and (pointer: fine) {
-  .resumen { display: none; }
-  .nota { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cuerpo, .filtros button { transition: none; }
   .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo, .filtros button:hover, .filtros button:not(.activo):hover { transform: none; }
-  .nota { animation: none !important; }
 }

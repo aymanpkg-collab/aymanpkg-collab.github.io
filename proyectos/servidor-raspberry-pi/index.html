@@ -33,6 +33,16 @@
   li { margin-bottom: 8px; }
   li::marker { color: var(--acento); }
   b { color: #fff; }
+  /* Esquema del montaje: cajas apiladas unidas por flechas */
+  .esquema { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .nodo { background: var(--tarjeta); border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); padding: 10px 16px; }
+  .nodo.pi { border-color: var(--acento); box-shadow: 4px 4px 0 var(--acento); width: 100%; }
+  .partes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+  .partes span { font-family: var(--mono); font-size: .78rem; border: 2px dashed var(--tinta); padding: 4px 8px; }
+  .flecha { font-family: var(--mono); font-size: .8rem; color: var(--acento); }
+  figure { margin-top: 28px; }
+  figure img { display: block; width: 100%; height: auto; border: 2px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); }
+  figcaption { margin-top: 10px; font-family: var(--mono); font-size: .8rem; color: var(--gris); }
   footer { max-width: 860px; margin: 0 auto; padding: 24px 24px 40px; border-top: 3px solid var(--tinta); font-family: var(--mono); font-size: .8rem; color: var(--gris); }
 </style>
 </head>
@@ -56,6 +66,28 @@
     <div class="caja"><h3>🚀 Aloja mis proyectos</h3><p>Sirve mis proyectos web mientras los desarrollo, como el Mapa sensible 3D o un juego 3D con Three.js.</p></div>
     <div class="caja"><h3>👤 Usuarios y permisos</h3><p>Cada uso tiene su usuario y solo los permisos que necesita. Lo que pide permisos de administrador lo ejecuto siempre yo.</p></div>
   </div>
+
+  <h2>Cómo está montado</h2>
+  <div class="esquema" role="img" aria-label="Esquema: el portátil y el móvil entran por Tailscale a la Raspberry Pi, que tiene Docker con Nextcloud y Pi-hole, un disco duro con zona cifrada, copias con restic, el panel web y Claude sin permisos de administrador; Pi-hole filtra los anuncios de todos los dispositivos de casa">
+    <div class="nodo">💻 Portátil · 📱 Móvil</div>
+    <div class="flecha">↓ Tailscale: red privada, sin puertos abiertos a internet</div>
+    <div class="nodo pi"><b>🍓 Raspberry Pi · Linux</b>
+      <div class="partes">
+        <span>🐳 Docker: Nextcloud + Pi-hole</span>
+        <span>💽 Disco duro: datos + zona cifrada</span>
+        <span>💾 restic: copia cada domingo</span>
+        <span>📊 Panel web de estado</span>
+        <span>🤖 Claude: revisión semanal, sin administrador</span>
+      </div>
+    </div>
+    <div class="flecha">↓ Pi-hole filtra los anuncios</div>
+    <div class="nodo">🏠 Todos los dispositivos de casa</div>
+  </div>
+
+  <figure>
+    <img src="panel-estado.jpg" alt="Panel web de la Pi: temperatura, memoria, discos, copias de seguridad, servicios en marcha y comprobaciones del sistema" width="1168" height="830" loading="lazy">
+    <figcaption>Mi panel de estado, tal como se ve el 15/12/2026: temperatura, discos, copias, servicios y comprobaciones. Solo se abre desde mi red privada.</figcaption>
+  </figure>
 
   <h2>Claude integrado en la Pi</h2>
   <p>En la Pi también está instalado <b>Claude Code</b>, en un usuario propio <b>sin permisos de administrador</b>:</p>
