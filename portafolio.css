@@ -98,3 +98,31 @@ footer { max-width: 1100px; margin: 0 auto; padding: 28px 24px 56px; border-top:
   .cuerpo, .filtros button { transition: none; }
   .tarjeta:hover .cuerpo, .tarjeta:has(:focus-visible) .cuerpo, .filtros button:hover, .filtros button:not(.activo):hover { transform: none; }
 }
+
+/* ---------- Contador de la portada (tarjetas que se pasan) ---------- */
+.portada { position: relative; }
+.contador { position: absolute; bottom: 56px; right: max(24px, calc((100% - 1100px) / 2)); margin: 0 !important; max-width: none !important; text-align: center; font-family: var(--mono);
+  --ct-fondo: #1a1a1a; --ct-tinta: var(--acento); --ct-raya: #000; --ct-radio: 6px; }
+.ct-titulo { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--acento); margin-bottom: 10px; }
+.ct-titulo::before { content: "> "; }
+.ct-fila { display: flex; gap: 8px; justify-content: center; }
+.ct-u { text-align: center; }
+.ct-u small { display: block; margin-top: 6px; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); }
+.ct-desde { margin-top: 10px; font-size: .75rem; color: var(--gris); }
+/* Cada tarjeta está partida en dos mitades; la «hoja» de arriba gira hacia abajo al cambiar */
+.flip { --w: 64px; --h: 80px; position: relative; width: var(--w); height: var(--h); perspective: 300px; font-weight: 700; font-size: 2.6rem; }
+.flip.ancho { --w: 92px; }
+.flip .mitad { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--ct-fondo); color: var(--ct-tinta); }
+.flip .mitad span { display: block; height: var(--h); line-height: var(--h); text-align: center; }
+.flip .arriba { top: 0; background: #222; border-radius: var(--ct-radio) var(--ct-radio) 0 0; }
+.flip .abajo { bottom: 0; border-radius: 0 0 var(--ct-radio) var(--ct-radio); }
+.flip .abajo span { transform: translateY(-50%); }
+.flip .hoja { position: absolute; top: 0; left: 0; right: 0; height: 50%; transform-origin: bottom; transform-style: preserve-3d; z-index: 2; }
+.flip .hoja .mitad { height: 100%; backface-visibility: hidden; }
+.flip .hoja .delante { background: #222; border-radius: var(--ct-radio) var(--ct-radio) 0 0; }
+.flip .hoja .detras { transform: rotateX(180deg); border-radius: 0 0 var(--ct-radio) var(--ct-radio); }
+.flip .hoja .detras span { transform: translateY(-50%); }
+.flip .hoja.gira { transition: transform .6s var(--ease-out); transform: rotateX(-180deg); }
+.flip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--ct-raya); z-index: 3; }
+@media (max-width: 900px) { .contador { position: static; margin-top: 36px !important; text-align: left; } .ct-fila { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .flip .hoja.gira { transition: none; } }

@@ -17,6 +17,16 @@
   <ul class="cifras"><li><b>16</b> trabajos</li><li><b>11</b> hechos a mano</li><li><b>3</b> lenguajes</li></ul>
   <p class="busco">Busco prácticas de desarrollo web en Granada.</p>
   <p class="contacto"><a href="mailto:aymanpkg@gmail.com">aymanpkg@gmail.com</a> · <a href="https://github.com/aymanpkg-collab">GitHub</a> · <a href="https://linkedin.com/in/ayman-padilla-khalloufi">LinkedIn</a></p>
+  <aside class="contador" aria-label="Tiempo programando desde el 15/09/2026">
+    <p class="ct-titulo">Programando desde cero</p>
+    <div class="ct-fila" aria-hidden="true">
+      <div class="ct-u"><div class="flip ancho" data-u="d"></div><small>días</small></div>
+      <div class="ct-u"><div class="flip" data-u="h"></div><small>horas</small></div>
+      <div class="ct-u"><div class="flip" data-u="m"></div><small>min</small></div>
+      <div class="ct-u"><div class="flip" data-u="s"></div><small>seg</small></div>
+    </div>
+    <p class="ct-desde">desde el 15/09/2026</p>
+  </aside>
 </header>
 <main>
   <section class="destacados"><h2>Destacados</h2><div class="rejilla"><article class="tarjeta" data-asig="sis"><div class="cuerpo">
@@ -261,5 +271,6 @@ document.fonts.ready.then(fijarAlturas);  // otra vez cuando llegan las fuentes 
 let espera;
 addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(fijarAlturas, 150); });
 </script>
+<script src="contador.js"></script>
 </body>
 </html>
